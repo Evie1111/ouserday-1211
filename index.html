@@ -10,17 +10,16 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <style>
-  :root{--p:#0AA5FF;--p-l:#E7F6FF;--t1:#2F3438;--t2:#828C94;--t3:#C2C8CC;--line:#EAEDEF;--line2:#DADDE0;--fill:#F7F9FA;--red:#FF7777}
+  :root{--p:#0AA5FF;--p-d:#0A8AD6;--p-l:#E7F6FF;--t1:#2F3438;--t2:#828C94;--t3:#C2C8CC;--line:#EAEDEF;--line2:#DADDE0;--fill:#F7F9FA;--red:#FF7777;
+        --g:#F76707;--g-l:#FFF4E6;--k:#E8A100;--k-l:#FFF8DB}
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{font-family:'Pretendard',-apple-system,sans-serif;background:#fff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:17px}
   .wrap{max-width:560px;margin:0 auto;padding:0 0 100px}
   .appbar{position:sticky;top:0;z-index:5;height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}
-  .appbar .ttl{font-size:18px;font-weight:700}
-  .appbar .ttl span{color:var(--p)}
-  .who{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:6px}
-  .who b{color:var(--t1);font-weight:700}
-  .link{background:none;border:none;color:var(--t2);font-size:14px;cursor:pointer;font-family:inherit;padding:4px 0 4px 6px}
+  .appbar .ttl{font-size:18px;font-weight:700} .appbar .ttl span{color:var(--p)}
+  .who{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:4px} .who b{color:var(--t1);font-weight:700}
+  .link{background:none;border:none;color:var(--t2);font-size:14px;cursor:pointer;font-family:inherit;padding:4px 0 4px 6px;text-decoration:underline}
   .tabbar{position:sticky;top:56px;z-index:5;display:flex;background:#fff;border-bottom:1px solid var(--line)}
   .tabbar button{flex:1;height:50px;background:none;border:none;font-family:inherit;font-size:17px;font-weight:700;color:var(--t1);cursor:pointer;position:relative}
   .tabbar button.on{color:var(--p)}
@@ -29,19 +28,18 @@
   .intro .badge{display:inline-block;font-size:13px;font-weight:700;color:var(--p);background:var(--p-l);border-radius:4px;padding:4px 8px;margin-bottom:12px}
   .intro h1{font-size:25px;line-height:1.4;font-weight:700}
   .intro p{font-size:16px;line-height:1.6;color:var(--t2);margin-top:8px}
-  .divider{height:8px;background:var(--fill)}
   .sec{padding:24px 16px}
   .sec + .sec{border-top:8px solid var(--fill)}
-  .sec h3{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:14px;display:flex;gap:6px}
+  .sec h3{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
   .sec h3 .num{color:var(--p)}
+  .sec h3 small{font-size:14px;color:var(--t2);font-weight:500}
   input[type=text],textarea{width:100%;border:1px solid var(--line2);border-radius:4px;padding:14px;font-size:17px;font-family:inherit;outline:none;background:#fff;color:var(--t1)}
   input::placeholder,textarea::placeholder{color:var(--t3)}
   input[type=text]:focus,textarea:focus{border-color:var(--p)}
   textarea{min-height:130px;resize:vertical;line-height:1.6}
   .hint{font-size:14px;color:var(--t2);margin-top:8px;line-height:1.5}
   .count{font-size:13px;color:var(--t2);text-align:right;margin-top:6px}
-  .opts{display:grid;gap:8px}
-  .opts.c2{grid-template-columns:1fr 1fr} .opts.c3{grid-template-columns:1fr 1fr 1fr}
+  .opts{display:grid;gap:8px} .opts.c3{grid-template-columns:1fr 1fr 1fr}
   .opt{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:13px 14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--t1);display:flex;align-items:center;gap:12px;min-height:52px}
   .opt .rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;position:relative}
   .opt.on .rd{border-color:var(--p);background:var(--p)}
@@ -49,32 +47,48 @@
   .opt .tx{flex:1}
   .opt b{display:block;font-size:17px;font-weight:700;line-height:1.35}
   .opt span{display:block;font-size:14px;color:var(--t2);line-height:1.4;margin-top:2px}
-  .opt.center{justify-content:center;text-align:center;padding:12px 6px}
-  .opt.center .rd{display:none}
-  .opt.center b{font-size:17px}
-  .opt.on{border-color:var(--p);background:var(--p-l)}
-  .opt.on b{color:var(--p)}
-  .opt .ic{display:none}
-  .chipopt{justify-content:center;text-align:center;padding:12px 8px}
-  .chipopt .rd{display:none}
+  .opt.center{justify-content:center;text-align:center;padding:12px 6px} .opt.center .rd{display:none}
+  .opt.on{border-color:var(--p);background:var(--p-l)} .opt.on b{color:var(--p)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tg{border:1px solid var(--line2);background:#fff;border-radius:20px;height:42px;padding:0 16px;font-size:16px;font-weight:500;font-family:inherit;cursor:pointer;color:var(--t1);display:inline-flex;align-items:center;gap:6px}
+  .tg:before{content:'+';color:var(--t3);font-weight:700}
+  .tg.on{border-color:var(--p);background:var(--p);color:#fff;font-weight:700}
+  .tg.on:before{content:'✓';color:#fff}
   .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
   .bottom .in{max-width:528px;margin:0 auto}
   .btn{width:100%;height:54px;border:none;border-radius:4px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--p);color:#fff}
-  .btn:disabled{background:var(--line2);color:#fff;cursor:default}
-  .filter{display:flex;gap:6px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
-  .filter::-webkit-scrollbar{display:none}
-  .chip{flex:none;border:1px solid var(--line2);background:#fff;border-radius:18px;height:36px;padding:0 14px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;color:var(--t1)}
-  .chip.on{border-color:var(--t1);background:var(--t1);color:#fff;font-weight:700}
-  .post{padding:18px 16px;border-bottom:1px solid var(--line)}
-  .post .meta{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;font-size:14px;color:var(--t2)}
-  .tag{font-size:13px;font-weight:700;border-radius:4px;padding:3px 7px}
-  .t-고민{color:#E8590C;background:#FFF4E6} .t-만족{color:#2B8A3E;background:#EBFBEE} .t-아쉬움{color:#E64980;background:#FFF0F6} .t-노하우{color:#0A8AD6;background:var(--p-l)}
-  .stg{font-size:14px;color:var(--t2)}
-  .dot{width:2px;height:2px;border-radius:50%;background:var(--t3)}
+  .btn:disabled{background:var(--line2);cursor:default}
+  /* 전체 보기 */
+  .seg{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line);background:#fff}
+  .seg button{flex:1;height:46px;border:1px solid var(--line2);background:#fff;border-radius:4px;font-family:inherit;font-size:16px;font-weight:700;color:var(--t1);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .seg button i{font-style:normal;font-size:14px;color:var(--t2);font-weight:600}
+  .seg button.on.g{background:var(--g-l);border-color:var(--g);color:var(--g)} .seg button.on.g i{color:var(--g)}
+  .seg button.on.k{background:var(--k-l);border-color:var(--k);color:#A26A00} .seg button.on.k i{color:#A26A00}
+  .listhead{padding:14px 16px 4px;font-size:14px;color:var(--t2);line-height:1.5}
+  .card{margin:10px 16px;border-radius:8px;padding:16px;border:1px solid var(--line)}
+  .card.gomin{background:#FFFBF6;border-color:#FFE3C7}
+  .card.exp{background:#FFFDF2;border-color:#FBEBB0}
+  .card.exp.good{background:#F6FCF7;border-color:#CFEFD6} .card.exp.bad{background:#FFF7FA;border-color:#FAD5E1}
+  .card .head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .kind{font-size:13px;font-weight:800;border-radius:4px;padding:3px 8px;color:#fff}
+  .kind.gomin{background:var(--g)} .kind.know{background:var(--k)} .kind.good{background:#37B24D} .kind.bad{background:#E64980}
+  .topic{font-size:13px;font-weight:700;border-radius:4px;padding:2px 7px;border:1px solid currentColor}
+  .topic.이사{color:#1C7ED6} .topic.시공{color:#7048E8} .topic.둘{color:#0B7285}
   .nick{font-size:14px;color:var(--t2);margin-left:auto}
-  .post .body{font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
-  .like{margin-top:12px;border:1px solid var(--line2);background:#fff;border-radius:4px;height:36px;padding:0 12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--t1);display:inline-flex;align-items:center;gap:6px}
-  .like.on{border-color:var(--red);color:var(--red)}
+  .card .body{font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .stags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+  .stags span{font-size:13px;color:var(--t2);background:#fff;border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+  .acts{display:flex;gap:6px;margin-top:12px}
+  .act{border:1px solid var(--line2);background:#fff;border-radius:4px;height:36px;padding:0 12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--t1);display:inline-flex;align-items:center;gap:5px}
+  .act.on{border-color:var(--red);color:var(--red)}
+  .act .h{color:var(--red)}
+  .qs{margin-top:12px;border-top:1px dashed #F2D6BC;padding-top:10px;display:flex;flex-direction:column;gap:8px}
+  .q{font-size:15px;line-height:1.5;display:flex;gap:8px}
+  .q b{flex:none;font-size:12px;font-weight:800;color:var(--p);background:var(--p-l);border-radius:4px;padding:2px 6px;height:fit-content;margin-top:1px}
+  .q em{font-style:normal;color:var(--t2);font-size:13px;margin-left:4px}
+  .qform{margin-top:10px;display:flex;gap:6px}
+  .qform input{flex:1;height:44px;padding:0 12px;font-size:16px}
+  .qform button{flex:none;height:44px;padding:0 14px;border:none;border-radius:4px;background:var(--p);color:#fff;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
   .empty{text-align:center;color:var(--t2);font-size:16px;padding:60px 0;line-height:1.6}
   .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(47,52,56,.95);color:#fff;padding:12px 18px;border-radius:4px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;z-index:9;text-align:center}
   .toast.show{opacity:1}
@@ -87,54 +101,49 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="appbar"><div class="ttl">이사·시공 <span>선후배 상담소</span></div><div class="who hidden" id="whoBox"><b id="whoName"></b>·<span id="whoRole"></span><button class="link js-logout">변경</button></div></header>
+  <header class="appbar"><div class="ttl">이사·시공 <span>선후배 상담소</span></div><div class="who hidden" id="whoBox"><b id="whoName"></b>·<span id="whoRole"></span><button class="link" id="logout">변경</button></div></header>
   <nav class="tabbar hidden" id="tabs"><button data-tab="write" id="tabWrite">고민 남기기</button><button data-tab="browse">전체 보기</button></nav>
 
   <section id="vLogin">
     <div class="intro"><span class="badge">12월 O!User Day</span><h1>이사·시공 선후배 상담소에<br>오신 걸 환영해요</h1><p>닉네임으로 들어와서 고민과 노하우를 남겨 주세요.<br>남겨 주신 내용은 앞 화면에 함께 띄워 이야기 나눠요.</p></div>
-    <div class="sec"><h3><span class="num">1</span>오늘 쓸 닉네임을 적어 주세요</h3>
-      <input type="text" id="nick" maxlength="12" placeholder="예) 이사준비중" autocomplete="off">
-      <div class="hint">실명 대신 편하게 부를 수 있는 이름이면 돼요.</div></div>
+    <div class="sec"><h3><span class="num">1</span>닉네임을 적어 주세요</h3>
+      <input type="text" id="nick" maxlength="12" placeholder="오메이커스에서 쓰는 닉네임" autocomplete="off"></div>
     <div class="sec"><h3><span class="num">2</span>오늘 어떤 자리로 오셨나요?</h3>
       <div class="opts" id="roles">
         <button class="opt" data-role="예정자"><i class="rd"></i><div class="tx"><b>이사·시공을 앞두고 있어요</b><span>예정자 · 고민을 남겨요</span></div></button>
         <button class="opt" data-role="완료자"><i class="rd"></i><div class="tx"><b>이사·시공을 먼저 마쳤어요</b><span>완료자 · 경험과 노하우를 남겨요</span></div></button>
-        <button class="opt" data-role="구성원"><i class="rd"></i><div class="tx"><b>오늘의집 구성원이에요</b><span>참관 · 고객 이야기를 보고 공감해요</span></div></button>
+        <button class="opt" data-role="구성원"><i class="rd"></i><div class="tx"><b>오늘의집 구성원이에요</b><span>참관 · 고객 글에 공감하고 질문을 남겨요</span></div></button>
       </div></div>
     <div class="foot">이름·연락처 등 개인정보는 받지 않아요.<br>닉네임과 남겨 주신 내용은 행사 진행에만 사용해요.</div>
   </section>
 
   <section id="vWrite" class="hidden">
     <div class="page-h"><h2 id="inTitle"></h2><p id="inLead"></p></div>
-    <div class="sec"><h3><span class="num">1</span><span id="qTopic"></span></h3><div class="opts c3" id="topics"></div></div>
-    <div class="sec" id="kindCard"><h3><span class="num">2</span>어떤 이야기를 남기실 건가요?</h3><div class="opts" id="kinds"></div></div>
-    <div class="sec"><h3><span class="num" id="nStage">2</span><span id="qStage"></span></h3><div class="opts" id="stages"></div></div>
-    <div class="sec"><h3><span class="num" id="nText">3</span><span id="qText"></span></h3><textarea id="txt" maxlength="200"></textarea><div class="count"><span id="cnt">0</span>/200</div></div>
+    <div class="sec"><h3><span class="num">1</span><span id="qText"></span></h3><textarea id="txt" maxlength="200"></textarea><div class="count"><span id="cnt">0</span>/200</div></div>
+    <div class="sec" id="kindCard"><h3><span class="num">2</span>어떤 이야기인가요?</h3><div class="opts" id="kinds"></div></div>
+    <div class="sec"><h3><span class="num" id="nTopic">2</span><span id="qTopic"></span></h3><div class="opts c3" id="topics"></div></div>
+    <div class="sec"><h3><span class="num" id="nStage">3</span><span id="qStage"></span><small>여러 개 선택할 수 있어요</small></h3><div class="tags" id="stages"></div></div>
   </section>
 
   <section id="vBrowse" class="hidden">
-    <div class="filter" id="filter"></div>
+    <div class="seg" id="seg"><button class="g on" data-f="고민">고민 <i id="cG">0</i></button><button class="k" data-f="경험">선배 경험 <i id="cE">0</i></button></div>
+    <div class="listhead" id="listhead"></div>
     <div id="list"></div>
   </section>
 </div>
 <div class="bottom" id="bottom"><div class="in"><button class="btn" id="enter" disabled>들어가기</button><button class="btn hidden" id="send" disabled>보드에 올리기</button></div></div>
 <div class="toast" id="toast"></div>
+
 <script>
-const STAGES = [
-  ['정보 알아보기', '어디서, 무엇부터 알아볼지'],
-  ['업체 고르기·견적', '업체 찾기, 견적 비교'],
-  ['계약·결제', '계약서, 결제 조건'],
-  ['이사·공사 진행', '진행 중 일정, 소통'],
-  ['마무리·입주 후', '하자, 정리, 입주 후'],
-  ['기타', '그 밖의 이야기']
-];
-const TOPICS = [['이사', '🚚'], ['시공', '🛠️'], ['이사·시공', '🏡']];
+const STAGES = ['정보 알아보기', '업체 고르기·견적', '계약·결제', '이사·공사 진행', '마무리·입주 후', '기타'];
+const TOPICS = [['이사', '이사'], ['시공', '시공'], ['이사·시공', '둘 다']];
 const KINDS = [['노하우·꿀팁', '노하우·꿀팁', '후배에게 꼭 알려 주고 싶은 팁'], ['만족스러웠던 점', '만족스러웠던 점', '이건 정말 잘했다 싶은 점'], ['아쉬웠던 점', '아쉬웠던 점', '다시 한다면 다르게 할 점']];
-const KCLS = { '고민': '고민', '만족스러웠던 점': '만족', '아쉬웠던 점': '아쉬움', '노하우·꿀팁': '노하우' };
+const KC = { '고민': ['gomin', '고민'], '노하우·꿀팁': ['know', '노하우'], '만족스러웠던 점': ['good', '만족'], '아쉬웠던 점': ['bad', '아쉬움'] };
+const TC = { '이사': '이사', '시공': '시공', '이사·시공': '둘' };
 const $ = s => document.querySelector(s);
-const S = { get(k, d) { try { return JSON.parse(localStorage.getItem('oud3_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { localStorage.setItem('oud3_' + k, JSON.stringify(v)); } };
+const S = { get(k, d) { try { return JSON.parse(localStorage.getItem('oud4_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { localStorage.setItem('oud4_' + k, JSON.stringify(v)); } };
 const esc = s => String(s ?? '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-let role = null, kind = null, stage = null, topic = null, posts = [], filter = '전체', view = 'login';
+let role = null, kind = null, topic = null, stages = [], posts = [], qs = [], seg = '고민', view = 'login', openQ = null;
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); }
 function optGroup(el, items, cur, onPick, cls) {
@@ -146,7 +155,12 @@ function optGroup(el, items, cur, onPick, cls) {
     el.appendChild(b);
   });
 }
-function check() { $('#send').disabled = !($('#txt').value.trim() && stage && topic && (role === '예정자' || kind)); }
+function renderTags() {
+  const el = $('#stages'); el.innerHTML = '';
+  STAGES.forEach(s => { const b = document.createElement('button'); b.className = 'tg' + (stages.includes(s) ? ' on' : ''); b.textContent = s;
+    b.onclick = () => { stages = stages.includes(s) ? stages.filter(x => x !== s) : [...stages, s]; renderTags(); check(); }; el.appendChild(b); });
+}
+function check() { $('#send').disabled = !($('#txt').value.trim() && stages.length && topic && (role === '예정자' || kind)); }
 
 function show(v) {
   const me = S.get('me', null);
@@ -156,35 +170,34 @@ function show(v) {
   $('#vLogin').classList.toggle('hidden', v !== 'login');
   $('#vWrite').classList.toggle('hidden', v !== 'write');
   $('#vBrowse').classList.toggle('hidden', v !== 'browse');
-  $('#tabs').classList.toggle('hidden', v === 'login'); $('#whoBox').classList.toggle('hidden', v === 'login'); $('#enter').classList.toggle('hidden', v !== 'login'); $('#send').classList.toggle('hidden', v !== 'write'); $('#bottom').classList.toggle('hidden', v === 'browse');
+  $('#tabs').classList.toggle('hidden', v === 'login');
+  $('#whoBox').classList.toggle('hidden', v === 'login');
+  $('#enter').classList.toggle('hidden', v !== 'login');
+  $('#send').classList.toggle('hidden', v !== 'write');
+  $('#bottom').classList.toggle('hidden', v === 'browse');
   if (me) {
     $('#tabWrite').classList.toggle('hidden', me.role === '구성원');
     $('#tabWrite').textContent = me.role === '완료자' ? '경험 남기기' : '고민 남기기';
-    const rl = me.role === '구성원' ? '구성원' : me.role;
-    $('#whoName').textContent = me.nick; $('#whoRole').textContent = rl;
-    document.querySelectorAll('.js-whoName').forEach(x => x.textContent = me.nick);
-    document.querySelectorAll('.js-whoRole').forEach(x => x.textContent = rl);
+    $('#whoName').textContent = me.nick; $('#whoRole').textContent = me.role;
   }
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === v));
   if (v === 'write') setupWrite(me);
-  if (v === 'browse') renderList();
+  if (v === 'browse') { if (me && me.role === '완료자' && !S.get('segSet', false)) seg = '고민'; renderList(); }
   window.scrollTo(0, 0);
 }
 function setupWrite(me) {
   role = me.role; const pre = role === '예정자';
   $('#inTitle').textContent = pre ? '어떤 점이 고민되나요?' : '어떤 경험을 나눠 주실래요?';
   $('#inLead').textContent = pre ? '이사·시공을 준비하며 고민되는 점을 하나씩 남겨 주세요. 여러 개 남겨도 좋아요.' : '먼저 해 보신 경험을 하나씩 남겨 주세요. 여러 개 남겨도 좋아요.';
-  $('#qTopic').textContent = pre ? '이사와 시공 중 어떤 고민인가요?' : '이사와 시공 중 어떤 경험인가요?';
-  $('#qStage').textContent = pre ? '어느 단계에서 생긴 고민인가요?' : '어느 단계에서 겪은 일인가요?';
-  $('#qText').textContent = pre ? '고민을 적어 주세요 (한 번에 하나씩)' : '내용을 적어 주세요 (한 번에 하나씩)';
+  $('#qText').textContent = pre ? '고민을 적어 주세요' : '경험을 적어 주세요';
   $('#txt').placeholder = pre ? '예) 견적이 업체마다 너무 달라서 적정가를 모르겠어요' : '예) 견적은 최소 3곳 받아서 항목별로 비교했어요';
+  $('#qTopic').textContent = pre ? '이사와 시공 중 어떤 고민인가요?' : '이사와 시공 중 어떤 경험인가요?';
+  $('#qStage').textContent = pre ? '어느 단계의 고민인가요?' : '어느 단계의 경험인가요?';
   $('#kindCard').classList.toggle('hidden', pre);
-  $('#nStage').textContent = pre ? '2' : '3'; $('#nText').textContent = pre ? '3' : '4';
-  $('#send').textContent = '보드에 올리기';
-  optGroup($('#topics'), TOPICS.map(([v]) => [v, v === '이사·시공' ? '둘 다' : v]), topic, v => topic = v, 'center');
+  $('#nTopic').textContent = pre ? '2' : '3'; $('#nStage').textContent = pre ? '3' : '4';
+  optGroup($('#topics'), TOPICS.map(([v, l]) => [v, l]), topic, v => topic = v, 'center');
   optGroup($('#kinds'), KINDS, kind, v => kind = v);
-  optGroup($('#stages'), STAGES.map(([v, d]) => [v, v, d]), stage, v => stage = v);
-  check();
+  renderTags(); check();
 }
 
 // 입장
@@ -193,8 +206,8 @@ document.querySelectorAll('#roles .opt').forEach(b => b.onclick = () => {
   document.querySelectorAll('#roles .opt').forEach(x => x.classList.remove('on')); b.classList.add('on'); pickRole = b.dataset.role; loginCheck(); });
 function loginCheck() { $('#enter').disabled = !($('#nick').value.trim() && pickRole); }
 $('#nick').addEventListener('input', loginCheck);
-$('#enter').onclick = () => { S.set('me', { nick: $('#nick').value.trim().slice(0, 12), role: pickRole }); kind = stage = topic = null; show(pickRole === '구성원' ? 'browse' : 'write'); };
-document.querySelectorAll('.js-logout').forEach(b => b.onclick = () => { const me = S.get('me', null); if (me) $('#nick').value = me.nick; S.set('me', null); show('login'); });
+$('#enter').onclick = () => { S.set('me', { nick: $('#nick').value.trim().slice(0, 12), role: pickRole }); kind = topic = null; stages = []; seg = '고민'; show(pickRole === '구성원' ? 'browse' : 'write'); };
+$('#logout').onclick = () => { const me = S.get('me', null); if (me) $('#nick').value = me.nick; S.set('me', null); show('login'); };
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.tab));
 
 // 남기기
@@ -203,40 +216,52 @@ $('#send').onclick = async () => {
   const me = S.get('me', null); if (!me) return show('login');
   const body = $('#txt').value.trim(); if (!body) return;
   $('#send').disabled = true; $('#send').textContent = '올리는 중…';
-  const ok = await OUDData.add({ nickname: me.nick, role: me.role, kind: me.role === '예정자' ? '고민' : kind, topic, stage, body });
+  const ok = await OUDData.add({ nickname: me.nick, role: me.role, kind: me.role === '예정자' ? '고민' : kind, topic, stages, stage: stages[0], body });
   if (!ok) toast('전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.');
-  else { toast('보드에 올라갔어요. 더 있으면 이어서 남겨 주세요.'); $('#txt').value = ''; $('#cnt').textContent = '0'; load(); }
+  else { toast('보드에 올라갔어요. 더 있으면 이어서 남겨 주세요.'); $('#txt').value = ''; $('#cnt').textContent = '0'; stages = []; renderTags(); load(); }
   $('#send').textContent = '보드에 올리기'; check();
 };
 
 // 전체 보기
-function renderFilter() {
-  const opts = [['전체', '전체'], ['고민', '고민'], ['노하우·꿀팁', '노하우'], ['만족스러웠던 점', '만족'], ['아쉬웠던 점', '아쉬움']];
-  $('#filter').innerHTML = '';
-  opts.forEach(([v, l]) => { const n = v === '전체' ? posts.length : posts.filter(p => p.kind === v).length;
-    const b = document.createElement('button'); b.className = 'chip' + (v === filter ? ' on' : ''); b.textContent = `${l} ${n}`;
-    b.onclick = () => { filter = v; renderList(); }; $('#filter').appendChild(b); });
-}
+document.querySelectorAll('#seg button').forEach(b => b.onclick = () => { seg = b.dataset.f; renderList(); });
+const stagesOf = p => (p.stages && p.stages.length ? p.stages : (p.stage ? [p.stage] : []));
 function renderList() {
-  renderFilter();
+  const me = S.get('me', null) || {};
+  const staff = me.role === '구성원';
+  const G = posts.filter(p => p.kind === '고민'), E = posts.filter(p => p.kind !== '고민');
+  $('#cG').textContent = G.length; $('#cE').textContent = E.length;
+  document.querySelectorAll('#seg button').forEach(b => b.classList.toggle('on', b.dataset.f === seg));
+  $('#listhead').textContent = seg === '고민' ? (staff ? '예정자들이 남긴 고민이에요. 공감을 누르거나, 더 궁금한 점을 질문으로 남겨 주세요.' : '예정자들이 남긴 고민이에요. 나도 공감되면 공감을 눌러 주세요.') : '먼저 해 본 선배들이 남긴 경험과 노하우예요.';
   const liked = S.get('liked', {});
-  const rows = posts.filter(p => filter === '전체' || p.kind === filter);
-  $('#list').innerHTML = rows.length ? rows.map(p => `
-    <div class="post k-${KCLS[p.kind]}">
-      <div class="meta"><span class="tag t-${KCLS[p.kind]}">${esc(p.kind === '노하우·꿀팁' ? '노하우' : p.kind === '만족스러웠던 점' ? '만족' : p.kind === '아쉬웠던 점' ? '아쉬움' : '고민')}</span>${p.topic ? `<span class="stg">${esc(p.topic)}</span>` : ''}<span class="stg">${esc(p.stage)}</span><span class="nick">${esc(p.nickname)}</span></div>
+  const rows = seg === '고민' ? G : E;
+  $('#list').innerHTML = rows.length ? rows.map(p => {
+    const [kc, kl] = KC[p.kind] || ['', p.kind];
+    const myQ = qs.filter(q => q.post_id === p.id);
+    const isG = p.kind === '고민';
+    return `<div class="card ${isG ? 'gomin' : 'exp ' + kc}">
+      <div class="head"><span class="kind ${kc}">${kl}</span>${p.topic ? `<span class="topic ${TC[p.topic] || ''}">${esc(p.topic)}</span>` : ''}<span class="nick">${esc(p.nickname)}</span></div>
       <div class="body">${esc(p.body)}</div>
-      ${p.kind === '고민' ? `<button class="like ${liked[p.id] ? 'on' : ''}" data-id="${p.id}"><span style="color:var(--red)">${liked[p.id] ? '♥' : '♡'}</span> 나도 공감해요 ${p.likes}</button>` : ''}
-    </div>`).join('') : '<div class="empty">아직 올라온 내용이 없어요.<br>조금만 기다려 주세요!</div>';
+      <div class="stags">${stagesOf(p).map(s => `<span>${esc(s)}</span>`).join('')}</div>
+      ${isG ? `<div class="acts"><button class="act like ${liked[p.id] ? 'on' : ''}" data-id="${p.id}"><span class="h">${liked[p.id] ? '♥' : '♡'}</span>공감 ${p.likes}</button>${staff ? `<button class="act ask" data-id="${p.id}">질문하기${myQ.length ? ' ' + myQ.length : ''}</button>` : ''}</div>` : ''}
+      ${isG && myQ.length ? `<div class="qs">${myQ.map(q => `<div class="q"><b>질문</b><div>${esc(q.body)}<em>${esc(q.nickname)}</em></div></div>`).join('')}</div>` : ''}
+      ${isG && staff && openQ === p.id ? `<div class="qform"><input type="text" id="qin" maxlength="200" placeholder="고객에게 묻고 싶은 질문"><button id="qsend" data-id="${p.id}">등록</button></div>` : ''}
+    </div>`; }).join('') : `<div class="empty">아직 올라온 ${seg === '고민' ? '고민' : '경험'}이 없어요.<br>조금만 기다려 주세요!</div>`;
   document.querySelectorAll('.like').forEach(b => b.onclick = async () => {
     const id = +b.dataset.id; const lk = S.get('liked', {}); const on = !lk[id];
     if (on) lk[id] = 1; else delete lk[id]; S.set('liked', lk);
     const n = await OUDData.like(id, on);
     const p = posts.find(x => x.id === id); if (p && n !== null) p.likes = n; renderList();
   });
+  document.querySelectorAll('.ask').forEach(b => b.onclick = () => { openQ = openQ === +b.dataset.id ? null : +b.dataset.id; renderList(); setTimeout(() => $('#qin') && $('#qin').focus(), 50); });
+  const qsend = $('#qsend');
+  if (qsend) qsend.onclick = async () => { const v = $('#qin').value.trim(); if (!v) return; qsend.disabled = true;
+    const ok = await OUDData.ask(+qsend.dataset.id, (S.get('me', {}) || {}).nick || '구성원', v);
+    if (ok) { toast('질문이 등록됐어요.'); openQ = null; load(); } else { toast('등록에 실패했어요. 다시 눌러 주세요.'); qsend.disabled = false; } };
 }
 async function load() {
-  const data = await OUDData.list('desc');
-  if (data) { posts = data; if (view === 'browse') renderList(); }
+  const [data, q] = await Promise.all([OUDData.list('desc'), OUDData.questions()]);
+  if (data) posts = data; if (q) qs = q;
+  if (view === 'browse' && !(document.activeElement && document.activeElement.id === 'qin')) renderList();
 }
 OUDData.subscribe(load);
 setInterval(load, 8000);
