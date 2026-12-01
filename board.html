@@ -46,15 +46,15 @@ button{font-family:inherit}
 .cover .k1{font-size:2.6vw;letter-spacing:.02em;margin-bottom:1.2vw;color:#5A3A12}
 .cover .k2{font-size:7.6vw;line-height:1.12;letter-spacing:-.01em}
 .cover .k3{font-size:2.6vw;margin-top:1.6vw;color:#5A3A12}
-.cover .k4{position:absolute;bottom:2.2vw;left:0;right:0;font-family:'Pretendard';font-size:1.25vw;font-weight:600;color:#5A3A12;opacity:.85}
+.cover .k4{position:absolute;bottom:1.6vw;left:50%;transform:translateX(-50%);font-family:'Pretendard';font-size:1.2vw;font-weight:700;color:#5A3A12;background:rgba(255,248,214,.92);border-radius:40px;padding:.6vw 1.6vw;white-space:nowrap}
 
 /* ===== 자기소개 ===== */
-.intro .cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-content:center;margin-top:10px}
-.icard{border:1px solid var(--line);border-radius:16px;padding:40px 36px 44px;display:flex;flex-direction:column;gap:22px;min-height:420px;background:#fff;position:relative;overflow:hidden}
-.icard .n{font-size:22px;font-weight:800;color:var(--p)}
-.icard .ic{width:96px;height:96px;border-radius:24px;background:var(--p-l);display:flex;align-items:center;justify-content:center}
-.icard b{font-size:36px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
-.icard span{font-size:21px;color:var(--t2);line-height:1.55;margin-top:auto;word-break:keep-all}
+.intro .cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;min-height:0}
+.icard{border:1px solid var(--line);border-radius:20px;padding:48px 44px;display:flex;flex-direction:column;gap:26px;background:#fff;position:relative;overflow:hidden}
+.icard .n{font-size:26px;font-weight:800;color:var(--p)}
+.icard .ic{width:120px;height:120px;border-radius:30px;background:var(--p-l);display:flex;align-items:center;justify-content:center}
+.icard b{font-size:46px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.icard span{font-size:24px;color:var(--t2);line-height:1.6;margin-top:auto;word-break:keep-all;background:var(--fill);border-radius:12px;padding:20px 24px}
 
 /* ===== 진행 방식 ===== */
 .sched{flex-direction:row;gap:48px}
@@ -101,13 +101,16 @@ button{font-family:inherit}
 .rhead.a{background:var(--p)} .rhead.b{background:#2F3438}
 .rhead small{font-size:14px;font-weight:800;letter-spacing:.12em;border:1.5px solid rgba(255,255,255,.7);border-radius:4px;padding:3px 7px}
 .rhead b{font-size:28px;font-weight:800}
-.rgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
-.rc{border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;background:#fff}
-.rc .no{position:absolute;right:20px;top:14px;font-size:54px;font-weight:900;color:#F1F3F5;letter-spacing:-.04em}
-.rc .ic{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative}
+.rgrid{flex:1;display:grid;grid-template-rows:repeat(4,1fr);gap:14px;min-height:0}
+.rc{border:1px solid var(--line);border-radius:14px;padding:0 30px 0 24px;display:grid;grid-template-columns:84px 1fr 70px;align-items:center;gap:24px;background:#fff}
+.rc .ic{width:84px;height:84px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.rc .ic svg{width:44px;height:44px}
 .rcol.a .rc .ic{background:var(--p-l)} .rcol.b .rc .ic{background:#F1F3F5}
-.rc b{font-size:27px;font-weight:800;line-height:1.3;letter-spacing:-.02em;word-break:keep-all;position:relative;margin-top:auto}
-.rc span{font-size:18px;color:var(--t2);line-height:1.5;word-break:keep-all;position:relative}
+.rc .tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rc b{font-size:32px;font-weight:800;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
+.rc span{font-size:20px;color:var(--t2);line-height:1.45;word-break:keep-all}
+.rc .no{font-size:44px;font-weight:900;color:#E9ECEF;letter-spacing:-.04em;text-align:right}
+.rcol.a .rc .no{color:#CBEBFF}
 
 /* ===== 타이머 ===== */
 .timer{align-items:center;justify-content:center;text-align:center;padding-top:24px}
@@ -123,7 +126,7 @@ button{font-family:inherit}
 .ctrl button.main{background:var(--p);border-color:var(--p);color:#fff;min-width:170px}
 .ctrl .set{display:flex;align-items:center;gap:8px;margin-left:16px;padding-left:24px;border-left:1px solid var(--line)}
 .ctrl .set label{font-size:18px;font-weight:700;color:var(--t2)}
-.ctrl .set input{width:150px;height:58px;border:1px solid var(--line2);border-radius:6px;font-size:24px;font-weight:700;text-align:center;font-family:inherit;outline:none;font-variant-numeric:tabular-nums}
+.ctrl .set input{width:230px;height:58px;border:1px solid var(--line2);border-radius:6px;font-size:22px;font-weight:700;text-align:center;font-family:inherit;outline:none;font-variant-numeric:tabular-nums}
 .ctrl .set input:focus{border-color:var(--p)}
 .ctrl .set button{background:#2F3438;border-color:#2F3438;color:#fff}
 .timer .msg{font-size:18px;color:var(--t2);margin-top:20px}
@@ -161,7 +164,7 @@ button{font-family:inherit}
 .section .lbl{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .section .lbl:before{content:'';width:16px;height:16px;border-radius:3px;background:var(--c)}
 .section .lbl em{font-style:normal;color:var(--p)}
-.notes{flex:1;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;padding:4px}
+.notes{flex:1;overflow:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:16px 14px;padding:14px 4px 4px}
 .note{width:250px;min-height:170px;padding:16px 16px 12px;border-radius:3px;font-size:18px;line-height:1.5;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 14px rgba(0,0,0,.07);display:flex;flex-direction:column;word-break:keep-all;overflow-wrap:anywhere}
 .note.know{background:#FFF0A8} .note.good{background:#D3F5DA} .note.bad{background:#FFD9E4}
 .note:nth-child(3n+1){transform:rotate(-.8deg)} .note:nth-child(3n+2){transform:rotate(.7deg)}
@@ -318,8 +321,8 @@ function coverSVG() {
   <g filter="url(#cray)">
     ${snow}
     ${round(150, 150, 74, '#2F8A2E')}
-    ${cyp(395, 70, 66, 210, '#4CA640', 'dash')}${cyp(455, 60, 70, 222, '#1F6B2A', 'dash')}${cyp(520, 76, 66, 206, '#4CA640', 'dash')}
-    ${dome(1040, 70, 210, 140, '#93B93B')}
+    ${cyp(345, 40, 62, 190, '#4CA640', 'dash')}${cyp(402, 30, 66, 202, '#1F6B2A', 'dash')}${cyp(462, 44, 62, 186, '#4CA640', 'dash')}
+    ${dome(1150, 40, 200, 130, '#93B93B')}
     ${pine(1430, 60, 120, '#3F6F2A', true)}
     ${cone(115, 380, 160, 210, '#1E6B2A')}
     ${bush(1430, 410, '#2E9A3A', '#1D6B24')}
@@ -328,9 +331,9 @@ function coverSVG() {
     ${box(60, 780, 120, 92)}
     ${gift(1150, 790, 96, '#E8483B')}
     ${gift(1272, 812, 70, '#2E86DE')}
-    ${dome(560, 728, 170, 120, '#4BB543')}
-    ${pine(790, 720, 90, '#2C6E2F', false)}
-    ${cyp(980, 690, 74, 190, '#88A93A', 'dashD')}
+    ${dome(520, 770, 160, 110, '#4BB543')}
+    ${pine(700, 790, 72, '#2C6E2F', false)}
+    ${cyp(1010, 750, 70, 170, '#88A93A', 'dashD')}
     ${round(1480, 780, 70, '#8FBF3A')}
     ${box(1360, 820, 96, 70)}
   </g>
@@ -341,7 +344,7 @@ function coverSVG() {
 
 /* ===== 픽토그램 ===== */
 const PIC = {
-  checkin: `<svg width="56" height="56" viewBox="0 0 56 56"><g class="a-swing"><path d="M28 4v8" stroke="#0AA5FF" stroke-width="3" stroke-linecap="round"/><rect x="12" y="12" width="32" height="38" rx="6" fill="#fff" stroke="#0AA5FF" stroke-width="3"/><circle cx="28" cy="26" r="5.5" fill="#0AA5FF"/><path d="M19 42c2-6 16-6 18 0" stroke="#0AA5FF" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`,
+  checkin: `<svg width="56" height="56" viewBox="0 0 56 56"><g class="a-swing"><path d="M28 4v8" stroke="#0AA5FF" stroke-width="3" stroke-linecap="round"/><rect x="12" y="12" width="32" height="38" rx="6" fill="#fff" stroke="#0AA5FF" stroke-width="3"/><circle cx="28" cy="25" r="5.5" fill="#0AA5FF"/><path d="M18.5 41a9.5 8 0 0119 0z" fill="#0AA5FF"/></g></svg>`,
   intro: `<svg width="56" height="56" viewBox="0 0 56 56"><path d="M10 22h8l16-10v32L18 34h-8z" fill="#0AA5FF"/><path d="M14 34l3 10h6l-3-10" fill="#0AA5FF"/><path class="a-wave" d="M40 20q6 8 0 16" stroke="#0AA5FF" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-wave d2" d="M45 15q10 13 0 26" stroke="#0AA5FF" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
   talk: `<svg width="56" height="56" viewBox="0 0 56 56"><g class="a-pop"><path d="M6 10h28a4 4 0 014 4v14a4 4 0 01-4 4H18l-8 7v-7H6a4 4 0 01-4-4V14a4 4 0 014-4z" fill="#0AA5FF"/><circle cx="13" cy="21" r="2.4" fill="#fff"/><circle cx="20" cy="21" r="2.4" fill="#fff"/><circle cx="27" cy="21" r="2.4" fill="#fff"/></g><g class="a-pop d2"><path d="M50 26H30a4 4 0 00-4 4v10a4 4 0 004 4h12l7 6v-6h1a4 4 0 004-4V30a4 4 0 00-4-4z" fill="#FFB400"/></g></svg>`,
   break: `<svg width="56" height="56" viewBox="0 0 56 56"><path class="a-steam" d="M20 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-steam d2" d="M30 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 22h32v14a12 12 0 01-12 12h-8a12 12 0 01-12-12z" fill="#0AA5FF"/><path d="M42 26h4a6 6 0 010 12h-4" stroke="#0AA5FF" stroke-width="3.5" fill="none"/></svg>`,
@@ -390,7 +393,7 @@ function render() {
   } else if (step === 'intro') {
     const items = [['app', '오늘의집을 사용한 지<br>얼마나 되셨나요?', '예) 3년 정도 됐어요'], ['why', '오늘의집을 처음<br>사용하게 된 계기는?', '예) 신혼집 준비하면서 집들이 글을 보려고'], ['move', '이사·시공 시기와<br>지금 진행 단계는?', '예) 내년 2월 이사 예정, 지금 견적 받는 중<br>예) 지난달 욕실 시공을 마쳤어요']];
     h = `<div class="slide intro"><div class="eyebrow">시작하기 전에</div><div class="ttl">간단히 나를 소개해 주세요</div>
-      <div class="cards">${items.map((t, i) => `<div class="icard"><div class="ic">${INTRO_IC[t[0]].replace(/width="34" height="34"/, 'width="52" height="52"')}</div><div class="n">0${i + 1}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div></div>`;
+      <div class="cards">${items.map((t, i) => `<div class="icard"><div class="ic">${INTRO_IC[t[0]].replace(/width="34" height="34"/, 'width="64" height="64"')}</div><div class="n">0${i + 1}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div></div>`;
   } else if (step === 'sched') {
     const now = new Date(), hm = now.getHours() * 60 + now.getMinutes();
     const isNow = r => { const m = r.match(/(\d+):(\d+) ~ (\d+):(\d+)/); if (!m) return false; const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4]; return hm >= a && hm < b; };
@@ -402,7 +405,7 @@ function render() {
   } else if (step === 'rules') {
     const A = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '업체 실명 비방은 피해 주세요', '경험은 자유롭게, 특정 업체 비방은 빼 주세요'], ['mic', '오늘 대화는 녹음돼요', '리서치 목적으로만 사용해요']];
     const B = [['eye', '1부는 지켜봐 주세요', '고객 대화를 먼저 듣고, 질문은 2부에서 해요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '서비스 설명보다 고객 이야기를 먼저 들어요']];
-    const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><span class="no">0${i + 1}</span><div class="ic">${RULE_IC[r[0]]}</div><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}</div></div>`;
+    const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><div class="ic">${RULE_IC[r[0]]}</div><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div><span class="no">0${i + 1}</span></div>`).join('')}</div></div>`;
     h = `<div class="slide rules"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A)}${col('b', 'STAFF', '오늘의집 구성원께', B)}</div></div>`;
   } else if (step === 't1' || step === 't2') {
     const k = step, info = EVENT.timers[k], left = tLeft(k), t = T[k], cls = tCls(left);
@@ -410,7 +413,7 @@ function render() {
       <div class="digits" id="digits" title="클릭하면 시간을 직접 입력해요">${mmss(left)}</div>
       <div class="pbar"><i id="pfill" style="width:${t.total ? left / t.total * 100 : 0}%"></i></div>
       <div class="ctrl"><button class="main" id="tGo">${t.endAt ? '일시정지' : left === 0 ? '종료' : '시작'}</button><button id="tMinus">−1분</button><button id="tPlus">+1분</button><button id="tReset">처음부터 (${info.min}분)</button>
-        <div class="set"><label for="tIn">직접 입력</label><input id="tIn" placeholder="예: 15 또는 12:30" autocomplete="off"><button id="tApply">적용</button></div></div>
+        <div class="set"><label for="tIn">직접 입력</label><input id="tIn" placeholder="15 또는 12:30" autocomplete="off"><button id="tApply">적용</button></div></div>
       <div class="msg">${left === 0 ? '시간이 다 됐어요! 마무리해 주세요' : 'Space 시작/일시정지 · T 시간 직접 입력 · 남은 5분, 1분에 색이 바뀌어요'}</div></div>`;
   } else if (step === 'gomin') {
     h = `<div class="slide"><div class="head"><div><div class="eyebrow">1부 · 예정자 테이블</div><div class="ttl">이런 점이 고민돼요</div></div>
