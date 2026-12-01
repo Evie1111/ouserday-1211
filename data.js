@@ -7,7 +7,7 @@
       const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: order === 'asc' }).limit(1000);
       return error ? null : data;
     },
-    async add(row) {      // { nickname, role, kind, stage, body }
+    async add(row) {      // { nickname, role, kind, topic, stage, body }
       const { error } = await sb.from('posts').insert(row);
       return !error;
     },
@@ -15,6 +15,7 @@
       const { data } = await sb.rpc('like_post', { p_id: id, p_delta: on ? 1 : -1 });
       return typeof data === 'number' ? data : null;
     },
+    async attach(noteId, gominId, key) { const { error } = await sb.rpc('attach_note', { p_note: noteId, p_gomin: gominId, p_key: key }); return error ? error.message : null; },
     async hide(id, key) { const { error } = await sb.rpc('hide_post', { p_id: id, p_key: key }); return error ? error.message : null; },
     async reset(key) { const { error } = await sb.rpc('reset_posts', { p_key: key }); return error ? error.message : null; },
     subscribe(onChange) { sb.channel('posts-' + Math.random().toString(36).slice(2)).on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => onChange()).subscribe(); }
