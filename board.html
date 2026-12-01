@@ -46,7 +46,7 @@ button{font-family:inherit}
 .cover .k1{font-size:2.5vw;letter-spacing:.02em;margin-bottom:1vw;color:#0AA5FF}
 .cover .k2{font-size:7.4vw;line-height:1.12;letter-spacing:-.01em}
 .cover .k3{font-size:2.5vw;margin-top:1.4vw;color:#FF4B3E}
-.cover .k4{position:absolute;top:1.4vw;right:1.6vw;font-family:'Pretendard';font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,80,140,.28);border-radius:40px;padding:.5vw 1.2vw;white-space:nowrap}
+.cover .k4{position:absolute;top:1.3vw;left:50%;transform:translateX(-50%);font-family:'Pretendard';font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,80,140,.28);border-radius:40px;padding:.5vw 1.2vw;white-space:nowrap}
 
 /* ===== 자기소개 ===== */
 .intro .cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px;min-height:0;align-content:center}
@@ -324,7 +324,7 @@ function coverSVG() {
       <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="4" result="w"/>
       <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.4 1.5" result="ga"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.0 1.42" result="ga"/>
       <feComposite in="d" in2="ga" operator="in"/>
     </filter>
     <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
@@ -344,7 +344,7 @@ function coverSVG() {
   <rect width="1600" height="900" filter="url(#paper)"/>
   <g filter="url(#cray)">
     ${snow}
-    ${flake(560, 90, 14)}${flake(1060, 70, 12)}${flake(1300, 300, 10)}${flake(300, 330, 11)}${flake(1540, 420, 12)}
+    ${flake(440, 300, 14)}${flake(1120, 60, 12)}${flake(1300, 300, 10)}${flake(300, 330, 11)}${flake(1540, 420, 12)}
     ${pine(110, 70, 92, '#2B8A3E', false)}${pine(235, 110, 70, '#37B24D', false)}
     ${round(1250, 120, 54, '#2F9E44')}
     ${pine(1460, 70, 112, '#2B8A3E', true)}
@@ -358,7 +358,8 @@ function coverSVG() {
     <path d="M1062 768 Q1110 758 1162 800" stroke="#FFD43B" stroke-width="4" fill="none"/>
     ${truck(1150, 654)}
   </g>
-  <path d="${d}" fill="#FFFFFF" fill-opacity=".95" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"/>
+  <path d="${d}" fill="#FFFFFF"/>
+  <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"/>
   <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity=".8" transform="translate(9 -7)" filter="url(#chalk)"/>
 </svg>`;
 }
