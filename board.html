@@ -69,7 +69,7 @@
 </div>
 <main id="main"></main>
 <div class="edit hidden" id="editBadge">편집 모드 (E)</div>
-<div class="help">1~5 화면 전환 · 2부에서 ←/→ 고민 넘기기 · E 편집</div>
+<div class="help">1~5 화면 전환 · 2부에서 ←/→ 고민 넘기기 · E 편집 · Shift+R 전체 초기화</div>
 
 <script>
 const STAGES = ['정보 탐색', '업체 선택·견적', '계약·결제', '진행·커뮤니케이션', '마무리·입주 후', '기타'];
@@ -127,6 +127,7 @@ document.addEventListener('keydown', ev => {
   if (ev.target.tagName === 'INPUT') return;
   const i = '12345'.indexOf(ev.key); if (i >= 0) setView(VIEWS[i][0]);
   if (ev.key === 'e' || ev.key === 'E') { editing = !editing; document.body.classList.toggle('editing', editing); document.getElementById('editBadge').classList.toggle('hidden', !editing); }
+  if (ev.key === 'R' && ev.shiftKey) { if (!KEY) return alert('초기화는 진행자용 주소(key 포함)에서만 할 수 있어요.'); if (confirm('지금까지 올라온 내용을 모두 지울까요? 되돌릴 수 없어요.')) sb.rpc('reset_posts', { p_key: KEY }).then(({ error }) => { if (error) alert('초기화 실패: ' + error.message); else { last = ''; load(); } }); }
   if (view === 'two' && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { const n = top10().length; twoIdx = (twoIdx + (ev.key === 'ArrowRight' ? 1 : -1) + n) % Math.max(1, n); render(); }
 });
 
