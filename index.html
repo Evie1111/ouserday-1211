@@ -10,132 +10,115 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <style>
-  :root{--blue:#0AA5FF;--blue-d:#0084D1;--blue-l:#E8F6FF;--ink:#16191d;--sub:#5f6773;--line:#e3e7ec;--bg:#f3f6fa}
+  :root{--p:#0AA5FF;--p-l:#E7F6FF;--t1:#2F3438;--t2:#828C94;--t3:#C2C8CC;--line:#EAEDEF;--line2:#DADDE0;--fill:#F7F9FA;--red:#FF7777}
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:18px}
-  .wrap{max-width:520px;margin:0 auto;padding:0 18px 110px}
-  .hero{background:linear-gradient(160deg,#0AA5FF 0%,#38bdf8 100%);color:#fff;margin:0 -18px 20px;padding:22px 22px 26px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-  .hero:after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
-  .hero .badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;margin-bottom:12px}
-  .hero h1{font-size:27px;line-height:1.35;font-weight:800}
-  .hero p{font-size:17px;line-height:1.55;opacity:.95;margin-top:8px}
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 0 12px}
-  .brand{font-weight:800;font-size:16px;color:var(--blue)}
-  .who{font-size:15px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .who b{color:var(--ink)}
-  .pill{font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--blue-l);color:var(--blue-d)}
-  .link{background:none;border:none;color:var(--sub);font-size:15px;text-decoration:underline;cursor:pointer;font-family:inherit}
-  h2.page{font-size:27px;line-height:1.35;font-weight:800;margin:6px 0 8px}
-  p.lead{color:var(--sub);font-size:17px;line-height:1.55;margin-bottom:18px}
-  .card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 2px 10px rgba(20,40,80,.06);margin-bottom:14px}
-  .q{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-bottom:14px;line-height:1.35}
-  .q .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
-  input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:15px;font-size:18px;font-family:inherit;outline:none;background:#fff;color:var(--ink)}
-  input[type=text]:focus,textarea:focus{border-color:var(--blue)}
-  textarea{min-height:130px;resize:vertical;line-height:1.55}
-  .hint{font-size:15px;color:var(--sub);margin-top:10px;line-height:1.5}
-  .count{font-size:14px;color:var(--sub);text-align:right;margin-top:6px}
-  .opts{display:grid;gap:10px}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:#fff;color:var(--t1);min-height:100vh;-webkit-font-smoothing:antialiased;font-size:17px}
+  .wrap{max-width:560px;margin:0 auto;padding:0 0 100px}
+  .appbar{position:sticky;top:0;z-index:5;height:56px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line)}
+  .appbar .ttl{font-size:18px;font-weight:700}
+  .appbar .ttl span{color:var(--p)}
+  .who{font-size:14px;color:var(--t2);display:flex;align-items:center;gap:6px}
+  .who b{color:var(--t1);font-weight:700}
+  .link{background:none;border:none;color:var(--t2);font-size:14px;cursor:pointer;font-family:inherit;padding:4px 0 4px 6px}
+  .tabbar{position:sticky;top:56px;z-index:5;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+  .tabbar button{flex:1;height:50px;background:none;border:none;font-family:inherit;font-size:17px;font-weight:700;color:var(--t1);cursor:pointer;position:relative}
+  .tabbar button.on{color:var(--p)}
+  .tabbar button.on:after{content:'';position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--p)}
+  .intro{padding:28px 16px 22px}
+  .intro .badge{display:inline-block;font-size:13px;font-weight:700;color:var(--p);background:var(--p-l);border-radius:4px;padding:4px 8px;margin-bottom:12px}
+  .intro h1{font-size:25px;line-height:1.4;font-weight:700}
+  .intro p{font-size:16px;line-height:1.6;color:var(--t2);margin-top:8px}
+  .divider{height:8px;background:var(--fill)}
+  .sec{padding:24px 16px}
+  .sec + .sec{border-top:8px solid var(--fill)}
+  .sec h3{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:14px;display:flex;gap:6px}
+  .sec h3 .num{color:var(--p)}
+  input[type=text],textarea{width:100%;border:1px solid var(--line2);border-radius:4px;padding:14px;font-size:17px;font-family:inherit;outline:none;background:#fff;color:var(--t1)}
+  input::placeholder,textarea::placeholder{color:var(--t3)}
+  input[type=text]:focus,textarea:focus{border-color:var(--p)}
+  textarea{min-height:130px;resize:vertical;line-height:1.6}
+  .hint{font-size:14px;color:var(--t2);margin-top:8px;line-height:1.5}
+  .count{font-size:13px;color:var(--t2);text-align:right;margin-top:6px}
+  .opts{display:grid;gap:8px}
   .opts.c2{grid-template-columns:1fr 1fr} .opts.c3{grid-template-columns:1fr 1fr 1fr}
-  .opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);transition:all .15s}
-  .opt b{display:block;font-size:18px;font-weight:800}
-  .opt span{display:block;font-size:15px;color:var(--sub);line-height:1.4;margin-top:3px}
-  .opt.center{text-align:center} .opt.center b{font-size:18px}
-  .opt.on{border-color:var(--blue);background:var(--blue-l);box-shadow:0 0 0 3px rgba(10,165,255,.15)}
-  .opt.on b{color:var(--blue-d)}
-  .opt .ic{font-size:24px;display:block;margin-bottom:6px}
-  .btn{width:100%;border:none;border-radius:16px;padding:18px;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(10,165,255,.3)}
-  .btn:disabled{background:#c5cfd9;box-shadow:none;cursor:default}
-  .tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.05)}
-  .tabs button{flex:1;max-width:250px;background:#f1f4f8;border:none;border-radius:14px;padding:15px 0;font-size:18px;font-weight:800;color:var(--sub);font-family:inherit;cursor:pointer}
-  .tabs button.on{background:var(--blue);color:#fff}
-  .filter{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
-  .chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--sub)}
-  .chip.on{border-color:var(--blue);background:var(--blue);color:#fff}
-  .post{background:#fff;border-radius:18px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(20,40,80,.05);border-left:6px solid #ddd}
-  .post.k-고민{border-left-color:#FF922B} .post.k-노하우{border-left-color:#FCC419} .post.k-만족{border-left-color:#51CF66} .post.k-아쉬움{border-left-color:#FF6B8A}
-  .post .meta{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-  .tag{font-size:13px;font-weight:800;border-radius:8px;padding:4px 8px}
-  .t-고민{color:#d9480f;background:#fff4e6} .t-만족{color:#2b8a3e;background:#ebfbee} .t-아쉬움{color:#c2255c;background:#fff0f6} .t-노하우{color:#a06200;background:#fff9db}
-  .stg{font-size:13px;color:var(--sub);background:#f1f3f5;border-radius:8px;padding:4px 8px}
-  .nick{font-size:14px;color:var(--sub);margin-left:auto}
-  .post .body{font-size:18px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
-  .like{margin-top:12px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--sub)}
-  .like.on{border-color:#ff6b6b;color:#e03131;background:#fff5f5}
-  .empty{text-align:center;color:var(--sub);font-size:17px;padding:40px 0;line-height:1.6}
-  .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#16191d;color:#fff;padding:14px 20px;border-radius:14px;font-size:16px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;z-index:9;text-align:center}
+  .opt{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:13px 14px;text-align:left;cursor:pointer;font-family:inherit;color:var(--t1);display:flex;align-items:center;gap:12px;min-height:52px}
+  .opt .rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;position:relative}
+  .opt.on .rd{border-color:var(--p);background:var(--p)}
+  .opt.on .rd:after{content:'';position:absolute;left:6px;top:6px;width:7px;height:7px;border-radius:50%;background:#fff}
+  .opt .tx{flex:1}
+  .opt b{display:block;font-size:17px;font-weight:700;line-height:1.35}
+  .opt span{display:block;font-size:14px;color:var(--t2);line-height:1.4;margin-top:2px}
+  .opt.center{justify-content:center;text-align:center;padding:12px 6px}
+  .opt.center .rd{display:none}
+  .opt.center b{font-size:17px}
+  .opt.on{border-color:var(--p);background:var(--p-l)}
+  .opt.on b{color:var(--p)}
+  .opt .ic{display:none}
+  .chipopt{justify-content:center;text-align:center;padding:12px 8px}
+  .chipopt .rd{display:none}
+  .bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
+  .bottom .in{max-width:528px;margin:0 auto}
+  .btn{width:100%;height:54px;border:none;border-radius:4px;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--p);color:#fff}
+  .btn:disabled{background:var(--line2);color:#fff;cursor:default}
+  .filter{display:flex;gap:6px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .filter::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line2);background:#fff;border-radius:18px;height:36px;padding:0 14px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;color:var(--t1)}
+  .chip.on{border-color:var(--t1);background:var(--t1);color:#fff;font-weight:700}
+  .post{padding:18px 16px;border-bottom:1px solid var(--line)}
+  .post .meta{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;font-size:14px;color:var(--t2)}
+  .tag{font-size:13px;font-weight:700;border-radius:4px;padding:3px 7px}
+  .t-고민{color:#E8590C;background:#FFF4E6} .t-만족{color:#2B8A3E;background:#EBFBEE} .t-아쉬움{color:#E64980;background:#FFF0F6} .t-노하우{color:#0A8AD6;background:var(--p-l)}
+  .stg{font-size:14px;color:var(--t2)}
+  .dot{width:2px;height:2px;border-radius:50%;background:var(--t3)}
+  .nick{font-size:14px;color:var(--t2);margin-left:auto}
+  .post .body{font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+  .like{margin-top:12px;border:1px solid var(--line2);background:#fff;border-radius:4px;height:36px;padding:0 12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:var(--t1);display:inline-flex;align-items:center;gap:6px}
+  .like.on{border-color:var(--red);color:var(--red)}
+  .empty{text-align:center;color:var(--t2);font-size:16px;padding:60px 0;line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(47,52,56,.95);color:#fff;padding:12px 18px;border-radius:4px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:90%;z-index:9;text-align:center}
   .toast.show{opacity:1}
   .hidden{display:none!important}
-  .foot{font-size:14px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.6}
+  .foot{font-size:13px;color:var(--t2);text-align:center;padding:20px 16px;line-height:1.6;background:var(--fill)}
+  .page-h{padding:22px 16px 6px}
+  .page-h h2{font-size:22px;font-weight:700;line-height:1.4}
+  .page-h p{font-size:15px;color:var(--t2);margin-top:6px;line-height:1.5}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- 1. 입장 -->
+  <header class="appbar"><div class="ttl">이사·시공 <span>선후배 상담소</span></div><div class="who hidden" id="whoBox"><b id="whoName"></b>·<span id="whoRole"></span><button class="link js-logout">변경</button></div></header>
+  <nav class="tabbar hidden" id="tabs"><button data-tab="write" id="tabWrite">고민 남기기</button><button data-tab="browse">전체 보기</button></nav>
+
   <section id="vLogin">
-    <div class="hero">
-      <span class="badge">🎄 12월 O!User Day</span>
-      <h1>이사·시공 선후배 상담소에<br>오신 걸 환영해요!</h1>
-      <p>닉네임으로 들어와서 고민과 노하우를 남겨 주세요. 남겨 주신 내용은 앞 화면에 함께 띄워 이야기 나눠요.</p>
-    </div>
-    <div class="card">
-      <div class="q"><span class="n">1</span>오늘 쓸 닉네임을 적어 주세요</div>
+    <div class="intro"><span class="badge">12월 O!User Day</span><h1>이사·시공 선후배 상담소에<br>오신 걸 환영해요</h1><p>닉네임으로 들어와서 고민과 노하우를 남겨 주세요.<br>남겨 주신 내용은 앞 화면에 함께 띄워 이야기 나눠요.</p></div>
+    <div class="sec"><h3><span class="num">1</span>오늘 쓸 닉네임을 적어 주세요</h3>
       <input type="text" id="nick" maxlength="12" placeholder="예) 이사준비중" autocomplete="off">
-      <div class="hint">실명 대신 편하게 부를 수 있는 이름이면 돼요.</div>
-    </div>
-    <div class="card">
-      <div class="q"><span class="n">2</span>오늘 어떤 자리로 오셨나요?</div>
-      <div class="opts">
-        <button class="opt" data-role="예정자"><b>🏠 이사·시공을 앞두고 있어요</b><span>예정자 테이블 · 고민을 남겨요</span></button>
-        <button class="opt" data-role="완료자"><b>🔑 이사·시공을 먼저 마쳤어요</b><span>완료자 테이블 · 경험과 노하우를 남겨요</span></button>
-        <button class="opt" data-role="구성원"><b>💙 오늘의집 구성원이에요</b><span>참관 · 고객 이야기를 함께 보고 공감해요</span></button>
-      </div>
-    </div>
-    <button class="btn" id="enter" disabled>들어가기</button>
+      <div class="hint">실명 대신 편하게 부를 수 있는 이름이면 돼요.</div></div>
+    <div class="sec"><h3><span class="num">2</span>오늘 어떤 자리로 오셨나요?</h3>
+      <div class="opts" id="roles">
+        <button class="opt" data-role="예정자"><i class="rd"></i><div class="tx"><b>이사·시공을 앞두고 있어요</b><span>예정자 · 고민을 남겨요</span></div></button>
+        <button class="opt" data-role="완료자"><i class="rd"></i><div class="tx"><b>이사·시공을 먼저 마쳤어요</b><span>완료자 · 경험과 노하우를 남겨요</span></div></button>
+        <button class="opt" data-role="구성원"><i class="rd"></i><div class="tx"><b>오늘의집 구성원이에요</b><span>참관 · 고객 이야기를 보고 공감해요</span></div></button>
+      </div></div>
     <div class="foot">이름·연락처 등 개인정보는 받지 않아요.<br>닉네임과 남겨 주신 내용은 행사 진행에만 사용해요.</div>
   </section>
 
-  <!-- 2. 남기기 -->
   <section id="vWrite" class="hidden">
-    <div class="topbar"><div class="brand">이사·시공 선후배 상담소</div><div class="who"><b id="whoName"></b><span class="pill" id="whoRole"></span><button class="link js-logout">변경</button></div></div>
-    <h2 class="page" id="inTitle"></h2>
-    <p class="lead" id="inLead"></p>
-    <div class="card">
-      <div class="q"><span class="n">1</span><span id="qTopic"></span></div>
-      <div class="opts c3" id="topics"></div>
-    </div>
-    <div class="card" id="kindCard">
-      <div class="q"><span class="n">2</span>어떤 이야기를 남기실 건가요?</div>
-      <div class="opts" id="kinds"></div>
-    </div>
-    <div class="card">
-      <div class="q"><span class="n" id="nStage">2</span><span id="qStage"></span></div>
-      <div class="opts c2" id="stages"></div>
-    </div>
-    <div class="card">
-      <div class="q"><span class="n" id="nText">3</span><span id="qText"></span></div>
-      <textarea id="txt" maxlength="200"></textarea>
-      <div class="count"><span id="cnt">0</span>/200</div>
-    </div>
-    <button class="btn" id="send" disabled>보드에 올리기</button>
+    <div class="page-h"><h2 id="inTitle"></h2><p id="inLead"></p></div>
+    <div class="sec"><h3><span class="num">1</span><span id="qTopic"></span></h3><div class="opts c3" id="topics"></div></div>
+    <div class="sec" id="kindCard"><h3><span class="num">2</span>어떤 이야기를 남기실 건가요?</h3><div class="opts" id="kinds"></div></div>
+    <div class="sec"><h3><span class="num" id="nStage">2</span><span id="qStage"></span></h3><div class="opts c2" id="stages"></div></div>
+    <div class="sec"><h3><span class="num" id="nText">3</span><span id="qText"></span></h3><textarea id="txt" maxlength="200"></textarea><div class="count"><span id="cnt">0</span>/200</div></div>
   </section>
 
-  <!-- 3. 전체 보기 -->
   <section id="vBrowse" class="hidden">
-    <div class="topbar"><div class="brand">이사·시공 선후배 상담소</div><div class="who"><b class="js-whoName"></b><span class="pill js-whoRole"></span><button class="link js-logout">변경</button></div></div>
-    <h2 class="page">전체 보기</h2>
-    <p class="lead">다른 분들이 남긴 고민과 노하우예요.<br>나도 공감되는 고민에 ♥를 눌러 주세요.</p>
     <div class="filter" id="filter"></div>
     <div id="list"></div>
   </section>
 </div>
-<nav class="tabs hidden" id="tabs">
-  <button data-tab="write" id="tabWrite">고민 남기기</button>
-  <button data-tab="browse">전체 보기</button>
-</nav>
+<div class="bottom" id="bottom"><div class="in"><button class="btn" id="enter" disabled>들어가기</button><button class="btn hidden" id="send" disabled>보드에 올리기</button></div></div>
 <div class="toast" id="toast"></div>
-
 <script>
 const STAGES = [
   ['정보 알아보기', '어디서, 무엇부터 알아볼지'],
@@ -146,7 +129,7 @@ const STAGES = [
   ['기타', '그 밖의 이야기']
 ];
 const TOPICS = [['이사', '🚚'], ['시공', '🛠️'], ['이사·시공', '🏡']];
-const KINDS = [['노하우·꿀팁', '💡 노하우·꿀팁', '후배에게 꼭 알려 주고 싶은 팁'], ['만족스러웠던 점', '😊 만족스러웠던 점', '이건 정말 잘했다 싶은 점'], ['아쉬웠던 점', '😥 아쉬웠던 점', '다시 한다면 다르게 할 점']];
+const KINDS = [['노하우·꿀팁', '노하우·꿀팁', '후배에게 꼭 알려 주고 싶은 팁'], ['만족스러웠던 점', '만족스러웠던 점', '이건 정말 잘했다 싶은 점'], ['아쉬웠던 점', '아쉬웠던 점', '다시 한다면 다르게 할 점']];
 const KCLS = { '고민': '고민', '만족스러웠던 점': '만족', '아쉬웠던 점': '아쉬움', '노하우·꿀팁': '노하우' };
 const $ = s => document.querySelector(s);
 const S = { get(k, d) { try { return JSON.parse(localStorage.getItem('oud3_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { localStorage.setItem('oud3_' + k, JSON.stringify(v)); } };
@@ -158,7 +141,7 @@ function optGroup(el, items, cur, onPick, cls) {
   el.innerHTML = '';
   items.forEach(([v, label, sub]) => {
     const b = document.createElement('button'); b.className = 'opt' + (cls ? ' ' + cls : '') + (v === cur ? ' on' : '');
-    b.innerHTML = `<b>${label}</b>${sub ? `<span>${sub}</span>` : ''}`;
+    b.innerHTML = `<i class="rd"></i><div class="tx"><b>${label}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
     b.onclick = () => { el.querySelectorAll('.opt').forEach(c => c.classList.remove('on')); b.classList.add('on'); onPick(v); check(); };
     el.appendChild(b);
   });
@@ -173,7 +156,7 @@ function show(v) {
   $('#vLogin').classList.toggle('hidden', v !== 'login');
   $('#vWrite').classList.toggle('hidden', v !== 'write');
   $('#vBrowse').classList.toggle('hidden', v !== 'browse');
-  $('#tabs').classList.toggle('hidden', v === 'login');
+  $('#tabs').classList.toggle('hidden', v === 'login'); $('#whoBox').classList.toggle('hidden', v === 'login'); $('#enter').classList.toggle('hidden', v !== 'login'); $('#send').classList.toggle('hidden', v !== 'write'); $('#bottom').classList.toggle('hidden', v === 'browse');
   if (me) {
     $('#tabWrite').classList.toggle('hidden', me.role === '구성원');
     $('#tabWrite').textContent = me.role === '완료자' ? '경험 남기기' : '고민 남기기';
@@ -198,7 +181,7 @@ function setupWrite(me) {
   $('#kindCard').classList.toggle('hidden', pre);
   $('#nStage').textContent = pre ? '2' : '3'; $('#nText').textContent = pre ? '3' : '4';
   $('#send').textContent = '보드에 올리기';
-  optGroup($('#topics'), TOPICS.map(([v, ic]) => [v, `<span class="ic">${ic}</span>${v === '이사·시공' ? '둘 다' : v}`]), topic, v => topic = v, 'center');
+  optGroup($('#topics'), TOPICS.map(([v]) => [v, v === '이사·시공' ? '둘 다' : v]), topic, v => topic = v, 'center');
   optGroup($('#kinds'), KINDS, kind, v => kind = v);
   optGroup($('#stages'), STAGES.map(([v, d]) => [v, v, d]), stage, v => stage = v);
   check();
@@ -206,8 +189,8 @@ function setupWrite(me) {
 
 // 입장
 let pickRole = null;
-document.querySelectorAll('#vLogin .opt').forEach(b => b.onclick = () => {
-  document.querySelectorAll('#vLogin .opt').forEach(x => x.classList.remove('on')); b.classList.add('on'); pickRole = b.dataset.role; loginCheck(); });
+document.querySelectorAll('#roles .opt').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#roles .opt').forEach(x => x.classList.remove('on')); b.classList.add('on'); pickRole = b.dataset.role; loginCheck(); });
 function loginCheck() { $('#enter').disabled = !($('#nick').value.trim() && pickRole); }
 $('#nick').addEventListener('input', loginCheck);
 $('#enter').onclick = () => { S.set('me', { nick: $('#nick').value.trim().slice(0, 12), role: pickRole }); kind = stage = topic = null; show(pickRole === '구성원' ? 'browse' : 'write'); };
@@ -222,7 +205,7 @@ $('#send').onclick = async () => {
   $('#send').disabled = true; $('#send').textContent = '올리는 중…';
   const ok = await OUDData.add({ nickname: me.nick, role: me.role, kind: me.role === '예정자' ? '고민' : kind, topic, stage, body });
   if (!ok) toast('전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.');
-  else { toast('보드에 올라갔어요! 더 있으면 이어서 남겨 주세요 🙌'); $('#txt').value = ''; $('#cnt').textContent = '0'; load(); }
+  else { toast('보드에 올라갔어요. 더 있으면 이어서 남겨 주세요.'); $('#txt').value = ''; $('#cnt').textContent = '0'; load(); }
   $('#send').textContent = '보드에 올리기'; check();
 };
 
@@ -242,7 +225,7 @@ function renderList() {
     <div class="post k-${KCLS[p.kind]}">
       <div class="meta"><span class="tag t-${KCLS[p.kind]}">${esc(p.kind === '노하우·꿀팁' ? '노하우' : p.kind === '만족스러웠던 점' ? '만족' : p.kind === '아쉬웠던 점' ? '아쉬움' : '고민')}</span>${p.topic ? `<span class="stg">${esc(p.topic)}</span>` : ''}<span class="stg">${esc(p.stage)}</span><span class="nick">${esc(p.nickname)}</span></div>
       <div class="body">${esc(p.body)}</div>
-      ${p.kind === '고민' ? `<button class="like ${liked[p.id] ? 'on' : ''}" data-id="${p.id}">${liked[p.id] ? '♥' : '♡'} 나도 공감해요 ${p.likes}</button>` : ''}
+      ${p.kind === '고민' ? `<button class="like ${liked[p.id] ? 'on' : ''}" data-id="${p.id}"><span style="color:var(--red)">${liked[p.id] ? '♥' : '♡'}</span> 나도 공감해요 ${p.likes}</button>` : ''}
     </div>`).join('') : '<div class="empty">아직 올라온 내용이 없어요.<br>조금만 기다려 주세요!</div>';
   document.querySelectorAll('.like').forEach(b => b.onclick = async () => {
     const id = +b.dataset.id; const lk = S.get('liked', {}); const on = !lk[id];
