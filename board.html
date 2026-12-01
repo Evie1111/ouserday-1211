@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>라이브 보드 · 이사·시공 선후배 상담소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="config.js"></script>
+<style>
+  :root{--blue:#0AA5FF;--ink:#111;--sub:#6b7280;--line:#e5e7eb;--bg:#f4f6f9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Pretendard',sans-serif;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+  .top{height:72px;display:flex;align-items:center;gap:18px;padding:0 32px;background:#fff;border-bottom:1px solid var(--line)}
+  .top .ttl{font-size:24px;font-weight:800}
+  .top .ttl span{color:var(--blue)}
+  .top nav{margin-left:auto;display:flex;gap:6px}
+  .top nav button{border:none;background:#f1f3f5;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+  .top nav button.on{background:var(--blue);color:#fff}
+  .stat{font-size:15px;color:var(--sub)} .stat b{color:var(--ink)}
+  .edit{position:fixed;right:16px;bottom:14px;background:#e03131;color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px}
+  main{height:calc(100% - 72px);padding:22px 28px}
+  .view{height:100%}
+  .cols{display:grid;gap:14px;height:100%}
+  .col{background:#fff;border-radius:16px;display:flex;flex-direction:column;min-height:0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .col h3{font-size:18px;padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+  .col h3 small{color:var(--sub);font-weight:600}
+  .col .items{padding:12px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+  .it{border-radius:12px;padding:11px 12px;font-size:17px;line-height:1.45;position:relative;word-break:break-all;animation:pop .4s ease}
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+  .it .by{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:6px}
+  .c-고민{background:#fff4e6} .c-만족{background:#ebfbee} .c-아쉬움{background:#fff5f5} .c-노하우{background:#e7f5ff}
+  .x{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:none;background:#e03131;color:#fff;font-weight:800;cursor:pointer;display:none}
+  body.editing .x{display:block}
+  .qr{display:flex;align-items:center;justify-content:center;gap:70px;height:100%}
+  .qr .box{background:#fff;padding:26px;border-radius:24px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+  .qr h2{font-size:46px;line-height:1.3;font-weight:800;margin-bottom:18px}
+  .qr p{font-size:24px;color:var(--sub);line-height:1.6}
+  .qr .url{margin-top:22px;font-size:20px;color:var(--blue);font-weight:700}
+  .rank{background:#fff;border-radius:16px;padding:20px 26px;height:100%;overflow-y:auto}
+  .rank h2{font-size:26px;margin-bottom:14px}
+  .row{display:grid;grid-template-columns:50px 1fr 90px;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:21px}
+  .row .n{font-size:24px;font-weight:800;color:var(--blue)}
+  .row .bar{height:8px;background:#e7f5ff;border-radius:4px;margin-top:6px;overflow:hidden}
+  .row .bar i{display:block;height:100%;background:var(--blue)}
+  .row .v{text-align:right;font-weight:800;color:#e03131}
+  .row small{font-size:14px;color:var(--sub)}
+  .two{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;height:100%}
+  .q{background:#fff;border-radius:16px;padding:30px;display:flex;flex-direction:column}
+  .q .lbl{font-size:18px;font-weight:800;color:#e8590c}
+  .q .txt{font-size:38px;line-height:1.4;font-weight:800;margin:14px 0 18px;word-break:keep-all}
+  .q .meta{font-size:18px;color:var(--sub)}
+  .q .nav{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .q .nav span{width:38px;height:38px;border-radius:10px;background:#f1f3f5;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--sub);cursor:pointer}
+  .q .nav span.on{background:var(--blue);color:#fff}
+  .empty{color:var(--sub);font-size:16px;text-align:center;padding:20px 0}
+  .help{position:fixed;left:16px;bottom:12px;font-size:12px;color:#adb5bd}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ttl">12월 O!User Day · <span>이사·시공 선후배 상담소</span></div>
+  <div class="stat">참여 <b id="sPeople">0</b>명 · 고민 <b id="sG">0</b> · 경험 <b id="sE">0</b></div>
+  <nav id="nav"></nav>
+</div>
+<main id="main"></main>
+<div class="edit hidden" id="editBadge">편집 모드 (E)</div>
+<div class="help">1~5 화면 전환 · 2부에서 ←/→ 고민 넘기기 · E 편집</div>
+
+<script>
+const STAGES = ['정보 탐색', '업체 선택·견적', '계약·결제', '진행·커뮤니케이션', '마무리·입주 후', '기타'];
+const KCLS = { '고민': 'c-고민', '만족스러웠던 점': 'c-만족', '아쉬웠던 점': 'c-아쉬움', '노하우·꿀팁': 'c-노하우' };
+const VIEWS = [['qr', '1 참여 QR'], ['gomin', '2 고민 보드'], ['exp', '3 경험 보드'], ['top', '4 공감 Top 10'], ['two', '5 고민 × 노하우']];
+const sb = window.supabase.createClient(window.OUD.url, window.OUD.key);
+const KEY = new URLSearchParams(location.search).get('key') || '';
+const JOIN = location.href.replace(/board\.html.*$/, '');
+const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+let posts = [], view = localStorage.getItem('oud_view') || 'qr', twoIdx = 0, editing = false;
+
+document.getElementById('nav').innerHTML = VIEWS.map(([k, n]) => `<button data-v="${k}">${n}</button>`).join('');
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => setView(b.dataset.v));
+function setView(v) { view = v; localStorage.setItem('oud_view', v); render(); }
+
+const gomins = () => posts.filter(p => p.kind === '고민');
+const exps = () => posts.filter(p => p.kind !== '고민');
+const top10 = () => gomins().slice().sort((a, b) => b.likes - a.likes || a.id - b.id).slice(0, 10);
+const card = (p, extra = '') => `<div class="it ${KCLS[p.kind] || ''}">${esc(p.body)}<div class="by"><span>${extra}</span><span>${esc(p.nickname)}${p.kind === '고민' ? ' · ♥ ' + p.likes : ''}</span></div><button class="x" data-id="${p.id}">×</button></div>`;
+
+function render() {
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  const g = gomins(), e = exps();
+  document.getElementById('sG').textContent = g.length; document.getElementById('sE').textContent = e.length;
+  document.getElementById('sPeople').textContent = new Set(posts.map(p => p.nickname)).size;
+  const m = document.getElementById('main');
+  if (view === 'qr') {
+    m.innerHTML = `<div class="qr"><div class="box"><div id="qrc"></div></div><div><h2>휴대폰 카메라로<br>QR을 찍어 주세요</h2><p>닉네임으로 들어와서<br>고민과 노하우를 남겨 주세요.</p><div class="url">${esc(JOIN)}</div></div></div>`;
+    new QRCode(document.getElementById('qrc'), { text: JOIN, width: 380, height: 380, correctLevel: QRCode.CorrectLevel.M });
+  } else if (view === 'gomin') {
+    m.innerHTML = `<div class="cols" style="grid-template-columns:repeat(6,1fr)">${STAGES.map(s => { const it = g.filter(p => p.stage === s); return `<div class="col"><h3>${s}<small>${it.length}</small></h3><div class="items">${it.map(p => card(p)).join('') || '<div class="empty">아직 없어요</div>'}</div></div>`; }).join('')}</div>`;
+  } else if (view === 'exp') {
+    const K = ['만족스러웠던 점', '아쉬웠던 점', '노하우·꿀팁'];
+    m.innerHTML = `<div class="cols" style="grid-template-columns:repeat(3,1fr)">${K.map(k => { const it = e.filter(p => p.kind === k); return `<div class="col"><h3>${k}<small>${it.length}</small></h3><div class="items">${it.map(p => card(p, p.stage)).join('') || '<div class="empty">아직 없어요</div>'}</div></div>`; }).join('')}</div>`;
+  } else if (view === 'top') {
+    const t = top10(); const mx = Math.max(1, ...t.map(p => p.likes));
+    m.innerHTML = `<div class="rank"><h2>가장 공감된 고민 Top 10 <small style="font-size:16px;color:var(--sub);font-weight:600">· 참여 화면 '함께 보기'에서 ♥를 눌러 주세요</small></h2>${t.map((p, i) => `<div class="row"><div class="n">${i + 1}</div><div>${esc(p.body)} <small>· ${esc(p.stage)} · ${esc(p.nickname)}</small><div class="bar"><i style="width:${p.likes / mx * 100}%"></i></div></div><div class="v">♥ ${p.likes}</div></div>`).join('') || '<div class="empty">아직 고민이 없어요</div>'}</div>`;
+  } else if (view === 'two') {
+    const t = top10(); if (twoIdx >= t.length) twoIdx = Math.max(0, t.length - 1);
+    const q = t[twoIdx];
+    if (!q) { m.innerHTML = '<div class="empty" style="font-size:22px;padding-top:120px">아직 고민이 없어요</div>'; return; }
+    const tips = e.filter(p => p.stage === q.stage).sort((a, b) => (a.kind === '노하우·꿀팁' ? 0 : 1) - (b.kind === '노하우·꿀팁' ? 0 : 1));
+    m.innerHTML = `<div class="two"><div class="q"><div class="lbl">고민 ${twoIdx + 1} / ${t.length} · ${esc(q.stage)}</div><div class="txt">${esc(q.body)}</div><div class="meta">${esc(q.nickname)} · ♥ ${q.likes}</div><div class="nav">${t.map((_, i) => `<span class="${i === twoIdx ? 'on' : ''}" data-i="${i}">${i + 1}</span>`).join('')}</div></div>
+      <div class="col"><h3>같은 단계 선배들의 경험<small>${tips.length}</small></h3><div class="items">${tips.map(p => card(p, p.kind)).join('') || '<div class="empty">같은 단계의 경험이 아직 없어요</div>'}</div></div></div>`;
+    document.querySelectorAll('.q .nav span').forEach(s => s.onclick = () => { twoIdx = +s.dataset.i; render(); });
+  }
+  document.querySelectorAll('.x').forEach(b => b.onclick = async () => {
+    if (!KEY) return alert('편집하려면 진행자용 주소(key 포함)로 열어 주세요.');
+    const { error } = await sb.rpc('hide_post', { p_id: +b.dataset.id, p_key: KEY });
+    if (error) alert('숨기기에 실패했어요: ' + error.message); else load();
+  });
+}
+
+document.addEventListener('keydown', ev => {
+  if (ev.target.tagName === 'INPUT') return;
+  const i = '12345'.indexOf(ev.key); if (i >= 0) setView(VIEWS[i][0]);
+  if (ev.key === 'e' || ev.key === 'E') { editing = !editing; document.body.classList.toggle('editing', editing); document.getElementById('editBadge').classList.toggle('hidden', !editing); }
+  if (view === 'two' && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { const n = top10().length; twoIdx = (twoIdx + (ev.key === 'ArrowRight' ? 1 : -1) + n) % Math.max(1, n); render(); }
+});
+
+let last = '';
+async function load() {
+  const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: true }).limit(1000);
+  if (error || !data) return;
+  const sig = JSON.stringify(data.map(p => [p.id, p.likes]));
+  if (sig === last) return; last = sig; posts = data;
+  const keepScroll = [...document.querySelectorAll('.items')].map(x => x.scrollTop);
+  render();
+  document.querySelectorAll('.items').forEach((x, i) => x.scrollTop = keepScroll[i] || 0);
+}
+sb.channel('board').on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => load()).subscribe();
+setInterval(load, 5000);
+render(); load();
+</script>
+</body>
+</html>

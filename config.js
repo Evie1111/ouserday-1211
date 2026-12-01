@@ -1,0 +1,1 @@
+window.OUD = { url: 'https://nwmktzebieuokhjpdmtf.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53bWt0emViaWV1b2toanBkbXRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwOTEzMDYsImV4cCI6MjExMTY2NzMwNn0._hQ6Lg8i7rkVPEv79aU2wEhc6GzdL6RgqGn6o8fqod0' };
