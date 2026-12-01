@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="data.js"></script>
 <style>
   :root{--blue:#0AA5FF;--ink:#111;--sub:#6b7280;--line:#e5e7eb;--bg:#f6f8fb}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -117,7 +118,6 @@
 const STAGES = ['정보 탐색', '업체 선택·견적', '계약·결제', '진행·커뮤니케이션', '마무리·입주 후', '기타'];
 const KINDS = ['만족스러웠던 점', '아쉬웠던 점', '노하우·꿀팁'];
 const TAGC = { '고민': 't-고민', '만족스러웠던 점': 't-만족', '아쉬웠던 점': 't-아쉬움', '노하우·꿀팁': 't-노하우' };
-const sb = window.supabase.createClient(window.OUD.url, window.OUD.key);
 const $ = s => document.querySelector(s);
 const S = { get(k, d) { try { return JSON.parse(localStorage.getItem('oud2_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { localStorage.setItem('oud2_' + k, JSON.stringify(v)); } };
 const esc = s => String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -175,8 +175,8 @@ $('#send').onclick = async () => {
   const body = $('#txt').value.trim(); if (!body) return;
   $('#send').disabled = true; $('#send').textContent = '올리는 중…';
   const row = { nickname: me.nick, role: me.role, kind: me.role === '예정자' ? '고민' : kind, stage, body };
-  const { error } = await sb.from('posts').insert(row);
-  if (error) { toast('전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.'); }
+  const ok = await OUDData.add(row);
+  if (!ok) { toast('전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.'); }
   else { toast('보드에 올라갔어요! 더 있으면 이어서 남겨 주세요.'); $('#txt').value = ''; $('#cnt').textContent = '0'; load(); }
   $('#send').textContent = '보드에 올리기'; check();
 };
@@ -201,15 +201,15 @@ function renderList() {
   document.querySelectorAll('.like').forEach(b => b.onclick = async () => {
     const id = +b.dataset.id; const lk = S.get('liked', {}); const on = !lk[id];
     if (on) lk[id] = 1; else delete lk[id]; S.set('liked', lk);
-    const { data } = await sb.rpc('like_post', { p_id: id, p_delta: on ? 1 : -1 });
-    const p = posts.find(x => x.id === id); if (p && typeof data === 'number') p.likes = data; renderList();
+    const n = await OUDData.like(id, on);
+    const p = posts.find(x => x.id === id); if (p && n !== null) p.likes = n; renderList();
   });
 }
 async function load() {
-  const { data } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(500);
+  const data = await OUDData.list('desc');
   if (data) { posts = data; if (tab === 'browse' && !$('#vBrowse').classList.contains('hidden')) renderList(); }
 }
-sb.channel('posts').on('postgres_changes', { event: '*', schema: 'public', table: 'posts' }, () => load()).subscribe();
+OUDData.subscribe(load);
 setInterval(load, 8000);
 load();
 show(S.get('me', null) ? 'write' : 'login');
