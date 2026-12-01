@@ -374,15 +374,18 @@ function coverSVG(mode = 'cover') {
 function stripSVG() {
   const { pine, round, house, box, gift, truck, rudolph, flake } = kvH();
   const g = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
-  const snow = Array.from({ length: 34 }, (_, i) => `<circle cx="${(i * 149) % 1600}" cy="${8 + (i * 37) % 100}" r="${2 + (i % 3)}" fill="#FFFFFF" opacity="${.45 + (i % 3) * .18}"/>`).join('');
-  return `<svg viewBox="0 0 1600 160" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${KV_DEFS}<rect width="1600" height="160" fill="#0AA5FF"/><rect width="1600" height="160" filter="url(#paper)"/>
-  <g filter="url(#cray)">${snow}${flake(470, 40, 9)}${flake(1010, 30, 8)}${flake(700, 70, 7)}
-    <path d="M0 128 Q200 112 420 122 T820 126 T1220 116 T1600 122 V160 H0 Z" fill="#FFFFFF"/>
-    ${g(-10, -150, .42, house(210, 640, 170))}${box(150, 108, 46, 34)}
-    ${pine(270, 52, 36, '#2B8A3E', false)}${pine(330, 72, 26, '#37B24D', false)}
-    ${round(590, 56, 26, '#2F9E44')}${pine(820, 50, 36, '#2B8A3E', true)}${pine(880, 74, 24, '#37B24D', false)}
-    ${gift(940, 102, 34, '#FF4B3E')}${gift(984, 112, 24, '#FFD43B')}
-    ${g(785, -194, .44, rudolph(915, 716) + '<path d="M1062 768 Q1110 758 1162 800" stroke="#FFD43B" stroke-width="4" fill="none"/>' + truck(1150, 654))}
+  const snow = Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 149) % 2600}" cy="${8 + (i * 37) % 96}" r="${2 + (i % 3)}" fill="#FFFFFF" opacity="${.45 + (i % 3) * .18}"/>`).join('');
+  return `<svg viewBox="0 0 2600 160" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${KV_DEFS}<rect width="2600" height="160" fill="#0AA5FF"/><rect width="2600" height="160" filter="url(#paper)"/>
+  <g filter="url(#cray)">${snow}${flake(520, 34, 9)}${flake(1060, 28, 8)}${flake(1500, 50, 9)}${flake(1760, 26, 8)}
+    <path d="M0 128 Q260 112 560 122 T1120 126 T1680 116 T2240 124 T2600 120 V160 H0 Z" fill="#FFFFFF"/>
+    ${g(0, -168, .42, house(210, 640, 170))}${box(190, 104, 50, 34)}${box(232, 116, 34, 22)}
+    ${pine(340, 44, 38, '#2B8A3E', false)}${pine(410, 70, 26, '#37B24D', false)}
+    ${round(640, 50, 28, '#2F9E44')}
+    ${pine(900, 34, 42, '#2B8A3E', true)}${pine(970, 70, 26, '#37B24D', false)}
+    ${gift(1040, 100, 36, '#FF4B3E')}${gift(1086, 110, 26, '#FFD43B')}
+    ${pine(1290, 54, 32, '#37B24D', false)}${round(1440, 56, 24, '#5C940D')}${pine(1600, 44, 38, '#2B8A3E', false)}
+    ${g(1500, -200, .44, rudolph(915, 716) + '<path d="M1062 768 Q1110 758 1162 800" stroke="#FFD43B" stroke-width="4" fill="none"/>' + truck(1150, 654))}
+    ${pine(2380, 50, 34, '#2B8A3E', false)}${pine(2460, 72, 24, '#37B24D', false)}${round(2550, 58, 24, '#2F9E44')}
   </g></svg>`;
 }
 
