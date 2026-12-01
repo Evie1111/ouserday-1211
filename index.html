@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>이사·시공 선후배 상담소</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--blue:#0AA5FF;--ink:#111;--sub:#6b7280;--line:#e5e7eb;--bg:#f6f8fb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:480px;margin:0 auto;padding:20px 18px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{font-weight:800;font-size:15px;color:var(--blue)}
+  .who{font-size:13px;color:var(--sub)}
+  .who b{color:var(--ink)}
+  .link{background:none;border:none;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit}
+  h1{font-size:24px;line-height:1.35;font-weight:800;margin-bottom:8px}
+  p.lead{color:var(--sub);font-size:15px;line-height:1.5;margin-bottom:22px}
+  .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+  label.t{display:block;font-weight:700;font-size:15px;margin-bottom:10px}
+  input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:16px;font-family:inherit;outline:none;background:#fff}
+  input[type=text]:focus,textarea:focus{border-color:var(--blue)}
+  textarea{min-height:120px;resize:vertical;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .chip.on{border-color:var(--blue);background:var(--blue);color:#fff;font-weight:700}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .role{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:16px 12px;text-align:left;cursor:pointer;font-family:inherit}
+  .role b{display:block;font-size:16px;margin-bottom:4px}
+  .role span{font-size:13px;color:var(--sub);line-height:1.4}
+  .role.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,165,255,.15)}
+  .btn{width:100%;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--blue);color:#fff}
+  .btn:disabled{background:#c7d2dc;cursor:default}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .hint{font-size:13px;color:var(--sub);margin-top:8px}
+  .count{font-size:12px;color:var(--sub);text-align:right;margin-top:6px}
+  .mine h3{font-size:15px;margin-bottom:10px}
+  .mine li{list-style:none;border-top:1px solid var(--line);padding:10px 0;font-size:14px;line-height:1.45}
+  .mine li:first-child{border-top:none}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--blue);background:rgba(10,165,255,.1);border-radius:6px;padding:2px 6px;margin-right:6px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+  .toast.show{opacity:1}
+  .hidden{display:none!important}
+  .foot{font-size:12px;color:var(--sub);text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">12월 O!User Day</div>
+    <div id="whoBox" class="who hidden"><b id="whoName"></b> · <span id="whoRole"></span> <button class="link" id="logout">변경</button></div>
+  </header>
+
+  <!-- 1. 닉네임 로그인 -->
+  <section id="vLogin">
+    <h1>이사·시공 선후배 상담소에<br>오신 걸 환영해요!</h1>
+    <p class="lead">닉네임으로 들어와서 고민과 노하우를 남겨 주세요.<br>남겨 주신 내용은 앞 화면에 함께 띄워 이야기 나눠요.</p>
+    <div class="card">
+      <label class="t" for="nick">닉네임</label>
+      <input type="text" id="nick" maxlength="12" placeholder="예) 이사준비중" autocomplete="off">
+      <div class="hint">실명 대신 오늘 쓸 닉네임을 적어 주세요.</div>
+    </div>
+    <div class="card">
+      <label class="t">어느 테이블에 앉아 계신가요?</label>
+      <div class="roles">
+        <button class="role" data-role="예정자"><b>예정자</b><span>이사·시공을 앞두고 있어요</span></button>
+        <button class="role" data-role="완료자"><b>완료자</b><span>이사·시공을 먼저 마쳤어요</span></button>
+      </div>
+    </div>
+    <button class="btn" id="enter" disabled>들어가기</button>
+  </section>
+
+  <!-- 2. 입력 -->
+  <section id="vInput" class="hidden">
+    <h1 id="inTitle"></h1>
+    <p class="lead" id="inLead"></p>
+
+    <div class="card" id="kindCard">
+      <label class="t">어떤 이야기인가요?</label>
+      <div class="chips" id="kinds"></div>
+    </div>
+    <div class="card">
+      <label class="t">어느 단계의 이야기인가요?</label>
+      <div class="chips" id="stages"></div>
+    </div>
+    <div class="card">
+      <label class="t" for="txt" id="txtLabel"></label>
+      <textarea id="txt" maxlength="200"></textarea>
+      <div class="count"><span id="cnt">0</span>/200</div>
+    </div>
+    <button class="btn" id="send" disabled>보드에 올리기</button>
+    <div style="height:10px"></div>
+    <button class="btn ghost" id="vote">공감 투표하러 가기</button>
+    <div class="hint" style="text-align:center">공감 투표는 진행자가 투표를 열면 참여할 수 있어요.</div>
+
+    <div class="card mine" style="margin-top:18px">
+      <h3>내가 남긴 내용 <span id="mineCnt" style="color:var(--sub);font-weight:400"></span></h3>
+      <ul id="mineList"><li style="color:var(--sub)">아직 남긴 내용이 없어요.</li></ul>
+    </div>
+  </section>
+
+  <div class="foot">이름·연락처 등 개인정보는 받지 않아요.<br>닉네임과 남겨 주신 내용은 행사 진행에만 사용해요.</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = {
+  STAGES: ['정보 탐색', '업체 선택·견적', '계약·결제', '진행·커뮤니케이션', '마무리·입주 후', '기타'],
+  KINDS: ['만족스러웠던 점', '아쉬웠던 점', '노하우·꿀팁'],
+  FORM_A: 'https://docs.google.com/forms/d/e/1FAIpQLSc0Gb-pwAMcoK5q36q-FrRlvzElNMSUtBAt7-Ypp83kUgMbQA/formResponse',
+  A_STAGE: 'entry.371086983', A_TEXT: 'entry.1299901760',
+  FORM_B: 'https://docs.google.com/forms/d/e/1FAIpQLSfHn05tWs7aue2vH2XqmzVHqjq3QGoLO5LR-fl8EhuEF1HQZQ/formResponse',
+  B_KIND: 'entry.1106640630', B_STAGE: 'entry.1851020977', B_TEXT: 'entry.130346410',
+  VOTE_URL: 'https://forms.gle/f9aS1NY5SEVqoSem9'
+};
+const $ = s => document.querySelector(s);
+const S = { get(k, d) { try { return JSON.parse(localStorage.getItem('oud_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { localStorage.setItem('oud_' + k, JSON.stringify(v)); } };
+let role = null, kind = null, stage = null;
+
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+function chipGroup(el, list, onPick) {
+  el.innerHTML = '';
+  list.forEach(v => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = v;
+    b.onclick = () => { el.querySelectorAll('.chip').forEach(c => c.classList.remove('on')); b.classList.add('on'); onPick(v); check(); };
+    el.appendChild(b); });
+}
+function check() {
+  const okText = $('#txt').value.trim().length > 0;
+  $('#send').disabled = !(okText && stage && (role === '예정자' || kind));
+}
+function renderMine() {
+  const mine = S.get('mine', []);
+  $('#mineCnt').textContent = mine.length ? mine.length + '개' : '';
+  $('#mineList').innerHTML = mine.length ? mine.slice().reverse().map(m => `<li><span class="tag">${m.tag}</span>${m.text.replace(/[<>&]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</li>`).join('') : '<li style="color:var(--sub)">아직 남긴 내용이 없어요.</li>';
+}
+function show(view) {
+  const me = S.get('me', null);
+  $('#vLogin').classList.toggle('hidden', view !== 'login');
+  $('#vInput').classList.toggle('hidden', view !== 'input');
+  $('#whoBox').classList.toggle('hidden', !me || view === 'login');
+  if (view === 'input' && me) {
+    role = me.role; kind = null; stage = null;
+    $('#whoName').textContent = me.nick; $('#whoRole').textContent = me.role;
+    const pre = role === '예정자';
+    $('#inTitle').textContent = pre ? '어떤 점이 고민되나요?' : '어떤 경험을 나눠 주실래요?';
+    $('#inLead').textContent = pre ? '이사·시공을 준비하며 고민되는 점을 하나씩 남겨 주세요. 여러 개 남겨도 좋아요.' : '만족스러웠던 점, 아쉬웠던 점, 후배에게 알려 주고 싶은 노하우를 하나씩 남겨 주세요.';
+    $('#txtLabel').textContent = pre ? '고민 내용 (한 번에 하나씩)' : '내용 (한 번에 하나씩)';
+    $('#txt').placeholder = pre ? '예) 견적이 업체마다 너무 달라서 적정가를 모르겠어요' : '예) 견적은 최소 3곳 받아서 항목별로 비교했어요';
+    $('#kindCard').classList.toggle('hidden', pre);
+    chipGroup($('#kinds'), CFG.KINDS, v => kind = v);
+    chipGroup($('#stages'), CFG.STAGES, v => stage = v);
+    $('#txt').value = ''; $('#cnt').textContent = '0'; check(); renderMine();
+  }
+}
+
+// 로그인 화면
+let pickRole = null;
+document.querySelectorAll('.role').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.role').forEach(x => x.classList.remove('on')); b.classList.add('on'); pickRole = b.dataset.role; loginCheck(); });
+function loginCheck() { $('#enter').disabled = !($('#nick').value.trim() && pickRole); }
+$('#nick').addEventListener('input', loginCheck);
+$('#enter').onclick = () => { S.set('me', { nick: $('#nick').value.trim().slice(0, 12), role: pickRole }); show('input'); };
+$('#logout').onclick = () => { const me = S.get('me', null); if (me) { $('#nick').value = me.nick; } show('login'); };
+
+// 입력 화면
+$('#txt').addEventListener('input', () => { $('#cnt').textContent = $('#txt').value.length; check(); });
+$('#send').onclick = async () => {
+  const me = S.get('me', null); if (!me) return show('login');
+  const text = $('#txt').value.trim(); if (!text) return;
+  const body = new URLSearchParams(); let url, tag;
+  const withNick = text + ' (' + me.nick + ')';
+  if (role === '예정자') { url = CFG.FORM_A; body.append(CFG.A_STAGE, stage); body.append(CFG.A_TEXT, withNick); tag = stage; }
+  else { url = CFG.FORM_B; body.append(CFG.B_KIND, kind); body.append(CFG.B_STAGE, stage); body.append(CFG.B_TEXT, withNick); tag = kind; }
+  $('#send').disabled = true; $('#send').textContent = '올리는 중…';
+  try {
+    await fetch(url, { method: 'POST', mode: 'no-cors', body });
+    const mine = S.get('mine', []); mine.push({ tag, text, at: Date.now() }); S.set('mine', mine);
+    toast('보드에 올라갔어요! 더 있으면 이어서 남겨 주세요.');
+    $('#txt').value = ''; $('#cnt').textContent = '0'; renderMine();
+  } catch (e) { toast('전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.'); }
+  $('#send').textContent = '보드에 올리기'; check();
+};
+$('#vote').onclick = () => window.open(CFG.VOTE_URL, '_blank');
+
+show(S.get('me', null) ? 'input' : 'login');
+</script>
+</body>
+</html>
