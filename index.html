@@ -119,10 +119,10 @@
 
   <section id="vWrite" class="hidden">
     <div class="page-h"><h2 id="inTitle"></h2><p id="inLead"></p></div>
-    <div class="sec"><h3><span class="num">1</span><span id="qText"></span></h3><textarea id="txt" maxlength="200"></textarea><div class="count"><span id="cnt">0</span>/200</div></div>
-    <div class="sec" id="kindCard"><h3><span class="num">2</span>어떤 이야기인가요?</h3><div class="opts" id="kinds"></div></div>
+    <div class="sec" id="kindCard"><h3><span class="num" id="nKind">1</span>어떤 이야기인가요?</h3><div class="opts" id="kinds"></div></div>
     <div class="sec"><h3><span class="num" id="nTopic">2</span><span id="qTopic"></span></h3><div class="opts c3" id="topics"></div></div>
     <div class="sec"><h3><span class="num" id="nStage">3</span><span id="qStage"></span><small>여러 개 선택할 수 있어요</small></h3><div class="tags" id="stages"></div></div>
+    <div class="sec"><h3><span class="num" id="nText">4</span><span id="qText"></span></h3><textarea id="txt" maxlength="200"></textarea><div class="count"><span id="cnt">0</span>/200</div></div>
   </section>
 
   <section id="vBrowse" class="hidden">
@@ -194,7 +194,7 @@ function setupWrite(me) {
   $('#qTopic').textContent = pre ? '이사와 시공 중 어떤 고민인가요?' : '이사와 시공 중 어떤 경험인가요?';
   $('#qStage').textContent = pre ? '어느 단계의 고민인가요?' : '어느 단계의 경험인가요?';
   $('#kindCard').classList.toggle('hidden', pre);
-  $('#nTopic').textContent = pre ? '2' : '3'; $('#nStage').textContent = pre ? '3' : '4';
+  $('#nTopic').textContent = pre ? '1' : '2'; $('#nStage').textContent = pre ? '2' : '3'; $('#nText').textContent = pre ? '3' : '4';
   optGroup($('#topics'), TOPICS.map(([v, l]) => [v, l]), topic, v => topic = v, 'center');
   optGroup($('#kinds'), KINDS, kind, v => kind = v);
   renderTags(); check();
