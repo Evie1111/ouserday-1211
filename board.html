@@ -23,7 +23,10 @@ button{font-family:inherit}
 .top{flex:none;height:68px;display:flex;align-items:center;gap:22px;padding:0 28px;border-bottom:1px solid var(--line);background:#fff;z-index:5}
 .brand{font-size:19px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .brand i{width:10px;height:10px;border-radius:50%;background:var(--p)}
-.tabs{display:flex;align-items:stretch;height:100%;flex:1;min-width:0;overflow:hidden}
+.tabs{display:flex;align-items:stretch;height:100%;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:1600px){.top{gap:14px;padding:0 18px}.tabs button{font-size:15px;padding:0 9px}.tabs .sep{margin:22px 4px}.brand{font-size:17px}.stat{font-size:13px}}
+@media (max-width:1300px){.tabs button{font-size:14px;padding:0 7px}.stat{display:none}}
 .tabs button{border:none;background:none;font-size:17px;font-weight:600;color:var(--t2);padding:0 14px;cursor:pointer;position:relative;white-space:nowrap}
 .tabs button:hover{color:var(--t1)}
 .tabs button.on{color:var(--p);font-weight:800}
