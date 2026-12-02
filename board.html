@@ -42,10 +42,10 @@ button{font-family:inherit}
 /* ===== WELCOME (손그림 표지) ===== */
 .cover{position:absolute;inset:0;background:#0AA5FF;overflow:hidden}
 .cover svg.bg{position:absolute;inset:0;width:100%;height:100%}
-.cover .txt{position:absolute;left:0;right:0;top:0;height:95.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans','Pretendard',sans-serif;color:#1E2A35;pointer-events:none}
-.cover .k1{font-size:2.3vw;letter-spacing:.03em;margin-bottom:1vw;color:#0AA5FF}
-.cover .k2{font-size:7.2vw;line-height:1.14;letter-spacing:-.005em}
-.cover .k3{font-size:2.6vw;margin-top:1.4vw;color:#FF8A00}
+.cover .txt{position:absolute;left:0;right:0;top:0;height:95.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans','Pretendard',sans-serif;color:#FFFFFF;pointer-events:none;text-shadow:0 .35vw 0 rgba(0,72,140,.28)}
+.cover .k1{font-size:2.3vw;letter-spacing:.03em;margin-bottom:1vw;color:#FFFFFF;opacity:.92}
+.cover .k2{font-size:7.6vw;line-height:1.14;letter-spacing:-.005em}
+.cover .k3{font-size:2.6vw;margin-top:1.6vw;color:#FFE066}
 .cover .k4{position:absolute;top:1.3vw;left:50%;transform:translateX(-50%);font-family:'Pretendard';font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,80,140,.28);border-radius:40px;padding:.5vw 1.2vw;white-space:nowrap}
 
 .strip{position:absolute;left:0;right:0;bottom:0;height:118px;pointer-events:none}
@@ -119,10 +119,19 @@ button{font-family:inherit}
 .timer{align-items:center;justify-content:flex-start;text-align:center;padding-top:3.2vh}
 .timer .bgw{position:absolute;inset:0;z-index:0;background:#0AA5FF} .timer .bgw svg{width:100%;height:100%}
 .timer > *:not(.bgw){position:relative;z-index:1}
-.tcard{background:#fff;border-radius:32px;padding:2.4vh 4vw 3vh;margin-top:2.4vh;display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 0 rgba(0,70,130,.18)}
+.tcard{margin-top:1vh;display:flex;flex-direction:column;align-items:center}
+.timer .digits{color:#fff!important;text-shadow:0 .5vw 0 rgba(0,72,140,.28)}
+.timer.warn .digits{color:#FFE066!important} .timer.danger .digits{color:#FFE066!important;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.35}}
+.timer .bgw:after{content:'';position:absolute;inset:0;background:#FF5A4A;opacity:0;transition:opacity .4s;pointer-events:none}
+.timer.danger .bgw:after{opacity:.35}
+.timer .pbar{background:rgba(255,255,255,.35)} .timer .pbar i{background:#fff!important} .timer.warn .pbar i,.timer.danger .pbar i{background:#FFE066!important}
+.timer .ctrl button{border-color:#fff} .timer .ctrl button.main{background:#2F3438;border-color:#2F3438}
+.timer .ctrl .set{border-left-color:rgba(255,255,255,.5)} .timer .ctrl .set label{color:#fff} .timer .ctrl .set input{border-color:#fff}
+.timer .msg{color:rgba(255,255,255,.9)!important;text-shadow:0 1px 2px rgba(0,60,120,.3)}
 .timer .part{font-size:30px;font-weight:800;color:#fff;opacity:.9}
 .timer .name{font-size:46px;font-weight:800;margin-top:4px;letter-spacing:-.02em;color:#fff}
-.timer .digits{font-size:min(21vw,34vh);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:0 0 2vh;cursor:pointer;color:var(--t1)}
+.timer .digits{font-size:min(24vw,40vh);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:0 0 2vh;cursor:pointer;color:var(--t1)}
 .timer.warn .digits{color:var(--warn)} .timer.danger .digits{color:var(--danger)}
 .pbar{width:min(1100px,70vw);height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--p);transition:width .5s linear}
@@ -147,7 +156,7 @@ button{font-family:inherit}
 
 /* ===== 태그 ===== */
 .tp{display:inline-flex;align-items:center;font-size:14px;font-weight:800;border-radius:4px;padding:3px 8px;color:#fff;line-height:1.3}
-.tp.이사{background:var(--mv)} .tp.시공{background:var(--bd)} .tp.둘{background:var(--both)}
+.tp.이사{background:#0AA5FF;color:#fff} .tp.시공{background:#2F3438;color:#fff} .tp.둘{background:#E7F6FF;color:#0A8AD6}
 .sg{display:inline-block;font-size:13px;color:#5F6970;background:rgba(255,255,255,.75);border:1px solid rgba(0,0,0,.08);border-radius:4px;padding:2px 6px;line-height:1.35}
 .qn{display:inline-flex;font-size:13px;font-weight:800;color:var(--p);background:var(--p-l);border-radius:4px;padding:2px 7px}
 
@@ -157,8 +166,7 @@ button{font-family:inherit}
 .lane h3{font-size:20px;font-weight:800;margin:0 4px 12px;display:flex;gap:8px;align-items:baseline}
 .lane h3 small{font-size:20px;color:var(--p);font-weight:800}
 .items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
-.gcard{background:#fff;border-radius:8px;border:1px solid var(--line);border-left:5px solid var(--g);padding:13px 14px;font-size:18px;line-height:1.5;position:relative;word-break:keep-all;overflow-wrap:anywhere}
-.gcard.이사{border-left-color:var(--mv)} .gcard.시공{border-left-color:var(--bd)} .gcard.둘{border-left-color:var(--both)}
+.gcard{background:#fff;border-radius:8px;border:1px solid var(--line);padding:13px 14px;font-size:18px;line-height:1.5;position:relative;word-break:keep-all;overflow-wrap:anywhere}
 .gcard .tl{display:flex;gap:5px;align-items:center;margin-bottom:7px;flex-wrap:wrap}
 .gcard .by{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--t2)}
 .gcard .hh{color:var(--red);font-weight:800;font-size:15px}
@@ -365,9 +373,6 @@ function coverSVG(mode = 'cover') {
     ${timer ? `<g transform="translate(60 330) scale(.62)">${house(210, 640, 170)}</g>${box(250, 790, 70, 52)}${pine(1210, 720, 44, '#2B8A3E', false)}<g transform="translate(560 330) scale(.62)">${rudolph(915, 716)}<path d="M1062 768 Q1110 758 1162 800" stroke="#FFD43B" stroke-width="4" fill="none"/>${truck(1150, 654)}</g>`
       : `${house(210, 640, 170)}${box(345, 768, 92, 68)}${box(400, 730, 64, 40)}${pine(560, 690, 64, '#2B8A3E', false)}${pine(650, 730, 50, '#37B24D', false)}${rudolph(915, 716)}<path d="M1062 768 Q1110 758 1162 800" stroke="#FFD43B" stroke-width="4" fill="none"/>${truck(1150, 654)}`}
   </g>
-  ${timer ? '' : `<path d="${d}" fill="#FFFFFF"/>
-  <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)"/>
-  <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-opacity=".8" transform="translate(9 -7)" filter="url(#chalk)"/>`}
 </svg>`;
 }
 /* 다른 탭 아래쪽 띠 */
