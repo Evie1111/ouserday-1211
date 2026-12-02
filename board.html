@@ -179,7 +179,7 @@ button{font-family:inherit}
 .gq{display:flex;gap:7px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--t1)}
 .gq b{flex:none;font-size:11px;font-weight:800;color:var(--p);background:var(--p-l);border-radius:4px;padding:2px 6px;margin-top:2px}
 .gq em{font-style:normal;color:var(--t2);font-size:13px;margin-left:4px;white-space:nowrap}
-.gqs.top{border-top:none;padding-top:0;margin-top:10px}.gqs.top .gq{font-size:19px}.gqs.top .gq b{font-size:13px}
+.gqs.gtop{border-top:none;padding-top:0;margin-top:10px}.gqs.gtop .gq{font-size:19px}.gqs.gtop .gq b{font-size:13px}
 .legend{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--t2)}
 
 /* ===== 포스트잇 ===== */
@@ -489,7 +489,7 @@ function render() {
   } else if (step === 'top') {
     const t = top10();
     h = `<div class="slide"><div class="head"><div><div class="eyebrow">2부 준비</div><div class="ttl">공감을 가장 많이 받은 고민 Top 10</div></div>${miniHtml('t2')}</div>
-      <div class="rank">${t.map((p, i) => `<div class="rk"><div class="n">${i + 1}</div><div><div class="t">${esc(p.body)}</div><div class="m">${tp(p.topic)}${stagesOf(p).map(s => `<span class="sg">${esc(s)}</span>`).join('')}<span>${esc(p.nickname)}</span>${qOf(p.id).length ? `<span class="qn">질문 ${qOf(p.id).length}</span>` : ''}</div>${qOf(p.id).length ? `<div class="gqs top">${qOf(p.id).map(x => `<div class="gq"><b>구성원 질문</b><span>${esc(x.body)}</span><em>${esc(x.nickname)}</em></div>`).join('')}</div>` : ''}</div><div class="v">♥ ${p.likes}</div></div>`).join('') || '<div class="empty" style="padding-top:60px">아직 고민이 없어요</div>'}</div></div>`;
+      <div class="rank">${t.map((p, i) => `<div class="rk"><div class="n">${i + 1}</div><div><div class="t">${esc(p.body)}</div><div class="m">${tp(p.topic)}${stagesOf(p).map(s => `<span class="sg">${esc(s)}</span>`).join('')}<span>${esc(p.nickname)}</span>${qOf(p.id).length ? `<span class="qn">질문 ${qOf(p.id).length}</span>` : ''}</div>${qOf(p.id).length ? `<div class="gqs gtop">${qOf(p.id).map(x => `<div class="gq"><b>구성원 질문</b><span>${esc(x.body)}</span><em>${esc(x.nickname)}</em></div>`).join('')}</div>` : ''}</div><div class="v">♥ ${p.likes}</div></div>`).join('') || '<div class="empty" style="padding-top:60px">아직 고민이 없어요</div>'}</div></div>`;
   } else if (step === 'two') {
     const t = top10(); if (twoIdx >= t.length) twoIdx = Math.max(0, t.length - 1);
     const q = t[twoIdx];
