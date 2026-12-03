@@ -624,27 +624,14 @@ const INTRO_IC = { app: SV(76, ICO.calendar(CL.orange)), why: SV(76, ICO.house(C
 /* ===== 단계 안내 장면 (12초마다 반복, 단계 3개 × 4초) ===== */
 const ph = (n, cap, inner, tip) => `<div class="ph" style="--d:0s"><span class="cap">${cap}</span><div class="scene">${inner}</div>${tip ? `<div class="gtip"><span>${tip}</span></div>` : ''}</div>`;
 let AVN = 0;
-const SHIRT = { b: '#5DB8F0', y: '#FFC83D', h: '#9AA6B8' };
-const HAIRC = [['#5A3825', '#7A4E33'], ['#2E2420', '#4A3A32'], ['#7A4A2A', '#9A6440']];
+const GRPC = { b: '#0AA5FF', y: '#FF7777', h: '#828C94' };
 const FACE = (g, k, w = 84) => {
-  const sk = '#FFD5B8', sk2 = '#F6B996', [hc, hl] = HAIRC[k % 3], st = k % 3;
-  const back = st === 1 ? `<path d="M22 62C20 30 38 13 60 13s40 17 38 49v30q0 9-9 9H31q-9 0-9-9z" fill="${hc}"/>` : '';
-  const front = st === 0
-    ? `<path d="M27 60C23 34 38 15 60 15c22 0 38 17 34 45-2-7-6-12-11-15-9 4-21 5-31 2-7 3-12 7-15 13z" fill="${hc}"/><path d="M40 24c8-6 22-7 32-2" stroke="${hl}" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : st === 1
-    ? `<path d="M26 58C25 31 40 16 60 16s35 15 34 42c-6-10-15-16-26-18-2 6-6 10-12 12-9 3-19 3-30 6z" fill="${hc}"/><path d="M44 25c7-4 17-5 25-2" stroke="${hl}" stroke-width="4" fill="none" stroke-linecap="round"/>`
-    : `<g fill="${hc}"><circle cx="36" cy="36" r="12"/><circle cx="50" cy="25" r="13"/><circle cx="66" cy="23" r="13"/><circle cx="82" cy="32" r="12"/><circle cx="90" cy="46" r="9"/><circle cx="30" cy="48" r="9"/><path d="M28 52c4-12 18-18 32-18s28 6 32 18c-6-4-12-6-18-6-5 3-11 4-16 2-8 0-18 1-30 4z"/></g>`;
-  return `<svg viewBox="0 0 120 120" width="${w}" height="${w}">${back}
-    <path d="M30 120v-8c0-13 13-21 30-21s30 8 30 21v8z" fill="${SHIRT[g]}"/>
-    <ellipse cx="29" cy="63" rx="6" ry="8" fill="${sk2}"/><ellipse cx="91" cy="63" rx="6" ry="8" fill="${sk2}"/>
-    <path d="M60 98C42 98 30 86 30 67V55C30 37 43 25 60 25s30 12 30 30v12c0 19-12 31-30 31z" fill="${sk}"/>
-    ${front}
-    <path d="M42 53q5-3 10 0M68 53q5-3 10 0" stroke="#6B4A3A" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <ellipse cx="47" cy="63" rx="5.6" ry="5.2" fill="#fff"/><ellipse cx="73" cy="63" rx="5.6" ry="5.2" fill="#fff"/>
-    <circle cx="47.6" cy="63.4" r="3.7" fill="#4A2C1E"/><circle cx="73.6" cy="63.4" r="3.7" fill="#4A2C1E"/>
-    <circle cx="48.8" cy="62" r="1.2" fill="#fff"/><circle cx="74.8" cy="62" r="1.2" fill="#fff"/>
-    <path d="M56.5 75q3.5-6 7 0q-3.5 2.8-7 0z" fill="#EFA27A"/>
-    <path d="M48 81q12 11 24 0q-12 4.5-24 0z" fill="#C8455E"/></svg>`;
+  const L = '#2F3438', s = k % 3, skin = '#FFE3D4', hc = ['#4A4F55', '#2F3438', '#8A6A58'][s];
+  const HEAD = 'M29 57c0-18 14-31 31-31s31 13 31 31-14 30-31 30-31-12-31-30z';
+  const fronts = ['M29 57c-2-20 12-35 31-35s33 15 31 35c-4-10-11-16-21-18-9 5-23 8-41 18z', 'M29 55c2-20 15-33 31-33s29 13 31 33c-8-8-18-12-31-12s-23 4-31 12z', 'M29 55c1-19 14-29 31-29s30 10 31 29c-8-8-18-12-31-12s-23 4-31 12z'];
+  const back = s === 1 ? `<path d="M27 79V55c0-21 14-33 33-33s33 12 33 33v24z" fill="${hc}"/>` : s === 2 ? `<circle cx="60" cy="18" r="8" fill="${hc}"/>` : '';
+  const st = d => `<path d="${d}" fill="none" stroke="${L}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 120 120" width="${w}" height="${w}">${back}<path d="M32 120c0-17 12-27 28-27s28 10 28 27z" fill="${GRPC[g]}"/><path d="M52 93l8 9 8-9z" fill="#fff"/><rect x="53" y="82" width="14" height="12" rx="4" fill="${skin}"/><circle cx="29" cy="61" r="7" fill="${skin}"/><circle cx="91" cy="61" r="7" fill="${skin}"/><path d="${HEAD}" fill="${skin}"/><path d="${fronts[s]}" fill="${hc}"/>${st('M45 51q4-2.5 8-1M67 50q4-1 8 1')}<circle cx="49" cy="60" r="2.7" fill="${L}"/><circle cx="71" cy="60" r="2.7" fill="${L}"/>${st('M60 64q-2 3 1 4')}${st('M53 72q7 6 14 0')}</svg>`;
 };
 const A = (x, y, t, c = '') => { const tk = c.split(/\s+/), g = tk.includes('y') ? 'y' : tk.includes('h') ? 'h' : 'b'; return `<div class="av ${c}" style="left:${x}px;top:${y}px">${FACE(g, AVN++)}${t ? `<span>${t}</span>` : ''}</div>`; };
 const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" style="animation-name:line2"></i><i class="a12" style="animation-name:line3"></i>`;
