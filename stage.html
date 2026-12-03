@@ -380,6 +380,7 @@ body.edit .x{display:block}
 .namedlg .row2 button{height:50px;padding:0 24px;border-radius:25px;border:none;font-size:18px;font-weight:800;cursor:pointer;margin-left:8px}
 .namedlg .save{background:#0B3466;color:#fff} .namedlg .cancel{background:var(--fill);color:var(--t1)}
 
+.rules .rc{grid-template-columns:84px 1fr!important}
 .scene{position:absolute;left:50%;top:50%;width:760px;height:480px;transform:translate(-50%,-44%) scale(1.18)}
 </style>
 </head>
@@ -731,7 +732,7 @@ function render() {
   } else if (step === 'rules') {
     const A1 = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '업체 실명 비방은 피해 주세요', '경험은 자유롭게, 특정 업체 비방은 빼 주세요'], ['mic', '오늘 대화는 녹음돼요', '리서치 목적으로만 사용해요']];
     const B1 = [['eye', '1부는 지켜봐 주세요', '고객 대화를 먼저 듣고, 질문은 2부에서 해요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '서비스 설명보다 고객 이야기를 먼저 들어요']];
-    const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><div class="ic">${RULE_IC[r[0]]}</div><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div><span class="no">0${i + 1}</span></div>`).join('')}</div></div>`;
+    const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><div class="ic">${RULE_IC[r[0]]}</div><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div></div>`;
     h = `<div class="slide rules has-strip"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A1)}${col('b', 'STAFF', '오늘의집 구성원께', B1)}</div></div><div class="strip">${stripSVG()}</div>`;
   } else if (GUIDE[step]) {
     const g = GUIDE[step];
