@@ -663,15 +663,15 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
         <div class="card ${cardCls}" style="left:${x + 24}px;top:200px;width:160px;height:120px;font-size:18px">${c1}<i></i></div><div class="card ${cardCls}" style="left:${x + 176}px;top:270px;width:160px;height:120px;font-size:18px">${c2}<i></i></div>
         <div class="starI a12" style="left:${x + 156}px;top:178px;width:48px;height:48px;animation-name:${p1}">${STAR(starC, 48)}</div><div class="starI a12" style="left:${x + 308}px;top:248px;width:48px;height:48px;animation-name:${p2}">${STAR(starC, 48)}</div>`;
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
-const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:310px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
-const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-delay:${.2 + i * .15}s">${A(x, y, '', cls)}</div>`;
+const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:-20px;top:${y}px;width:310px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
+const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-duration:.9s;animation-delay:${.5 + i * .5}s">${A(x, y, '', cls)}</div>`;
 const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:25 (20분)', title: '그룹별 고민·노하우 작성',
     steps: [['간단 자기소개', '닉네임과 이사·시공 시기를 한 분씩 짧게 소개해요', '2분'],
             ['고민&노하우 작성하기', '예시 키워드 카드를 보며 예정자는 고민, 완료자는 노하우를 카드 1장에 하나씩 적어요', '6분'],
-            ['돌아가며 말하기', '한 분씩 작성한 내용에 대해 이야기하며 전지에 해당하는 경험 카드를 붙여요', '12분']],
+            ['돌아가며 말하기', '한 분씩 작성한 내용에 대해 이야기하며 보드에 해당하는 경험 카드를 붙여요', '12분']],
     scenes: [
       ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="bub q" style="left:40px;top:22px;animation-name:bubIn;animation-delay:.2s">안녕하세요, 새집러예요! 3월에 이사해요</div>
@@ -687,22 +687,22 @@ const GUIDE = {
         <div class="card go q" style="left:293px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.1s">업체 고르기<i></i><i></i></div>
         <div class="card go q" style="left:518px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.7s">수납 고민<i></i><i></i></div>
         <div style="position:absolute;left:170px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:318px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:466px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div>
-        <div style="position:absolute;left:0;top:234px;width:762px;display:flex;justify-content:center"><div class="bub c q" style="position:relative;font-size:21px;animation-name:bubIn;animation-delay:.15s">이게 제일 고민이에요</div></div>`, '한 분씩 작성한 내용에 대해 이야기하며 전지에 해당하는 경험 카드를 붙여요')
+        <div style="position:absolute;left:0;top:234px;width:762px;display:flex;justify-content:center"><div class="bub c q" style="position:relative;font-size:21px;animation-name:bubIn;animation-delay:.15s">이게 제일 고민이에요</div></div>`, '한 분씩 작성한 내용에 대해 이야기하며 보드에 해당하는 경험 카드를 붙여요')
     ]
   },
   gb: {
     eyebrow: '13:25 ~ 13:40 (15분)', title: '스티커 투표 & 쉬는 시간',
-    steps: [['상대 그룹 테이블로 이동', '예정자는 완료자 테이블, 완료자는 예정자 테이블 전지 앞으로 가요', '1분'],
-            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요. 내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 붙여요', '5분'],
-            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '5분']],
+    steps: [['상대 그룹 테이블로 이동', '예정자는 완료자 테이블, 완료자는 예정자 테이블 보드 앞으로 가요', '1분'],
+            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요.<br>내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 붙여요', '7분'],
+            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '12분']],
     scenes: [
       ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '예정자')}${A(100, 0, '예정자')}${A(200, 0, '예정자')}</div>
         <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '완료자', 'y')}${A(100, 0, '완료자', 'y')}${A(200, 0, '완료자', 'y')}</div>
-        <svg style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible" viewBox="0 0 760 480"><path class="a12" pathLength="1" d="M80 66 Q380 -10 680 66" fill="none" stroke="#0AA5FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/><path class="a12" pathLength="1" d="M680 446 Q380 522 80 446" fill="none" stroke="#FF7777" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/></svg>
-        <i class="ahead a12" style="offset-path:path('M80 66 Q380 -10 680 66');background:#0AA5FF;animation-name:headA"></i><i class="ahead a12" style="offset-path:path('M680 446 Q380 522 80 446');background:#FF7777;animation-name:headA"></i>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
+        <svg style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible" viewBox="0 0 760 480"><path class="a12" pathLength="1" d="M250 62 Q380 30 510 62" fill="none" stroke="#0AA5FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/><path class="a12" pathLength="1" d="M510 450 Q380 482 250 450" fill="none" stroke="#FF7777" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/></svg>
+        <i class="ahead a12" style="offset-path:path('M250 62 Q380 30 510 62');background:#0AA5FF;animation-name:headA"></i><i class="ahead a12" style="offset-path:path('M510 450 Q380 482 250 450');background:#FF7777;animation-name:headA"></i>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
       ph(2, '02 · 별 스티커 붙이기', STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FF5A4A', '#FFE9E6', '해 보니 중요해요', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS3', 'popS4'),
-        '내가 작성한 카드를 제외한 다른 카드에<br>1인당 3개까지 스티커를 붙여요'),
+        '내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 스티커를 붙여요'),
       ph(3, '03 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
         <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
         ${SEAT(190, 214, '', 0)}${SEAT(300, 214, 'y', 1)}${SEAT(410, 214, '', 2)}${SEAT(520, 214, 'y', 3)}`, '소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요')
@@ -714,10 +714,10 @@ const GUIDE = {
             ['완료자 노하우 공유', '앞에서 나오지 않은 노하우를 별 많은 순으로 소개하고 질문을 받아요', '10분'],
             ['참관자 추가 질문', '사전 질문 중 앞서 다루지 않은 질문을 이어서 질문해요', '10분']],
     scenes: [
-      ph(1, '예정자 고민 Q&A', `<div style="position:absolute;left:4px;top:0;font-size:20px;font-weight:800;color:#5F6970">별을 많이 받은 고민부터</div>
-        ${QA(40, '견적이 다 달라요', 4, 'foc1')}${QA(176, '공사 소음 걱정', 3, 'foc2')}${QA(312, '입주 청소 시기', 2, 'foc3')}
-        <div style="position:absolute;left:340px;top:200px;transform:scale(1.45);transform-origin:0 0">${A(0, 0, '예정자')}${A(100, 0, '완료자', 'y')}${A(200, 0, '참관자', 'h')}</div>
-        <div style="position:absolute;left:401px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:0.3s">고민이에요</div></div><div style="position:absolute;left:546px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:1.1s">이렇게 했어요</div></div><div style="position:absolute;left:691px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:1.9s">궁금해요!</div></div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
+      ph(1, '예정자 고민 Q&A', `<div style="position:absolute;left:-16px;top:30px;font-size:20px;font-weight:800;color:#5F6970">별을 많이 받은 고민부터</div>
+        ${QA(70, '견적이 다 달라요', 4, 'foc1')}${QA(206, '공사 소음 걱정', 3, 'foc2')}${QA(342, '입주 청소 시기', 2, 'foc3')}
+        <div style="position:absolute;left:378px;top:230px;transform:scale(1.45);transform-origin:0 0">${A(0, 0, '예정자')}${A(100, 0, '완료자', 'y')}${A(200, 0, '참관자', 'h')}</div>
+        <div style="position:absolute;left:439px;top:176px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:0.5s">고민이에요</div></div><div style="position:absolute;left:584px;top:176px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:1.3s">이렇게 했어요</div></div><div style="position:absolute;left:729px;top:176px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:2.1s">궁금해요!</div></div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
       ph(2, '완료자 노하우 공유', `<div class="card kn" style="left:10px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;opacity:.3;filter:grayscale(1)">견적 3곳 비교<i></i><span style="position:absolute;right:16px;top:18px;font-size:16px;color:#fff;background:#2F3438;border-radius:10px;padding:4px 10px">앞에서 나옴</span></div>
         <div class="card kn foc" style="left:395px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc1">미리 사진 찍기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(3)}</div></div>
         <div class="card kn foc" style="left:395px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc2">자재 샘플 받아 보기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(2)}</div></div>
@@ -834,7 +834,7 @@ function render() {
       <div class="rows">${EVENT.schedule.map(r => `<div class="row ${r.key ? 'key' : ''} ${isNow(r.t) ? 'now' : ''}"><div class="pic">${PIC[r.pic]}</div><div class="tm">${r.t}</div><div class="what"><b>${r.name}</b><span>${r.desc}</span></div><div class="dur">${r.dur}</div></div>`).join('')}</div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'rules') {
     const A1 = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '솔직하게 말해 주세요', '좋았던 점도 아쉬웠던 점도 그대로 들려주세요'], ['mic', '오늘 대화는 녹음돼요', '외부에 공개되지 않고, 내부 분석 목적으로만 사용돼요']];
-    const B1 = [['eye', '1부는 경청해 주세요', '질문 없이 조용히 고객분들의 대화를 경청해 주세요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '오늘의집 서비스에 대한 설명보다는 고객 이야기를 먼저 들어요']];
+    const B1 = [['eye', '1부는 경청해 주세요', '1부는 조용히 고객분들의 대화를 경청하신 후, 질문은 2부에서 해 주세요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '오늘의집 서비스에 대한 설명보다는 고객 이야기를 먼저 들어요']];
     const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><div class="ic">${RULE_IC[r[0]]}</div><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div></div>`;
     h = `<div class="slide rules has-strip"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A1)}${col('b', 'STAFF', '오늘의집 구성원께', B1)}</div></div><div class="strip">${stripSVG()}</div>`;
   } else if (GUIDE[step]) {
