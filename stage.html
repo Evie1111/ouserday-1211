@@ -439,6 +439,9 @@ body.edit .x{display:block}
 @keyframes foc1{0%{opacity:1;transform:none}8%,30%{opacity:1;transform:scale(1.06)}38%,100%{opacity:.32;transform:none}}
 @keyframes foc2{0%{opacity:1;transform:none}8%,30%{opacity:.32;transform:none}38%,63%{opacity:1;transform:scale(1.06)}71%,100%{opacity:.32;transform:none}}
 @keyframes foc3{0%{opacity:1;transform:none}8%,63%{opacity:.32;transform:none}71%,100%{opacity:1;transform:scale(1.06)}}
+.ahead{position:absolute;left:0;top:0;width:30px;height:30px;offset-rotate:auto;offset-anchor:60% 50%;clip-path:polygon(0 8%,100% 50%,0 92%,18% 50%)}
+@keyframes drawA{0%,3%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
+@keyframes headA{0%,3%{offset-distance:0%;opacity:0}4%{opacity:1}20%,100%{offset-distance:100%;opacity:1}}
 </style>
 </head>
 <body>
@@ -660,7 +663,7 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
         <div class="card ${cardCls}" style="left:${x + 24}px;top:200px;width:160px;height:120px;font-size:18px">${c1}<i></i></div><div class="card ${cardCls}" style="left:${x + 176}px;top:270px;width:160px;height:120px;font-size:18px">${c2}<i></i></div>
         <div class="starI a12" style="left:${x + 156}px;top:178px;width:48px;height:48px;animation-name:${p1}">${STAR(starC, 48)}</div><div class="starI a12" style="left:${x + 308}px;top:248px;width:48px;height:48px;animation-name:${p2}">${STAR(starC, 48)}</div>`;
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
-const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:330px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
+const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:310px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-delay:${.2 + i * .15}s">${A(x, y, '', cls)}</div>`;
 const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 const GUIDE = {
@@ -696,9 +699,10 @@ const GUIDE = {
       ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '예정자')}${A(100, 0, '예정자')}${A(200, 0, '예정자')}</div>
         <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '완료자', 'y')}${A(100, 0, '완료자', 'y')}${A(200, 0, '완료자', 'y')}</div>
-        <svg class="q" style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible;animation-name:fadeIn;animation-delay:.2s" viewBox="0 0 760 480"><path d="M330 40H420" stroke="#0AA5FF" stroke-width="8" stroke-linecap="round"/><path d="M416 26l24 14-24 14z" fill="#0AA5FF" stroke="#0AA5FF" stroke-width="6" stroke-linejoin="round"/><path d="M430 452H340" stroke="#FF7777" stroke-width="8" stroke-linecap="round"/><path d="M344 438l-24 14 24 14z" fill="#FF7777" stroke="#FF7777" stroke-width="6" stroke-linejoin="round"/></svg>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
+        <svg style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible" viewBox="0 0 760 480"><path class="a12" pathLength="1" d="M80 66 Q380 -10 680 66" fill="none" stroke="#0AA5FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/><path class="a12" pathLength="1" d="M680 446 Q380 522 80 446" fill="none" stroke="#FF7777" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/></svg>
+        <i class="ahead a12" style="offset-path:path('M80 66 Q380 -10 680 66');background:#0AA5FF;animation-name:headA"></i><i class="ahead a12" style="offset-path:path('M680 446 Q380 522 80 446');background:#FF7777;animation-name:headA"></i>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
       ph(2, '02 · 별 스티커 붙이기', STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FF5A4A', '#FFE9E6', '해 보니 중요해요', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS3', 'popS4'),
-        '내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 스티커를 붙여요'),
+        '내가 작성한 카드를 제외한 다른 카드에<br>1인당 3개까지 스티커를 붙여요'),
       ph(3, '03 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
         <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
         ${SEAT(190, 214, '', 0)}${SEAT(300, 214, 'y', 1)}${SEAT(410, 214, '', 2)}${SEAT(520, 214, 'y', 3)}`, '소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요')
@@ -712,10 +716,8 @@ const GUIDE = {
     scenes: [
       ph(1, '예정자 고민 Q&A', `<div style="position:absolute;left:4px;top:0;font-size:20px;font-weight:800;color:#5F6970">별을 많이 받은 고민부터</div>
         ${QA(40, '견적이 다 달라요', 4, 'foc1')}${QA(176, '공사 소음 걱정', 3, 'foc2')}${QA(312, '입주 청소 시기', 2, 'foc3')}
-        <div style="position:absolute;left:356px;top:200px;transform:scale(1.45);transform-origin:0 0">${A(0, 0, '예정자')}${A(92, 0, '완료자', 'y')}${A(184, 0, '참관자', 'h')}</div>
-        <div class="bub q" style="left:384px;top:140px;font-size:20px;animation-name:bubIn;animation-delay:.3s">이게 고민이에요</div>
-        <div class="bub q" style="left:516px;top:70px;font-size:20px;animation-name:bubIn;animation-delay:1.1s">저는 이렇게 했어요</div>
-        <div class="bub r q" style="right:52px;top:140px;font-size:20px;animation-name:bubIn;animation-delay:1.9s">궁금해요!</div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
+        <div style="position:absolute;left:340px;top:200px;transform:scale(1.45);transform-origin:0 0">${A(0, 0, '예정자')}${A(100, 0, '완료자', 'y')}${A(200, 0, '참관자', 'h')}</div>
+        <div style="position:absolute;left:401px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:0.3s">고민이에요</div></div><div style="position:absolute;left:546px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:1.1s">이렇게 했어요</div></div><div style="position:absolute;left:691px;top:146px;transform:translateX(-50%)"><div class="bub c q" style="position:relative;font-size:18px;padding:10px 15px;animation-name:bubIn;animation-delay:1.9s">궁금해요!</div></div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
       ph(2, '완료자 노하우 공유', `<div class="card kn" style="left:10px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;opacity:.3;filter:grayscale(1)">견적 3곳 비교<i></i><span style="position:absolute;right:16px;top:18px;font-size:16px;color:#fff;background:#2F3438;border-radius:10px;padding:4px 10px">앞에서 나옴</span></div>
         <div class="card kn foc" style="left:395px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc1">미리 사진 찍기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(3)}</div></div>
         <div class="card kn foc" style="left:395px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc2">자재 샘플 받아 보기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(2)}</div></div>
