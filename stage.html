@@ -662,13 +662,13 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
 const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:330px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-delay:${.2 + i * .15}s">${A(x, y, '', cls)}</div>`;
-const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.6s;animation-delay:${.4 + i * .6}s">${t}<i></i></div>`;
+const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:25 (20분)', title: '그룹별 고민·노하우 작성',
     steps: [['간단 자기소개', '닉네임과 이사·시공 시기를 한 분씩 짧게 소개해요', '2분'],
             ['고민&노하우 작성하기', '예시 키워드 카드를 보며 예정자는 고민, 완료자는 노하우를 카드 1장에 하나씩 적어요', '6분'],
-            ['돌아가며 말하기', '한 분씩 적은 내용을 이야기하며 전지의 키워드 칸에 붙여요', '12분']],
+            ['돌아가며 말하기', '한 분씩 작성한 내용에 대해 이야기하며 전지에 해당하는 경험 카드를 붙여요', '12분']],
     scenes: [
       ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="bub q" style="left:40px;top:22px;animation-name:bubIn;animation-delay:.2s">안녕하세요, 새집러예요! 3월에 이사해요</div>
@@ -684,7 +684,7 @@ const GUIDE = {
         <div class="card go q" style="left:293px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.1s">업체 고르기<i></i><i></i></div>
         <div class="card go q" style="left:518px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.7s">수납 고민<i></i><i></i></div>
         <div style="position:absolute;left:170px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:318px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:466px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div>
-        <div style="position:absolute;left:0;top:234px;width:762px;display:flex;justify-content:center"><div class="bub c q" style="position:relative;font-size:21px;animation-name:bubIn;animation-delay:.15s">이게 제일 고민이에요</div></div>`, '한 분씩 이야기하며 카드를 전지의 키워드 칸에 붙여요')
+        <div style="position:absolute;left:0;top:234px;width:762px;display:flex;justify-content:center"><div class="bub c q" style="position:relative;font-size:21px;animation-name:bubIn;animation-delay:.15s">이게 제일 고민이에요</div></div>`, '한 분씩 작성한 내용에 대해 이야기하며 전지에 해당하는 경험 카드를 붙여요')
     ]
   },
   gb: {
