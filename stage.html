@@ -322,7 +322,7 @@ body.edit .x{display:block}
 /* ===== 경품 추첨 (가챠) ===== */
 .draw{flex-direction:row;align-items:center;gap:40px;padding-top:30px}
 .draw .bgw{position:absolute;inset:0;z-index:0;background:#0AA5FF}.draw .bgw svg{width:100%;height:100%}
-.draw > *:not(.bgw){position:relative;z-index:1}
+.draw > .gacha,.draw > .wins{position:relative;z-index:1}
 .gacha{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
 .dtitle{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:3.4vw;color:#0B3466;text-shadow:0 .3vw 0 #0786D6;margin-bottom:1.5vh;text-align:center}
 .dsub{font-size:20px;font-weight:700;color:#fff;margin-bottom:2vh}
@@ -380,7 +380,7 @@ body.edit .x{display:block}
 .namedlg .row2 button{height:50px;padding:0 24px;border-radius:25px;border:none;font-size:18px;font-weight:800;cursor:pointer;margin-left:8px}
 .namedlg .save{background:#0B3466;color:#fff} .namedlg .cancel{background:var(--fill);color:var(--t1)}
 
-.scene{position:absolute;left:50%;top:50%;width:760px;height:480px;transform:translate(-50%,-44%)}
+.scene{position:absolute;left:50%;top:50%;width:760px;height:480px;transform:translate(-50%,-44%) scale(1.18)}
 </style>
 </head>
 <body>
