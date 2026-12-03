@@ -426,6 +426,19 @@ body.edit .x{display:block}
 
 
 .scene{position:absolute;left:50%;top:calc(50% - 25px);width:760px;height:480px;transform:translate(-50%,-50%) scale(var(--sc,1))}
+.q{animation-duration:.45s;animation-fill-mode:both;animation-iteration-count:1;animation-timing-function:cubic-bezier(.2,1.25,.4,1)}
+@keyframes bubIn{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes upIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.bub{transform-origin:30px 100%}
+.bub.r{transform-origin:calc(100% - 30px) 100%}
+.bub.c{transform-origin:50% 100%}.bub.c:after{left:50%;margin-left:-8px}
+@keyframes flyQ{from{opacity:0;transform:translateY(180px) scale(.8)}to{opacity:1;transform:none}}
+.bub.r:after{left:auto;right:20px;transform:scaleX(-1)}
+.foc{animation-duration:4.8s;animation-fill-mode:both;animation-iteration-count:1;animation-timing-function:ease-in-out;animation-delay:.5s}
+@keyframes foc1{0%{opacity:1;transform:none}8%,30%{opacity:1;transform:scale(1.06)}38%,100%{opacity:.32;transform:none}}
+@keyframes foc2{0%{opacity:1;transform:none}8%,30%{opacity:.32;transform:none}38%,63%{opacity:1;transform:scale(1.06)}71%,100%{opacity:.32;transform:none}}
+@keyframes foc3{0%{opacity:1;transform:none}8%,63%{opacity:.32;transform:none}71%,100%{opacity:1;transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -647,9 +660,9 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
         <div class="card ${cardCls}" style="left:${x + 24}px;top:200px;width:160px;height:120px;font-size:18px">${c1}<i></i></div><div class="card ${cardCls}" style="left:${x + 176}px;top:270px;width:160px;height:120px;font-size:18px">${c2}<i></i></div>
         <div class="starI a12" style="left:${x + 156}px;top:178px;width:48px;height:48px;animation-name:${p1}">${STAR(starC, 48)}</div><div class="starI a12" style="left:${x + 308}px;top:248px;width:48px;height:48px;animation-name:${p2}">${STAR(starC, 48)}</div>`;
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
-const QA = (y, t, n, hl) => `<div class="card qa a12" style="left:0;top:${y}px;width:330px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
-const SEAT = (x, y, cls, i) => `<div class="a12" style="position:absolute;left:0;top:0;animation-name:seatIn;animation-delay:calc(var(--d) + ${i * .25}s)">${A(x, y, '', cls)}</div>`;
-const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} a12" style="left:${x}px;top:${y}px;width:150px;height:92px;font-size:17px;animation-name:seatIn;animation-delay:calc(var(--d) + ${.4 + i * .6}s)">${t}<i></i></div>`;
+const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:330px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
+const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-delay:${.2 + i * .15}s">${A(x, y, '', cls)}</div>`;
+const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-delay:${.15 + i * .3}s">${t}<i></i></div>`;
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:25 (20분)', title: '그룹별 고민·노하우 작성',
@@ -658,35 +671,34 @@ const GUIDE = {
             ['돌아가며 말하기', '한 분씩 적은 내용을 이야기하며 전지의 키워드 칸에 붙여요', '12분']],
     scenes: [
       ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
-        <div class="bub" style="left:40px;top:22px">안녕하세요, 새집러예요! 3월에 이사해요</div>
-        <div class="bub a12" style="left:430px;top:22px;animation-name:pop2">홈홈이에요! 작년에 시공했어요</div>
-        ${A(30, 88, '', 'talk')}${A(143, 88, '')}${A(256, 88, '')}${A(30, 300, '')}${A(143, 300, '')}${A(256, 300, '')}
-        ${A(420, 88, '', 'y talk')}${A(533, 88, '', 'y')}${A(646, 88, '', 'y')}${A(420, 300, '', 'y')}${A(533, 300, '', 'y')}${A(646, 300, '', 'y')}`, '닉네임과 이사·시공 시기를 한 분씩 짧게 말해요'),
-      ph(2, '02 · 고민&노하우 작성하기', `<div class="paper" style="left:0;top:20px;width:230px;height:390px;padding:22px"><div style="font-size:19px;font-weight:800;color:#2F3438;margin-bottom:14px">예시 키워드 카드</div>${['견적·예산', '업체 고르기', '일정·이사 날', '자재·마감', '수납·가구', '입주 청소'].map(t => `<div style="display:inline-block;margin:0 6px 10px 0;padding:8px 12px;border-radius:10px;background:#F2F4F6;font-size:16px;font-weight:700;color:#4E5968">${t}</div>`).join('')}</div>
-        <div style="position:absolute;left:262px;top:20px;font-size:19px;font-weight:800;color:#2F3438">예정자 · 고민 카드</div>
-        <div style="position:absolute;left:520px;top:20px;font-size:19px;font-weight:800;color:#2F3438">완료자 · 노하우 카드</div>
-        ${WCARD(262, 60, 'go', '견적이 다 달라요', 0)}${WCARD(262, 168, 'go', '이사 날짜 고민', 1)}${WCARD(262, 276, 'go', '짐 정리 순서', 2)}
-        ${WCARD(520, 60, 'kn', '견적 3곳 비교', 0)}${WCARD(520, 168, 'kn', '포장 전 사진 찍기', 1)}${WCARD(520, 276, 'kn', '냉장고 미리 비우기', 2)}`, '예시 키워드 카드를 보며, 카드 1장에 고민·노하우를 하나씩 적어요'),
+        <div class="bub q" style="left:40px;top:22px;animation-name:bubIn;animation-delay:.2s">안녕하세요, 새집러예요! 3월에 이사해요</div>
+        <div class="bub q" style="left:430px;top:22px;animation-name:bubIn;animation-delay:1.3s">홈홈이에요! 작년에 시공했어요</div>
+        ${A(30, 88, '')}${A(143, 88, '')}${A(256, 88, '')}${A(30, 300, '')}${A(143, 300, '')}${A(256, 300, '')}
+        ${A(420, 88, '', 'y')}${A(533, 88, '', 'y')}${A(646, 88, '', 'y')}${A(420, 300, '', 'y')}${A(533, 300, '', 'y')}${A(646, 300, '', 'y')}`, '닉네임과 이사·시공 시기를 한 분씩 짧게 말해요'),
+      ph(2, '02 · 고민&노하우 작성하기', `<div style="position:absolute;left:0px;top:8px;font-size:20px;font-weight:800;color:#2F3438">예시 키워드 카드</div><div style="position:absolute;left:250px;top:8px;font-size:20px;font-weight:800;color:#2F3438">예정자 · 고민 카드</div><div style="position:absolute;left:510px;top:8px;font-size:20px;font-weight:800;color:#2F3438">완료자 · 노하우 카드</div>
+        <div class="paper" style="left:0;top:52px;width:210px;height:336px;padding:18px"><div style="display:flex;flex-direction:column;gap:9px">${['견적·예산', '업체 고르기', '일정·이사 날', '자재·마감', '수납·가구', '입주 청소'].map(t => `<div style="padding:9px 14px;border-radius:10px;background:#F2F4F6;font-size:18px;font-weight:700;color:#4E5968">${t}</div>`).join('')}</div></div>
+        ${WCARD(250, 52, 'go', '견적이 다 달라요', 0)}${WCARD(250, 168, 'go', '이사 날짜 고민', 1)}${WCARD(250, 284, 'go', '짐 정리 순서', 2)}
+        ${WCARD(510, 52, 'kn', '견적 3곳 비교', 0)}${WCARD(510, 168, 'kn', '포장 전 사진 찍기', 1)}${WCARD(510, 284, 'kn', '냉장고 미리 비우기', 2)}`, '예시 키워드 카드를 보며, 카드 1장에 고민·노하우를 하나씩 적어요'),
       ph(3, '03 · 돌아가며 말하기', `<div class="paper" style="left:40px;top:0;width:680px;height:196px"><div class="zone" style="left:2%;font-size:20px">이사</div><div class="zone" style="left:35%;font-size:20px">시공</div><div class="zone" style="left:68%;font-size:20px">집꾸미기</div></div>
-        <div class="card go a12" style="left:68px;top:50px;width:190px;height:120px;font-size:20px;animation-name:fly1">견적이 다 달라요<i></i><i></i></div>
-        <div class="card go a12" style="left:293px;top:50px;width:190px;height:120px;font-size:20px;animation-name:fly2">업체 고르기<i></i><i></i></div>
-        <div class="card go a12" style="left:518px;top:50px;width:190px;height:120px;font-size:20px;animation-name:fly3">수납 고민<i></i><i></i></div>
-        <div style="position:absolute;left:150px;top:300px;transform:scale(1.7);transform-origin:0 0">${A(0, 0, '')}</div>
-        <div style="position:absolute;left:520px;top:300px;transform:scale(1.7);transform-origin:0 0">${A(0, 0, '')}</div>
-        <div style="position:absolute;left:300px;top:248px;width:240px;height:180px;transform:scale(1.7);transform-origin:0 0"><div class="bub" style="left:-14px;top:-8px;white-space:nowrap">이게 제일 고민이에요</div>${A(24, 36, '', 'talk')}</div>`, '한 분씩 이야기하며 카드를 전지의 키워드 칸에 붙여요')
+        <div class="card go q" style="left:68px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:0.5s">견적이 다 달라요<i></i><i></i></div>
+        <div class="card go q" style="left:293px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.1s">업체 고르기<i></i><i></i></div>
+        <div class="card go q" style="left:518px;top:50px;width:190px;height:120px;font-size:20px;animation-name:flyQ;animation-duration:.55s;animation-delay:1.7s">수납 고민<i></i><i></i></div>
+        <div style="position:absolute;left:170px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:318px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div><div style="position:absolute;left:466px;top:300px;transform:scale(1.5);transform-origin:0 0">${A(0, 0, '')}</div>
+        <div style="position:absolute;left:0;top:234px;width:762px;display:flex;justify-content:center"><div class="bub c q" style="position:relative;font-size:21px;animation-name:bubIn;animation-delay:.15s">이게 제일 고민이에요</div></div>`, '한 분씩 이야기하며 카드를 전지의 키워드 칸에 붙여요')
     ]
   },
   gb: {
     eyebrow: '13:25 ~ 13:40 (15분)', title: '스티커 투표 & 쉬는 시간',
     steps: [['상대 그룹 테이블로 이동', '예정자는 완료자 테이블, 완료자는 예정자 테이블 전지 앞으로 가요', '1분'],
-            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요 · 1인 3개, 내 카드는 빼고', '5분'],
+            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요. 내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 붙여요', '5분'],
             ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '5분']],
     scenes: [
       ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '예정자')}${A(100, 0, '예정자')}${A(200, 0, '예정자')}</div>
-        <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '완료자', 'y')}${A(100, 0, '완료자', 'y')}${A(200, 0, '완료자', 'y')}</div>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
+        <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '완료자', 'y')}${A(100, 0, '완료자', 'y')}${A(200, 0, '완료자', 'y')}</div>
+        <svg class="q" style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible;animation-name:fadeIn;animation-delay:.2s" viewBox="0 0 760 480"><path d="M330 40H420" stroke="#0AA5FF" stroke-width="8" stroke-linecap="round"/><path d="M416 26l24 14-24 14z" fill="#0AA5FF" stroke="#0AA5FF" stroke-width="6" stroke-linejoin="round"/><path d="M430 452H340" stroke="#FF7777" stroke-width="8" stroke-linecap="round"/><path d="M344 438l-24 14 24 14z" fill="#FF7777" stroke="#FF7777" stroke-width="6" stroke-linejoin="round"/></svg>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
       ph(2, '02 · 별 스티커 붙이기', STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FF5A4A', '#FFE9E6', '해 보니 중요해요', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS3', 'popS4'),
-        '공감 가는 카드에 별을 붙여요 · 1인 3개, 내 카드는 빼고'),
+        '내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 스티커를 붙여요'),
       ph(3, '03 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
         <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
         ${SEAT(190, 214, '', 0)}${SEAT(300, 214, 'y', 1)}${SEAT(410, 214, '', 2)}${SEAT(520, 214, 'y', 3)}`, '소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요')
@@ -696,21 +708,21 @@ const GUIDE = {
     eyebrow: '2부 · 13:40 ~ 14:20 (40분)', title: '고민 × 노하우 Q&A',
     steps: [['예정자 고민 Q&A', '별을 많이 받은 고민부터 3~4개: 예정자 소개 → 완료자 조언 → 참관자 질문', '20분'],
             ['완료자 노하우 공유', '앞에서 나오지 않은 노하우를 별 많은 순으로 소개하고 질문을 받아요', '10분'],
-            ['참관자 추가 질문', '사전에 받은 질문 중 미처 다루지 못한 내용을 이어서 질문해요', '10분']],
+            ['참관자 추가 질문', '사전 질문 중 앞서 다루지 않은 질문을 이어서 질문해요', '10분']],
     scenes: [
       ph(1, '예정자 고민 Q&A', `<div style="position:absolute;left:4px;top:0;font-size:20px;font-weight:800;color:#5F6970">별을 많이 받은 고민부터</div>
-        ${QA(40, '견적이 다 달라요', 4, 'hl1')}${QA(176, '공사 소음 걱정', 3, 'hl2')}${QA(312, '입주 청소 시기', 2, 'hl3')}
-        <div style="position:absolute;left:360px;top:118px;width:300px;height:260px;transform:scale(1.45);transform-origin:0 0">
-          <div class="bub" style="left:11px;top:20px">이게 고민이에요</div>
-          <div class="bub" style="left:106px;top:-40px">저는 이렇게 했어요</div>
-          <div class="bub" style="left:201px;top:20px">궁금해요!</div>
-          ${A(0, 90, '예정자')}${A(95, 90, '완료자', 'y')}${A(190, 90, '참관자', 'h')}</div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
-      ph(2, '완료자 노하우 공유', `<div class="card kn a12" style="left:10px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:fadeUsed">견적 3곳 비교<i></i><span class="a12" style="position:absolute;right:16px;top:18px;font-size:16px;color:#fff;background:#2F3438;border-radius:10px;padding:4px 10px;animation-name:checkIn">앞에서 나옴</span></div>
-        <div class="card kn a12" style="left:395px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:hl1">미리 사진 찍기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(3)}</div></div>
-        <div class="card kn a12" style="left:395px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:hl2">자재 샘플 받아 보기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(2)}</div></div>
-        <div class="card kn a12" style="left:10px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:hl3">입주 전 하루 환기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32)}</div></div>`, '앞에서 안 나온 노하우를 별 많은 순으로 소개해요'),
-      ph(3, '참관자 추가 질문', `<div style="position:absolute;left:0;top:80px;width:200px;height:200px;transform:scale(1.65);transform-origin:0 0"><div class="bub" style="left:0;top:0">이것도 궁금해요!</div>${A(14, 60, '참관자', 'h talk')}</div>
-        <div class="paper" style="left:350px;top:10px;width:410px;height:400px;padding:36px 40px;color:#2F3438"><div style="font-size:34px;font-weight:800;margin-bottom:16px">사전 질문</div>${[1, 2, 3].map(i => `<div style="display:flex;align-items:center;gap:18px;height:88px"><i style="display:block;flex:1;height:20px;border-radius:10px;background:#E5E8EB"></i><span class="a12" style="color:#0AA5FF;font-size:40px;font-weight:800;animation-name:qcheck${i}">✔</span></div>`).join('')}</div>`, '사전 질문 중 아직 다루지 못한 내용을 이어서 질문해요')
+        ${QA(40, '견적이 다 달라요', 4, 'foc1')}${QA(176, '공사 소음 걱정', 3, 'foc2')}${QA(312, '입주 청소 시기', 2, 'foc3')}
+        <div style="position:absolute;left:356px;top:200px;transform:scale(1.45);transform-origin:0 0">${A(0, 0, '예정자')}${A(92, 0, '완료자', 'y')}${A(184, 0, '참관자', 'h')}</div>
+        <div class="bub q" style="left:384px;top:140px;font-size:20px;animation-name:bubIn;animation-delay:.3s">이게 고민이에요</div>
+        <div class="bub q" style="left:516px;top:70px;font-size:20px;animation-name:bubIn;animation-delay:1.1s">저는 이렇게 했어요</div>
+        <div class="bub r q" style="right:52px;top:140px;font-size:20px;animation-name:bubIn;animation-delay:1.9s">궁금해요!</div>`, '고민 하나씩: 예정자 소개 → 완료자 조언 → 참관자 질문'),
+      ph(2, '완료자 노하우 공유', `<div class="card kn" style="left:10px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;opacity:.3;filter:grayscale(1)">견적 3곳 비교<i></i><span style="position:absolute;right:16px;top:18px;font-size:16px;color:#fff;background:#2F3438;border-radius:10px;padding:4px 10px">앞에서 나옴</span></div>
+        <div class="card kn foc" style="left:395px;top:20px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc1">미리 사진 찍기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(3)}</div></div>
+        <div class="card kn foc" style="left:395px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc2">자재 샘플 받아 보기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32).repeat(2)}</div></div>
+        <div class="card kn foc" style="left:10px;top:225px;width:355px;height:170px;font-size:24px;padding:22px;animation-name:foc3">입주 전 하루 환기<div style="display:flex;gap:4px;margin-top:14px">${STAR('#FFD43B', 32)}</div></div>`, '앞에서 안 나온 노하우를 별 많은 순으로 소개해요'),
+      ph(3, '참관자 추가 질문', `<div style="position:absolute;left:60px;top:180px;transform:scale(1.65);transform-origin:0 0">${A(0, 0, '참관자', 'h')}</div>
+        <div class="bub q" style="left:96px;top:110px;font-size:22px;animation-name:bubIn;animation-delay:.2s">이것도 궁금해요!</div>
+        <div class="paper" style="left:350px;top:10px;width:410px;height:400px;padding:36px 40px;color:#2F3438"><div style="font-size:34px;font-weight:800;margin-bottom:16px">사전 질문</div>${[1, 2, 3].map(i => `<div style="display:flex;align-items:center;gap:18px;height:88px"><i style="display:block;flex:1;height:20px;border-radius:10px;background:#E5E8EB"></i><span class="q" style="color:#0AA5FF;font-size:40px;font-weight:800;animation-name:fadeIn;animation-delay:${.3 + i * .35}s">✔</span></div>`).join('')}</div>`, '사전 질문 중 앞서 다루지 않은 질문을 이어서 해요')
     ]
   }
 };
