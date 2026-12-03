@@ -55,6 +55,7 @@ button{font-family:inherit}
 .icard{border:1px solid var(--line);border-radius:20px;padding:48px 44px;display:flex;flex-direction:column;gap:26px;background:#fff;position:relative;overflow:hidden}
 .icard .n{font-size:26px;font-weight:800;color:var(--p)}
 .icard .ic{width:120px;height:120px;border-radius:30px;background:var(--p-l);display:flex;align-items:center;justify-content:center}
+.icard:nth-child(1) .ic{background:#FFF1E8} .icard:nth-child(2) .ic{background:#E7F6FF} .icard:nth-child(3) .ic{background:#E6F8F1}
 .icard b{font-size:46px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
 .icard span{font-size:24px;color:var(--t2);line-height:1.6;margin-top:8px;min-height:118px;display:flex!important;flex-direction:column;justify-content:center;word-break:keep-all;background:var(--fill);border-radius:12px;padding:20px 24px}
 
@@ -579,7 +580,7 @@ const RULE_IC = {
   chat: `<img class="fi" src="assets/i_bubble.png" alt="" style="width:60px;height:60px">`, ear: `<img class="fi" src="assets/i_headset.png" alt="" style="width:60px;height:60px">`, shield: `<img class="fi" src="assets/i_lock.png" alt="" style="width:60px;height:60px">`, mic: `<img class="fi" src="assets/i_doc.png" alt="" style="width:60px;height:60px">`,
   eye: `<img class="fi" src="assets/i_clock.png" alt="" style="width:60px;height:60px">`, one: `<img class="fi" src="assets/i_bubbles.png" alt="" style="width:60px;height:60px">`, target: `<img class="fi" src="assets/i_point.png" alt="" style="width:60px;height:60px">`, heart: `<img class="fi" src="assets/i_hearthouse.png" alt="" style="width:60px;height:60px">`
 };
-const INTRO_IC = { app: `<img class="fi" src="assets/i_calendar.png" alt="" style="width:84px;height:84px">`, why: `<img class="fi" src="assets/i_hearthouse.png" alt="" style="width:84px;height:84px">`, move: `<img class="fi" src="assets/i_boxbroom.png" alt="" style="width:84px;height:84px">` };
+const INTRO_IC = { app: `<img class="fi" src="assets/i_award_o.png" alt="" style="width:84px;height:84px">`, why: `<img class="fi" src="assets/i_apartment.png" alt="" style="width:84px;height:84px">`, move: `<img class="fi" src="assets/i_drill.png" alt="" style="width:84px;height:84px">` };
 
 /* ===== 단계 안내 장면 (12초마다 반복, 단계 3개 × 4초) ===== */
 const ph = (n, cap, inner) => `<div class="ph" style="--d:0s"><span class="cap">${cap}</span><div class="scene">${inner}</div></div>`;
