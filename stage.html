@@ -237,19 +237,150 @@ body.edit .x{display:block}
 .toast.show{opacity:1}
 
 /* ===== 진행 화면 전용 ===== */
-.vote{border:1px solid var(--line);border-radius:16px;padding:26px 28px}
-.vote h3{font-size:26px;font-weight:800;line-height:1.35;margin-bottom:18px}
-.vrow{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
-.vrow:first-of-type{border-top:none}
-.star{flex:none;width:64px;height:64px;display:flex;align-items:center;justify-content:center}
-.vrow b{display:block;font-size:24px;font-weight:800;line-height:1.3}
-.vrow span{display:block;font-size:17px;color:var(--t2);margin-top:4px;line-height:1.4}
-.vnote{margin-top:14px;font-size:17px;font-weight:700;color:var(--t1);background:var(--fill);border-radius:10px;padding:12px 16px}
+.sched .l{flex:1}
+.wifi-inline{display:inline-flex;align-items:center;gap:14px;background:var(--fill);border-radius:12px;padding:10px 18px;font-size:18px;color:var(--t2);font-weight:600}
+.wifi-inline b{color:var(--t1);font-size:22px;font-weight:800}
 .presets{display:flex;gap:10px;margin-top:2.4vh;flex-wrap:wrap;justify-content:center}
 .presets button{height:52px;padding:0 22px;border-radius:26px;border:none;background:rgba(255,255,255,.9);font-size:19px;font-weight:800;color:#0B3466;cursor:pointer}
 .presets button.on{background:#0B3466;color:#fff}
-.tlegend{display:flex;gap:14px;margin-top:2vh;flex-wrap:wrap;justify-content:center}
-.tlegend span{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);border-radius:30px;padding:10px 20px;font-size:21px;font-weight:800;color:#0B3466}
+.timer .msg{background:none!important;padding:0!important;border-radius:0!important;color:rgba(255,255,255,.78)!important;font-weight:500!important;font-size:16px!important;margin-top:18px!important}
+
+/* ===== 단계 안내 (GIF처럼 반복되는 애니메이션) ===== */
+.guide{flex-direction:column}
+.gwrap{flex:1;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:36px;min-height:0;margin-top:8px}
+.gsteps{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.gstep{border:2px solid var(--line);border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:center;background:#fff;animation:stepOn 12s infinite;animation-delay:var(--d)}
+.gstep .gn{width:64px;height:64px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:var(--t2);animation:numOn 12s infinite;animation-delay:var(--d)}
+.gstep b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.gstep span{display:block;font-size:19px;color:var(--t2);line-height:1.5;margin-top:4px;word-break:keep-all}
+.gstep .gt{font-size:18px;font-weight:800;color:var(--p);border:1.5px solid var(--p);border-radius:20px;padding:6px 14px;white-space:nowrap}
+@keyframes stepOn{0%,1%{border-color:var(--line);background:#fff;transform:none}4%,30%{border-color:var(--p);background:#F2FAFF;transform:scale(1.015)}33%,100%{border-color:var(--line);background:#fff;transform:none}}
+@keyframes numOn{0%,1%{background:var(--fill);color:var(--t2)}4%,30%{background:var(--p);color:#fff}33%,100%{background:var(--fill);color:var(--t2)}}
+.gstage{position:relative;border-radius:24px;background:#EAF6FF;overflow:hidden;min-height:0}
+.gstage .cap{position:absolute;left:28px;top:24px;font-size:20px;font-weight:800;color:#0B3466;background:#fff;border-radius:20px;padding:8px 16px;z-index:3}
+.ph{position:absolute;inset:0;opacity:0;animation:ph 12s infinite;animation-delay:var(--d)}
+@keyframes ph{0%{opacity:0;transform:translateY(12px)}3%,30%{opacity:1;transform:none}33%,100%{opacity:0;transform:none}}
+.a12{animation-duration:12s;animation-iteration-count:infinite;animation-delay:var(--d);animation-fill-mode:both}
+.ctr{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
+/* 공통 도형 */
+.av{position:absolute;width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #0AA5FF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#0B3466}
+.av.y{border-color:#FFB01F} .av.g{border-color:#2F3438}
+.tbl{position:absolute;width:300px;height:150px;border-radius:80px;background:#fff;box-shadow:0 8px 0 rgba(11,52,102,.08);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#0B3466}
+.bub{position:absolute;background:#fff;border-radius:16px;padding:10px 16px;font-size:17px;font-weight:700;color:#0B3466;box-shadow:0 6px 0 rgba(11,52,102,.1);white-space:nowrap}
+.bub:after{content:'';position:absolute;left:22px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.card{position:absolute;width:150px;height:110px;border-radius:8px;padding:14px;box-shadow:0 6px 12px rgba(11,52,102,.12);font-size:15px;font-weight:700;color:#2F3438;line-height:1.4}
+.card.go{background:#E7F6FF} .card.kn{background:#FFF3C4}
+.card i{display:block;height:7px;border-radius:4px;background:rgba(11,52,102,.18);margin-top:9px}
+.paper{position:absolute;background:#fff;border-radius:10px;box-shadow:0 8px 0 rgba(11,52,102,.08)}
+.zone{position:absolute;top:14px;bottom:14px;width:30%;border-radius:8px;background:#F7F9FA;font-size:16px;font-weight:800;color:#828C94;text-align:center;padding-top:8px}
+.chip{position:absolute;border-radius:20px;padding:8px 16px;font-size:17px;font-weight:800;background:#fff;color:#0B3466}
+.chip.on{background:#0AA5FF;color:#fff}
+.starI{position:absolute;width:40px;height:40px}
+/* 1부 */
+@keyframes hop{0%,9%{left:70px;top:120px}11%,19%{left:330px;top:90px}21%,30%{left:520px;top:300px}100%{left:520px;top:300px}}
+@keyframes line1{0%,3%{width:0}10%,100%{width:100%}}
+@keyframes line2{0%,10%{width:0}17%,100%{width:85%}}
+@keyframes line3{0%,17%{width:0}24%,100%{width:60%}}
+@keyframes pen{0%,3%{transform:translate(0,0) rotate(-20deg)}10%{transform:translate(110px,0) rotate(-20deg)}11%{transform:translate(0,16px) rotate(-20deg)}17%{transform:translate(95px,16px) rotate(-20deg)}18%{transform:translate(0,32px) rotate(-20deg)}24%,100%{transform:translate(65px,32px) rotate(-20deg)}}
+@keyframes fly1{0%,4%{transform:translate(0,260px) scale(.8);opacity:0}9%,100%{transform:none;opacity:1}}
+@keyframes fly2{0%,11%{transform:translate(0,260px) scale(.8);opacity:0}16%,100%{transform:none;opacity:1}}
+@keyframes fly3{0%,18%{transform:translate(0,260px) scale(.8);opacity:0}23%,100%{transform:none;opacity:1}}
+@keyframes chipOn{0%,4%{background:#fff;color:#0B3466}6%,30%{background:#0AA5FF;color:#fff}33%,100%{background:#fff;color:#0B3466}}
+/* 쉬는 시간 */
+@keyframes walkR{0%,3%{transform:translateX(0)}20%,100%{transform:translateX(330px)}}
+@keyframes walkL{0%,3%{transform:translateX(0)}20%,100%{transform:translateX(-330px)}}
+@keyframes popS1{0%,4%{transform:scale(0)}7%{transform:scale(1.3)}9%,100%{transform:scale(1)}}
+@keyframes popS2{0%,9%{transform:scale(0)}12%{transform:scale(1.3)}14%,100%{transform:scale(1)}}
+@keyframes popS3{0%,14%{transform:scale(0)}17%{transform:scale(1.3)}19%,100%{transform:scale(1)}}
+@keyframes popS4{0%,19%{transform:scale(0)}22%{transform:scale(1.3)}24%,100%{transform:scale(1)}}
+@keyframes mergeL{0%,8%{transform:translateX(0)}22%,100%{transform:translateX(95px)}}
+@keyframes mergeR{0%,8%{transform:translateX(0)}22%,100%{transform:translateX(-95px)}}
+@keyframes steam2{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+/* 2부 */
+@keyframes spot{0%,3%{box-shadow:0 0 0 0 rgba(10,165,255,0)}8%,30%{box-shadow:0 0 0 6px #0AA5FF}33%,100%{box-shadow:0 0 0 0 rgba(10,165,255,0)}}
+@keyframes seq1{0%,4%{opacity:.35;transform:scale(.95)}6%,12%{opacity:1;transform:scale(1.06)}14%,100%{opacity:.35;transform:scale(.95)}}
+@keyframes seq2{0%,12%{opacity:.35;transform:scale(.95)}14%,20%{opacity:1;transform:scale(1.06)}22%,100%{opacity:.35;transform:scale(.95)}}
+@keyframes seq3{0%,20%{opacity:.35;transform:scale(.95)}22%,29%{opacity:1;transform:scale(1.06)}31%,100%{opacity:.35;transform:scale(.95)}}
+@keyframes fadeUsed{0%,6%{opacity:1;filter:none}12%,100%{opacity:.25;filter:grayscale(1)}}
+@keyframes checkIn{0%,5%{transform:scale(0)}9%,100%{transform:scale(1)}}
+@keyframes qcheck1{0%,6%{opacity:0}9%,100%{opacity:1}}
+@keyframes qcheck2{0%,14%{opacity:0}17%,100%{opacity:1}}
+@keyframes qcheck3{0%,22%{opacity:0}25%,100%{opacity:1}}
+@keyframes micBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ===== 참여 리워드 ===== */
+.reward .rw{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:32px;min-height:0;margin-top:20px}
+.rwc{border:1px solid var(--line);border-radius:22px;padding:30px 34px;display:flex;flex-direction:column;gap:14px;min-height:0;background:#fff}
+.rwc .who{align-self:flex-start;font-size:20px;font-weight:800;border-radius:20px;padding:8px 16px}
+.rwc.all .who{background:var(--p-l);color:var(--p-d)} .rwc.lucky .who{background:#FFF3C4;color:#A86E00}
+.rwc .img{flex:1;min-height:0;border-radius:16px;background:var(--fill);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rwc .img img{max-width:100%;max-height:100%;object-fit:contain}
+.rwc.lucky .img img{width:100%;height:100%;object-fit:cover}
+.rwc b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.rwc span{font-size:20px;color:var(--t2);line-height:1.5}
+
+/* ===== 경품 추첨 (가챠) ===== */
+.draw{flex-direction:row;align-items:center;gap:40px;padding-top:30px}
+.draw .bgw{position:absolute;inset:0;z-index:0;background:#0AA5FF}.draw .bgw svg{width:100%;height:100%}
+.draw > *:not(.bgw){position:relative;z-index:1}
+.gacha{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+.dtitle{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:3.4vw;color:#0B3466;text-shadow:0 .3vw 0 #0786D6;margin-bottom:1.5vh;text-align:center}
+.dsub{font-size:20px;font-weight:700;color:#fff;margin-bottom:2vh}
+.machine{position:relative;width:min(400px,38vh);height:min(560px,54vh)}
+.dome{position:absolute;left:0;right:0;top:0;height:72%;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(230,246,255,.85) 60%,rgba(200,232,255,.85));border:10px solid #fff;overflow:hidden;box-shadow:inset 0 -12px 0 rgba(11,52,102,.06)}
+.ball{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.08)}
+.ball:after{content:'';position:absolute;left:0;right:0;top:48%;height:6%;background:rgba(0,0,0,.08)}
+.spin .ball{animation:jig .28s infinite alternate}
+@keyframes jig{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--jx),var(--jy)) rotate(25deg)}}
+.mbody{position:absolute;left:4%;right:4%;bottom:0;height:36%;border-radius:22px 22px 28px 28px;background:#FF5A4A;box-shadow:inset 0 -14px 0 rgba(0,0,0,.12)}
+.mbody .knob{position:absolute;left:18%;top:26%;width:30%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;transition:transform 1.6s cubic-bezier(.3,.1,.2,1)}
+.mbody .knob:after{content:'';width:76%;height:20%;border-radius:8px;background:#FFB01F}
+.mbody .slot{position:absolute;right:14%;top:30%;width:28%;height:44%;border-radius:12px;background:#0B3466}
+.mbody .lbl{position:absolute;left:0;right:0;bottom:8%;text-align:center;font-family:'Black Han Sans','Pretendard';font-size:22px;color:#fff;letter-spacing:.04em}
+.capsule{position:absolute;width:64px;height:64px;right:19%;bottom:14%;opacity:0;z-index:5}
+.capsule .ct,.capsule .cb{position:absolute;left:0;right:0;height:50%}
+.capsule .ct{top:0;border-radius:32px 32px 0 0;background:var(--cc,#FFB01F);transform-origin:10% 100%}
+.capsule .cb{bottom:0;border-radius:0 0 32px 32px;background:#fff;box-shadow:inset 0 -5px 0 rgba(0,0,0,.08)}
+.dbtns{display:flex;gap:12px;margin-top:3vh}
+.dbtns button{height:60px;padding:0 28px;border-radius:30px;border:none;font-size:21px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.92);color:#0B3466}
+.dbtns button.go{background:#0B3466;color:#fff;min-width:200px}
+.dbtns button:disabled{opacity:.5;cursor:default}
+.wins{width:min(520px,34vw);background:#fff;border-radius:24px;padding:30px 32px;align-self:center;box-shadow:0 10px 0 rgba(11,52,102,.15)}
+.wins h3{font-size:26px;font-weight:800;color:#0B3466;margin-bottom:6px}
+.wins p{font-size:17px;color:var(--t2);margin-bottom:18px}
+.wslot{display:flex;align-items:center;gap:16px;border-radius:14px;background:var(--fill);padding:16px 18px;margin-top:12px}
+.wslot .wn{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#828C94}
+.wslot b{font-size:28px;font-weight:800;color:#C2C8CC}
+.wslot.on{background:#FFF8DD} .wslot.on .wn{background:#FFB01F;color:#fff} .wslot.on b{color:#0B3466}
+.reveal{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:rgba(11,52,102,.55)}
+.reveal.show{display:flex}
+.bigcap{position:relative;width:260px;height:260px}
+.bigcap .ct,.bigcap .cb{position:absolute;left:0;right:0;height:50%}
+.bigcap .ct{top:0;border-radius:130px 130px 0 0;background:var(--cc,#FFB01F);transform-origin:8% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s}
+.bigcap .cb{bottom:0;border-radius:0 0 130px 130px;background:#fff;box-shadow:inset 0 -14px 0 rgba(0,0,0,.08)}
+.bigcap.open .ct{transform:translate(-120px,-160px) rotate(-60deg);opacity:0}
+.memo{position:absolute;left:50%;top:50%;width:min(620px,60vw);transform:translate(-50%,-30%) scale(.2);opacity:0;background:#FFF3C4;border-radius:10px;padding:34px 30px 40px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .7s cubic-bezier(.2,1.5,.4,1),opacity .4s}
+.memo.show{transform:translate(-50%,-50%) rotate(-2deg) scale(1);opacity:1}
+.memo:before{content:'';position:absolute;left:50%;top:-14px;width:120px;height:28px;transform:translateX(-50%) rotate(2deg);background:rgba(10,165,255,.35)}
+.memo .mk{font-size:24px;font-weight:800;color:#A86E00}
+.memo .mn{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:min(7vw,110px);color:#0B3466;line-height:1.2;margin:12px 0 8px;word-break:keep-all}
+.memo .ms{font-size:20px;font-weight:700;color:#5F6970}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:11}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.namedlg{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(11,52,102,.55)}
+.namedlg.show{display:flex}
+.namedlg .box{width:min(640px,80vw);background:#fff;border-radius:20px;padding:28px}
+.namedlg h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.namedlg p{font-size:16px;color:var(--t2);margin-bottom:12px}
+.namedlg textarea{width:100%;height:300px;border:1px solid var(--line2);border-radius:10px;padding:14px;font-size:19px;font-family:inherit;line-height:1.6;resize:vertical;outline:none}
+.namedlg textarea:focus{border-color:var(--p)}
+.namedlg .row2{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.namedlg .row2 span{font-size:16px;color:var(--t2)}
+.namedlg .row2 button{height:50px;padding:0 24px;border-radius:25px;border:none;font-size:18px;font-weight:800;cursor:pointer;margin-left:8px}
+.namedlg .save{background:#0B3466;color:#fff} .namedlg .cancel{background:var(--fill);color:var(--t1)}
+
+.scene{position:absolute;left:50%;top:50%;width:760px;height:480px;transform:translate(-50%,-44%)}
 </style>
 </head>
 <body>
@@ -266,19 +397,18 @@ const EVENT = {
     { t: '13:05 ~ 13:25', name: '1부 · 그룹별 고민·노하우 작성', desc: '간단 자기소개 → 카드에 고민·노하우 작성 → 돌아가며 공유', dur: '20분', pic: 'talk', key: 1 },
     { t: '13:25 ~ 13:40', name: '스티커 투표 & 쉬는 시간', desc: '상대 그룹 카드에 별 스티커 붙이기 → 화장실 · 음료 리필', dur: '15분', pic: 'break' },
     { t: '13:40 ~ 14:20', name: '2부 · 고민 × 노하우 Q&A', desc: '① 예정자 고민 → ② 완료자 노하우 → ③ 참관자 질문', dur: '40분', pic: 'match', key: 1 },
-    { t: '14:20 ~ 14:25', name: '클로징', desc: '만족도 조사 · 마무리 인사', dur: '5분', pic: 'close' }
+    { t: '14:20 ~ 14:25', name: '클로징', desc: '경품 추첨 · 만족도 조사 · 마무리 인사', dur: '5분', pic: 'close' }
   ],
   timers: {
     t1: { part: '1부', name: '그룹별 고민·노하우 작성', min: 20 },
-    tb: { part: '쉬는 시간', name: '스티커 투표 & 쉬는 시간', min: 15, legend: true },
+    tb: { part: '쉬는 시간', name: '스티커 투표 & 쉬는 시간', min: 15 },
     t2: { part: '2부', name: '고민 × 노하우 Q&A', min: 40, presets: [['① 예정자 고민 Q&A', 20], ['② 완료자 노하우 공유', 10], ['③ 참관자 추가 질문', 10]] }
   },
-  vote: [
-    ['#FFD43B', '노란 별 · 도움이 돼요', '예정자 → 완료자 노하우 카드'],
-    ['#FF5A4A', '빨간 별 · 해 보니 중요해요', '완료자 → 예정자 고민 카드']
-  ]
+  prize: { name: '이나피스퀘어 × 오늘의집 콜라보 시계', count: 3 }
 };
-const STEPS = [['welcome', 'WELCOME'], ['intro', '자기소개'], ['sched', '진행 방식'], ['rules', '그라운드룰'], '|', ['t1', '1부 타이머'], ['tb', '쉬는 시간 타이머'], ['t2', '2부 타이머'], '|', ['close', '마무리']];
+const STEPS = [['welcome', 'WELCOME'], ['intro', '자기소개'], ['sched', '진행 방식'], ['rules', '그라운드룰'], '|',
+  ['g1', '1부 안내'], ['t1', '1부 타이머'], '|', ['gb', '쉬는 시간 안내'], ['tb', '쉬는 시간 타이머'], '|', ['g2', '2부 안내'], ['t2', '2부 타이머'], '|',
+  ['reward', '참여 리워드'], ['draw', '경품 추첨'], ['close', '마무리']];
 const ORDER = STEPS.filter(s => s !== '|').map(s => s[0]);
 const TK = ['t1', 'tb', 't2'];
 const $ = s => document.querySelector(s);
@@ -287,7 +417,7 @@ let step = localStorage.getItem('oud6_step') || 'welcome';
 if (!ORDER.includes(step)) step = 'welcome';
 let wifi = JSON.parse(localStorage.getItem('oud6_wifi') || 'null');
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2400); }
-const STAR = c => `<svg width="56" height="56" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${c}" stroke="rgba(0,0,0,.15)" stroke-width=".6"/></svg>`;
+const STAR = (c, s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width=".7"/></svg>`;
 
 /* ===== 타이머 ===== */
 const T = JSON.parse(localStorage.getItem('oud6_T') || 'null') || {};
@@ -443,12 +573,144 @@ const INTRO_IC = {
 };
 
 
+/* ===== 단계 안내 장면 (12초마다 반복, 단계 3개 × 4초) ===== */
+const ph = (n, cap, inner) => `<div class="ph" style="--d:${(n - 1) * 4}s"><span class="cap">${cap}</span><div class="scene">${inner}</div></div>`;
+const A = (x, y, t, c = '') => `<div class="av ${c}" style="left:${x}px;top:${y}px">${t}</div>`;
+const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" style="animation-name:line2"></i><i class="a12" style="animation-name:line3"></i>`;
+const GUIDE = {
+  g1: {
+    eyebrow: '1부 · 13:05 ~ 13:25 (20분)', title: '그룹별 고민·노하우 작성',
+    steps: [['간단 자기소개', '닉네임과 이사·시공 시기를 한 분씩 짧게 소개해요', '2분'],
+            ['혼자 적기', '키워드를 보며 예정자는 고민, 완료자는 노하우를 카드 1장에 1개씩 적어요', '6분'],
+            ['돌아가며 말하기', '한 분씩 적은 내용을 이야기하며 전지의 키워드 칸에 붙여요', '12분']],
+    scenes: [
+      ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:230px;top:200px">테이블</div>
+        ${A(190, 110, '새집러')}${A(340, 90, '두근')}${A(490, 110, '이사왕')}${A(190, 370, '봄이사', 'y')}${A(340, 390, '셀인')}${A(490, 370, '홈홈', 'y')}
+        <div class="bub a12" style="animation-name:hop">닉네임 · 이사·시공 시기</div>`),
+      ph(2, '02 · 혼자 적기', `<span class="chip a12" style="left:150px;top:40px;animation-name:chipOn">이사</span><span class="chip a12" style="left:250px;top:40px;animation-name:chipOn;animation-delay:calc(var(--d) + .4s)">시공</span><span class="chip a12" style="left:350px;top:40px;animation-name:chipOn;animation-delay:calc(var(--d) + .8s)">집꾸미기</span>
+        <div class="card go" style="left:120px;top:140px;width:240px;height:190px">예정자 · 고민 카드${lines3}</div>
+        <div class="card kn" style="left:400px;top:140px;width:240px;height:190px">완료자 · 노하우 카드${lines3}</div>
+        <svg class="a12" style="position:absolute;left:150px;top:200px;animation-name:pen" width="46" height="46" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11z" fill="#0B3466"/><path d="M15 6.5l2.5 2.5 2-2a1.8 1.8 0 00-2.5-2.5z" fill="#FFB01F"/></svg>
+        <div class="bub" style="left:180px;top:380px">카드 1장에 1개씩!</div>`),
+      ph(3, '03 · 돌아가며 말하기', `<div class="paper" style="left:70px;top:30px;width:620px;height:320px"><div class="zone" style="left:2%">이사</div><div class="zone" style="left:35%">시공</div><div class="zone" style="left:68%">집꾸미기</div></div>
+        <div class="card go a12" style="left:100px;top:90px;animation-name:fly1">견적이 다 달라요<i></i><i></i></div>
+        <div class="card go a12" style="left:305px;top:90px;animation-name:fly2">업체 고르기<i></i><i></i></div>
+        <div class="card go a12" style="left:510px;top:90px;animation-name:fly3">수납 고민<i></i><i></i></div>
+        ${A(348, 410, '새집러')}<div class="bub" style="left:420px;top:380px">이게 제일 고민이에요</div>`)
+    ]
+  },
+  gb: {
+    eyebrow: '13:25 ~ 13:40 (15분)', title: '스티커 투표 & 쉬는 시간',
+    steps: [['상대 그룹 테이블로 이동', '예정자는 완료자 테이블, 완료자는 예정자 테이블 전지 앞으로 가요', '1분'],
+            ['별 스티커 붙이기', '노란 별 = 도움이 돼요 (예정자 → 노하우) · 빨간 별 = 해 보니 중요해요 (완료자 → 고민) · 1인 3개', '3분'],
+            ['쉬는 시간', '화장실·음료 리필, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '10분']],
+    scenes: [
+      ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:40px;top:250px;width:280px">예정자 테이블</div><div class="tbl" style="left:440px;top:250px;width:280px">완료자 테이블</div>
+        <div class="a12" style="position:absolute;left:60px;top:150px;animation-name:walkR">${A(0, 0, '예정')}${A(80, 0, '예정')}${A(160, 0, '예정')}</div>
+        <div class="a12" style="position:absolute;left:460px;top:420px;animation-name:walkL">${A(0, 0, '완료', 'y')}${A(80, 0, '완료', 'y')}${A(160, 0, '완료', 'y')}</div>`),
+      ph(2, '02 · 별 스티커 붙이기', `<div class="paper" style="left:40px;top:30px;width:330px;height:330px"><div class="zone" style="left:4%;width:92%">완료자 노하우</div></div><div class="paper" style="left:400px;top:30px;width:330px;height:330px"><div class="zone" style="left:4%;width:92%">예정자 고민</div></div>
+        <div class="card kn" style="left:70px;top:90px">미리 사진 찍기<i></i></div><div class="card kn" style="left:200px;top:210px">견적 3곳 비교<i></i></div>
+        <div class="card go" style="left:430px;top:90px">공사 소음 걱정<i></i></div><div class="card go" style="left:560px;top:210px">입주 청소 시기<i></i></div>
+        <div class="starI a12" style="left:190px;top:72px;animation-name:popS1">${STAR('#FFD43B')}</div><div class="starI a12" style="left:320px;top:192px;animation-name:popS2">${STAR('#FFD43B')}</div>
+        <div class="starI a12" style="left:550px;top:72px;animation-name:popS3">${STAR('#FF5A4A')}</div><div class="starI a12" style="left:680px;top:192px;animation-name:popS4">${STAR('#FF5A4A')}</div>
+        <span class="chip" style="left:60px;top:400px;display:flex;gap:6px;align-items:center">${STAR('#FFD43B', 24)}도움이 돼요</span><span class="chip" style="left:260px;top:400px;display:flex;gap:6px;align-items:center">${STAR('#FF5A4A', 24)}해 보니 중요해요</span><span class="chip on" style="left:510px;top:400px">1인 3개</span>`),
+      ph(3, '03 · 쉬는 시간', `<div class="tbl a12" style="left:90px;top:180px;width:240px;animation-name:mergeL">예정자</div><div class="tbl a12" style="left:430px;top:180px;width:240px;animation-name:mergeR">완료자</div>
+        <svg style="position:absolute;left:70px;top:40px" width="90" height="90" viewBox="0 0 56 56"><path d="M20 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round" style="animation:steam2 2s infinite"/><path d="M30 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round" style="animation:steam2 2s .7s infinite"/><path d="M10 22h32v14a12 12 0 01-12 12h-8a12 12 0 01-12-12z" fill="#0AA5FF"/><path d="M42 26h4a6 6 0 010 12h-4" stroke="#0AA5FF" stroke-width="3.5" fill="none"/></svg>
+        <span class="chip" style="left:180px;top:60px">화장실 · 음료 리필</span><span class="chip" style="left:120px;top:400px">소지품 챙기기</span><span class="chip on" style="left:330px;top:400px">돌아오면 명찰 자리에 앉기</span>`)
+    ]
+  },
+  g2: {
+    eyebrow: '2부 · 13:40 ~ 14:20 (40분)', title: '고민 × 노하우 Q&A',
+    steps: [['① 예정자 고민 Q&A', '별을 많이 받은 고민부터 3~4개: 예정자 소개 → 완료자 조언 → 참관자 질문', '20분'],
+            ['② 완료자 노하우 공유', '①에서 나오지 않은 노하우를 별 많은 순으로 소개하고 질문을 받아요', '10분'],
+            ['③ 참관자 추가 질문', '사전에 받은 질문 중 미처 못 한 질문을 이어서 나눠요', '10분']],
+    scenes: [
+      ph(1, '① 예정자 고민 Q&A', `<div class="card go a12" style="left:50px;top:60px;width:300px;height:96px;animation-name:spot">1 · 견적이 다 달라요<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FF5A4A', 24).repeat(4)}</div></div>
+        <div class="card go" style="left:50px;top:180px;width:300px;height:96px">2 · 공사 소음 걱정<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FF5A4A', 24).repeat(3)}</div></div>
+        <div class="card go" style="left:50px;top:300px;width:300px;height:96px">3 · 입주 청소 시기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FF5A4A', 24).repeat(2)}</div></div>
+        <span class="chip a12" style="left:420px;top:90px;animation-name:seq1;font-size:22px">예정자 사연 소개</span>
+        <span class="chip a12" style="left:420px;top:200px;animation-name:seq2;font-size:22px">완료자 조언</span>
+        <span class="chip a12" style="left:420px;top:310px;animation-name:seq3;font-size:22px">참관자 질문</span>`),
+      ph(2, '② 완료자 노하우 공유', `<div class="card kn a12" style="left:60px;top:70px;width:300px;height:110px;animation-name:fadeUsed">견적 3곳 비교<i></i><span class="a12" style="position:absolute;right:12px;top:10px;font-size:14px;color:#fff;background:#2F3438;border-radius:10px;padding:3px 8px;animation-name:checkIn">①에서 나옴</span></div>
+        <div class="card kn a12" style="left:400px;top:70px;width:300px;height:110px;animation-name:spot">미리 사진 찍기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FFD43B', 24).repeat(3)}</div></div>
+        <div class="card kn" style="left:400px;top:220px;width:300px;height:110px">자재 샘플 받아 보기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FFD43B', 24).repeat(2)}</div></div>
+        <div class="card kn" style="left:60px;top:220px;width:300px;height:110px">입주 전 하루 환기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FFD43B', 24)}</div></div>
+        <div class="bub" style="left:250px;top:390px">아직 안 나온 노하우를 별 많은 순으로</div>`),
+      ph(3, '③ 참관자 추가 질문', `<svg style="position:absolute;left:90px;top:120px;animation:micBob 1.6s infinite" width="150" height="150" viewBox="0 0 34 34" fill="none" stroke="#0B3466" stroke-width="2.6" stroke-linecap="round"><rect x="12" y="4" width="10" height="16" rx="5" fill="#0AA5FF" stroke="#0AA5FF"/><path d="M7 16a10 10 0 0020 0M17 26v4"/></svg>
+        <div class="paper" style="left:300px;top:60px;width:400px;height:310px;padding:24px 26px;font-size:19px;font-weight:700;color:#0B3466;line-height:2.6">
+          <div>사전 질문 1 <span class="a12" style="color:#0AA5FF;animation-name:qcheck1">✔</span></div><div>사전 질문 2 <span class="a12" style="color:#0AA5FF;animation-name:qcheck2">✔</span></div><div>사전 질문 3 <span class="a12" style="color:#0AA5FF;animation-name:qcheck3">✔</span></div><div style="color:#828C94">+ 그 외 추가 질문</div></div>`)
+    ]
+  }
+};
+
+/* ===== 경품 추첨 ===== */
+let NAMES = localStorage.getItem('oud6_names') || '';
+let WINNERS = JSON.parse(localStorage.getItem('oud6_winners') || '[]');
+let drawing = false;
+const nameList = () => [...new Set(NAMES.split(/[\n,]/).map(s => s.trim()).filter(Boolean))];
+const BALL_COLORS = ['#FF5A4A', '#FFD43B', '#0AA5FF', '#37B24D', '#FF8A00', '#7048E8', '#FF8FB1'];
+function machineHtml() {
+  const pos = [[8,56],[30,60],[52,58],[72,55],[18,74],[40,76],[62,75],[80,72],[28,40],[50,42],[70,40],[12,40],[40,24],[60,26]];
+  const balls = pos.map((p, i) => { const c = BALL_COLORS[i % BALL_COLORS.length]; return `<i class="ball" style="left:${p[0]}%;top:${p[1]}%;background:linear-gradient(${c} 50%,#fff 50%);--jx:${(i % 3 - 1) * 14}px;--jy:${-10 - (i % 4) * 8}px;animation-delay:${(i % 5) * 0.05}s"></i>`; }).join('');
+  return `<div class="machine" id="machine"><div class="dome">${balls}</div><div class="mbody"><div class="knob" id="knob"></div><div class="slot"></div><div class="lbl">O!USER DAY</div></div><div class="capsule" id="capsule"><div class="ct"></div><div class="cb"></div></div></div>`;
+}
+function drawHtml() {
+  const n = nameList().length, left = EVENT.prize.count - WINNERS.length;
+  return `<div class="slide draw" id="drawSlide"><div class="bgw">${coverSVG('timer')}</div>
+    <div class="gacha"><div class="dtitle">행운의 경품 추첨</div><div class="dsub">${esc(EVENT.prize.name)} · ${EVENT.prize.count}명</div>${machineHtml()}
+      <div class="dbtns"><button class="go" id="dGo" ${left <= 0 ? 'disabled' : ''}>${left <= 0 ? '추첨 완료' : '추첨 시작'}</button><button id="dNames">참여자 명단 (${n}명)</button><button id="dReset">다시 하기</button></div></div>
+    <div class="wins"><h3>당첨자</h3><p>추첨 시작을 누르면 한 분씩 뽑아요 (Enter 키도 가능)</p>
+      ${Array.from({ length: EVENT.prize.count }, (_, i) => `<div class="wslot ${WINNERS[i] ? 'on' : ''}"><span class="wn">${i + 1}</span><b>${WINNERS[i] ? esc(WINNERS[i]) : '?'}</b></div>`).join('')}</div>
+    <div class="reveal" id="reveal"><div class="bigcap" id="bigcap"><div class="ct"></div><div class="cb"></div></div><div class="memo" id="memo"><div class="mk">축하드려요!</div><div class="mn" id="memoName"></div><div class="ms">${esc(EVENT.prize.name)} 당첨</div></div><div class="confetti" id="confetti"></div></div>
+    <div class="namedlg" id="namedlg"><div class="box"><h3>참여자 명단</h3><p>닉네임을 한 줄에 한 명씩 적어 주세요. 이미 당첨된 분은 다시 뽑히지 않아요.</p><textarea id="namesIn" placeholder="새집러&#10;두근두근&#10;이사왕">${esc(NAMES)}</textarea><div class="row2"><span id="nameCnt">${n}명</span><div><button class="cancel" id="nCancel">닫기</button><button class="save" id="nSave">저장</button></div></div></div></div></div>`;
+}
+const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+function startDraw() {
+  if (drawing) return;
+  if (WINNERS.length >= EVENT.prize.count) return toast('추첨이 모두 끝났어요');
+  const pool = nameList().filter(n => !WINNERS.includes(n));
+  if (!pool.length) { toast('참여자 명단을 먼저 입력해 주세요'); return openNames(); }
+  drawing = true; $('#dGo').disabled = true;
+  const winner = pool[rnd(pool.length)], color = BALL_COLORS[rnd(BALL_COLORS.length)];
+  const m = $('#machine'), knob = $('#knob'), cap = $('#capsule');
+  m.classList.add('spin'); knob.style.transform = `rotate(${720}deg)`;
+  setTimeout(() => {
+    m.classList.remove('spin');
+    cap.style.setProperty('--cc', color);
+    cap.animate([{ opacity: 0, transform: 'translateY(-30px) scale(.5)' }, { opacity: 1, transform: 'translateY(0) scale(1)', offset: .35 }, { opacity: 1, transform: 'translate(-60px, 70px) rotate(-200deg) scale(1)' }], { duration: 1000, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(() => reveal(winner, color), 1100);
+  }, 1700);
+}
+function reveal(winner, color) {
+  const rv = $('#reveal'), bc = $('#bigcap'), memo = $('#memo');
+  bc.style.setProperty('--cc', color); bc.classList.remove('open'); memo.classList.remove('show'); $('#memoName').textContent = winner;
+  rv.classList.add('show');
+  bc.animate([{ transform: 'scale(.2) rotate(-180deg)' }, { transform: 'scale(1.08) rotate(8deg)', offset: .7 }, { transform: 'scale(1) rotate(0)' }], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+  setTimeout(() => { bc.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 500, iterations: 2 }); }, 750);
+  setTimeout(() => { bc.classList.add('open'); }, 1800);
+  setTimeout(() => { memo.classList.add('show'); confetti(); WINNERS.push(winner); localStorage.setItem('oud6_winners', JSON.stringify(WINNERS)); }, 2200);
+  setTimeout(() => { drawing = false; rv.onclick = () => { render(); }; }, 2800);
+}
+function confetti() {
+  const box = $('#confetti'); if (!box) return;
+  const cs = ['#FF5A4A', '#FFD43B', '#0AA5FF', '#37B24D', '#FFFFFF', '#FF8FB1'];
+  box.innerHTML = Array.from({ length: 90 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cs[i % cs.length]};animation-duration:${2.2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join('');
+}
+function openNames() { $('#namedlg').classList.add('show'); setTimeout(() => $('#namesIn').focus(), 50); }
+function bindDraw() {
+  $('#dGo').onclick = startDraw; $('#dNames').onclick = openNames;
+  $('#dReset').onclick = () => { if (!WINNERS.length) return; if (confirm('당첨 결과를 지우고 처음부터 다시 추첨할까요?')) { WINNERS = []; localStorage.setItem('oud6_winners', '[]'); render(); } };
+  $('#namesIn').oninput = () => { const n = [...new Set($('#namesIn').value.split(/[\n,]/).map(s => s.trim()).filter(Boolean))].length; $('#nameCnt').textContent = n + '명'; };
+  $('#nCancel').onclick = () => $('#namedlg').classList.remove('show');
+  $('#nSave').onclick = () => { NAMES = $('#namesIn').value; localStorage.setItem('oud6_names', NAMES); render(); toast('명단을 저장했어요 (' + nameList().length + '명)'); };
+}
+
 /* ===== 그리기 ===== */
 function tabs() {
   $('#tabs').innerHTML = STEPS.map(s => s === '|' ? '<i class="sep"></i>' : `<button data-s="${s[0]}" class="${s[0] === step ? 'on' : ''}">${s[1]}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => go(b.dataset.s));
 }
-function go(s) { step = s; localStorage.setItem('oud6_step', s); render(); }
+function go(s) { if (drawing) return; step = s; localStorage.setItem('oud6_step', s); render(); }
 function move(d) { const i = ORDER.indexOf(step); go(ORDER[Math.max(0, Math.min(ORDER.length - 1, i + d))]); }
 const isTimer = s => TK.includes(s);
 function render() {
@@ -463,29 +725,36 @@ function render() {
   } else if (step === 'sched') {
     const now = new Date(), hm = now.getHours() * 60 + now.getMinutes();
     const isNow = r => { const m = r.match(/(\d+):(\d+) ~ (\d+):(\d+)/); if (!m) return false; const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4]; return hm >= a && hm < b; };
-    h = `<div class="slide sched has-strip"><div class="l"><div class="eyebrow">12월 11일 (금)</div><div class="ttl" style="margin-bottom:24px">오늘은 이렇게 진행돼요</div>
-      <div class="rows">${EVENT.schedule.map(r => `<div class="row ${r.key ? 'key' : ''} ${isNow(r.t) ? 'now' : ''}"><div class="pic">${PIC[r.pic]}</div><div class="tm">${r.t}</div><div class="what"><b>${r.name}</b><span>${r.desc}</span></div><div class="dur">${r.dur}</div></div>`).join('')}</div></div>
-      <div class="r"><div class="vote"><h3>쉬는 시간 전, 스티커 투표</h3>
-        ${EVENT.vote.map(v => `<div class="vrow"><div class="star">${STAR(v[0])}</div><div><b>${v[1]}</b><span>${v[2]}</span></div></div>`).join('')}
-        <div class="vnote">1인 별 3개 · 내 카드에는 붙이지 않아요</div></div>
-      ${wifi ? `<div class="wifi"><div class="wt">${IC('<path d="M4 13a19 19 0 0126 0M8.5 17.5a12.5 12.5 0 0117 0M13 22a6 6 0 018 0"/><circle cx="17" cy="26.5" r="1.6" fill="#2F3438"/>', '#2F3438')}Wi-Fi</div><span class="k">ID</span><span class="v">${esc(wifi.id)}</span><span class="k">PW</span><span class="v">${esc(wifi.pw)}</span></div>` : ''}</div></div><div class="strip">${stripSVG()}</div>`;
+    const wf = wifi ? `<div class="wifi-inline">Wi-Fi <span>ID</span><b>${esc(wifi.id)}</b><span>PW</span><b>${esc(wifi.pw)}</b></div>` : '';
+    h = `<div class="slide sched has-strip"><div class="l"><div class="head" style="margin-bottom:24px"><div><div class="eyebrow">12월 11일 (금)</div><div class="ttl">오늘은 이렇게 진행돼요</div></div>${wf}</div>
+      <div class="rows">${EVENT.schedule.map(r => `<div class="row ${r.key ? 'key' : ''} ${isNow(r.t) ? 'now' : ''}"><div class="pic">${PIC[r.pic]}</div><div class="tm">${r.t}</div><div class="what"><b>${r.name}</b><span>${r.desc}</span></div><div class="dur">${r.dur}</div></div>`).join('')}</div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'rules') {
-    const A = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '업체 실명 비방은 피해 주세요', '경험은 자유롭게, 특정 업체 비방은 빼 주세요'], ['mic', '오늘 대화는 녹음돼요', '리서치 목적으로만 사용해요']];
-    const B = [['eye', '1부는 지켜봐 주세요', '고객 대화를 먼저 듣고, 질문은 2부에서 해요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '서비스 설명보다 고객 이야기를 먼저 들어요']];
+    const A1 = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '업체 실명 비방은 피해 주세요', '경험은 자유롭게, 특정 업체 비방은 빼 주세요'], ['mic', '오늘 대화는 녹음돼요', '리서치 목적으로만 사용해요']];
+    const B1 = [['eye', '1부는 지켜봐 주세요', '고객 대화를 먼저 듣고, 질문은 2부에서 해요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '서비스 설명보다 고객 이야기를 먼저 들어요']];
     const col = (cls, tag, title, arr) => `<div class="rcol ${cls}"><div class="rhead ${cls}"><small>${tag}</small><b>${title}</b></div><div class="rgrid">${arr.map((r, i) => `<div class="rc"><div class="ic">${RULE_IC[r[0]]}</div><div class="tx"><b>${r[1]}</b><span>${r[2]}</span></div><span class="no">0${i + 1}</span></div>`).join('')}</div></div>`;
-    h = `<div class="slide rules has-strip"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A)}${col('b', 'STAFF', '오늘의집 구성원께', B)}</div></div><div class="strip">${stripSVG()}</div>`;
+    h = `<div class="slide rules has-strip"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A1)}${col('b', 'STAFF', '오늘의집 구성원께', B1)}</div></div><div class="strip">${stripSVG()}</div>`;
+  } else if (GUIDE[step]) {
+    const g = GUIDE[step];
+    h = `<div class="slide guide has-strip"><div class="eyebrow">${g.eyebrow}</div><div class="ttl">${g.title}</div>
+      <div class="gwrap"><div class="gsteps">${g.steps.map((s, i) => `<div class="gstep" style="--d:${i * 4}s"><span class="gn">${i + 1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div><span class="gt">${s[2]}</span></div>`).join('')}</div>
+      <div class="gstage">${g.scenes.join('')}</div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (isTimer(step)) {
     const k = step, info = EVENT.timers[k], left = tLeft(k), t = T[k], cls = tCls(left);
     const name = t.label || info.name, baseMin = t.presetMin || info.min;
     const presets = info.presets ? `<div class="presets">${info.presets.map((p, i) => `<button data-p="${i}" class="${t.label === p[0] ? 'on' : ''}">${p[0]} · ${p[1]}분</button>`).join('')}</div>` : '';
-    const legend = info.legend ? `<div class="tlegend">${EVENT.vote.map(v => `<span>${STAR(v[0]).replace(/width="56" height="56"/, 'width="30" height="30"')}${v[1]}</span>`).join('')}<span>1인 별 3개</span></div>` : '';
-    h = `<div class="slide timer ${cls}" id="tslide"><div class="bgw">${coverSVG('timer')}</div><div class="part">${info.part}</div><div class="name">${esc(name)}</div>${legend}
+    h = `<div class="slide timer ${cls}" id="tslide"><div class="bgw">${coverSVG('timer')}</div><div class="part">${info.part}</div><div class="name">${esc(name)}</div>
       <div class="tcard"><div class="digits" id="digits" title="클릭하면 시간을 직접 입력해요">${mmss(left)}</div>
       <div class="pbar"><i id="pfill" style="width:${t.total ? left / t.total * 100 : 0}%"></i></div>
       <div class="ctrl"><button class="main" id="tGo">${t.endAt ? '일시정지' : left === 0 ? '종료' : '시작'}</button><button id="tMinus">−1분</button><button id="tPlus">+1분</button><button id="tReset">처음부터 (${baseMin}분)</button>
         <div class="set"><label for="tIn">직접 입력</label><input id="tIn" placeholder="15 또는 12:30" autocomplete="off"><button id="tApply">적용</button></div></div>
       ${presets}
       <div class="msg">${left === 0 ? '시간이 다 됐어요! 마무리해 주세요' : 'Space 시작/일시정지 · T 시간 직접 입력 · 남은 5분, 1분에 색이 바뀌어요'}</div></div></div>`;
+  } else if (step === 'reward') {
+    h = `<div class="slide reward has-strip"><div class="eyebrow">오늘 함께해 주신 분들께</div><div class="ttl">참여 리워드</div>
+      <div class="rw"><div class="rwc all"><span class="who">참여해 주신 모든 분께</span><div class="img"><img src="assets/book.webp" alt="100인의 시공일지"></div><b>《100인의 시공일지》</b><span>오늘의집 유저 100인의 리모델링 경험을 엮은, 오늘의집이 펴낸 책이에요</span></div>
+      <div class="rwc lucky"><span class="who">추첨을 통해 3분께</span><div class="img"><img src="assets/clock.webp" alt="콜라보 시계"></div><b>이나피스퀘어 × 오늘의집 시계</b><span>오늘의집 12주년을 기념해 만든 콜라보 시계예요</span></div></div></div><div class="strip">${stripSVG()}</div>`;
+  } else if (step === 'draw') {
+    h = drawHtml();
   } else if (step === 'close') {
     h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2" style="font-size:8vw">함께해 주셔서<br>감사합니다</div><div class="k3">마지막으로 만족도 조사에 참여해 주세요</div></div></div>`;
   }
@@ -497,6 +766,7 @@ function render() {
     $('#digits').onclick = () => $('#tIn').focus();
     document.querySelectorAll('.presets button').forEach(b => b.onclick = () => tPreset(step, +b.dataset.p));
   }
+  if (step === 'draw') bindDraw();
 }
 setInterval(() => {
   for (const k of TK) if (T[k].endAt && tLeft(k) === 0) { T[k].left = 0; T[k].endAt = 0; tSave(); if (step === k) { render(); return; } }
@@ -509,12 +779,13 @@ setInterval(() => {
 
 /* ===== 키보드 ===== */
 document.addEventListener('keydown', ev => {
-  if (ev.target.tagName === 'INPUT') return;
+  if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
   if (ev.key === 'PageDown' || ev.key === 'ArrowRight' || ev.key === ']') { ev.preventDefault(); move(1); }
   else if (ev.key === 'PageUp' || ev.key === 'ArrowLeft' || ev.key === '[') { ev.preventDefault(); move(-1); }
   else if (ev.key === ' ' && isTimer(step)) { ev.preventDefault(); tToggle(step); }
+  else if (ev.key === 'Enter' && step === 'draw') { ev.preventDefault(); if ($('#reveal')?.classList.contains('show')) { if (!drawing) render(); } else startDraw(); }
   else if ((ev.key === 't' || ev.key === 'T') && isTimer(step)) { ev.preventDefault(); $('#tIn').focus(); }
-  else if (ev.key === 'w' || ev.key === 'W') { const id = prompt('Wi-Fi 이름(ID) · 비우면 Wi-Fi 칸을 숨겨요', wifi?.id || ''); if (id === null) return; const pw = id ? prompt('Wi-Fi 비밀번호', wifi?.pw || '') : ''; if (pw === null) return; wifi = id ? { id, pw } : null; localStorage.setItem('oud6_wifi', JSON.stringify(wifi)); render(); }
+  else if (ev.key === 'w' || ev.key === 'W') { const id = prompt('Wi-Fi 이름(ID) · 비우면 Wi-Fi 표시를 숨겨요', wifi?.id || ''); if (id === null) return; const pw = id ? prompt('Wi-Fi 비밀번호', wifi?.pw || '') : ''; if (pw === null) return; wifi = id ? { id, pw } : null; localStorage.setItem('oud6_wifi', JSON.stringify(wifi)); render(); }
 });
 render();
 
