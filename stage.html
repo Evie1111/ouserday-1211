@@ -269,9 +269,9 @@ body.edit .x{display:block}
 .a12{animation-duration:12s;animation-iteration-count:1;animation-delay:var(--d);animation-fill-mode:both}
 .ctr{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
 /* 공통 도형 */
-.av{position:absolute;width:80px;height:112px}
-.av svg{display:block;width:80px;height:92px}
-.av span{position:absolute;left:-16px;right:-16px;top:92px;text-align:center;font-size:14px;font-weight:800;color:#0B3466;white-space:nowrap}
+.av{position:absolute;width:84px;height:116px}
+.av svg{display:block;width:84px;height:94px}
+.av span{position:absolute;left:-16px;right:-16px;top:96px;text-align:center;font-size:14px;font-weight:800;color:#0B3466;white-space:nowrap}
 .av.talk svg{animation:talkB 1.1s ease-in-out infinite}
 .av.talk:before{content:'';position:absolute;left:8px;right:8px;bottom:14px;height:10px;border-radius:50%;background:rgba(10,165,255,.25)}
 @keyframes talkB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -391,6 +391,16 @@ body.edit .x{display:block}
 .namedlg .save{background:#0B3466;color:#fff} .namedlg .cancel{background:var(--fill);color:var(--t1)}
 
 .rules .rc{grid-template-columns:84px 1fr!important}
+
+/* ===== 풍선 글씨 (표지·마무리) ===== */
+.bl{font-family:'Jua','Pretendard',sans-serif;line-height:1.08;letter-spacing:-.01em;text-shadow:none!important;color:inherit}
+.bl .ln{display:block;white-space:nowrap}
+.bl .ch{display:inline-block;position:relative;color:transparent;background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 58%,var(--c3) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.55vw var(--c2);paint-order:stroke fill;filter:drop-shadow(0 .32vw 0 var(--c3)) drop-shadow(0 .7vw .7vw rgba(4,40,100,.32));margin:0 .025em;transform:rotate(var(--r,0deg));animation:bob 3.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.bl .ch:after{content:attr(data-c);position:absolute;left:0;top:0;color:transparent;-webkit-text-stroke:0;background:linear-gradient(160deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.55) 18%,rgba(255,255,255,0) 40%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.bl .sp{display:inline-block;width:.32em}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-.25vw) rotate(var(--r,0deg))}}
+.cover .k2.bl{color:inherit}
+
 .scene{position:absolute;left:50%;top:50%;width:760px;height:480px;transform:translate(-50%,-44%) scale(1.18)}
 </style>
 </head>
@@ -587,13 +597,31 @@ const INTRO_IC = {
 /* ===== 단계 안내 장면 (12초마다 반복, 단계 3개 × 4초) ===== */
 const ph = (n, cap, inner) => `<div class="ph" style="--d:0s"><span class="cap">${cap}</span><div class="scene">${inner}</div></div>`;
 let AVN = 0;
-const HAIR = ['#5A3E2B', '#2F2A26', '#7A5236', '#3B2F2A'];
-const FACE = (shirt, k) => {
-  const hair = HAIR[k % HAIR.length], long = k % 3 === 1;
-  const hairPath = long ? 'M15 46 Q12 12 40 11 Q68 12 65 46 L60 46 Q61 27 52 22 Q42 29 27 24 Q20 30 20 46 Z' : 'M17 35 Q17 11 40 11 Q63 11 63 35 Q57 22 46 23 Q36 17 27 25 Q21 28 17 35 Z';
-  return `<svg viewBox="0 0 80 92"><path d="M8 92 Q9 66 40 64 Q71 66 72 92 Z" fill="${shirt}"/><rect x="34" y="52" width="12" height="14" rx="4" fill="#EDB58F"/><circle cx="17.5" cy="38" r="6" fill="#F6C4A0"/><circle cx="62.5" cy="38" r="6" fill="#F6C4A0"/><circle cx="40" cy="36" r="22" fill="#F9D0AE"/><path d="${hairPath}" fill="${hair}"/><circle cx="32.5" cy="38" r="2.8" fill="#2F3438"/><circle cx="47.5" cy="38" r="2.8" fill="#2F3438"/><circle cx="27" cy="45" r="3.2" fill="#FF9F9F" opacity=".35"/><circle cx="53" cy="45" r="3.2" fill="#FF9F9F" opacity=".35"/><path d="M36 45.5 Q40 50.5 44 45.5 Z" fill="#9A5232"/></svg>`;
+const HAIR = [['#8A5A3C', '#4E3121'], ['#5B3A28', '#2E1E15'], ['#9C6B45', '#5E3D26']];
+const FACE = (grp, k) => {
+  const id = 'f' + k, [h1, h2] = HAIR[k % HAIR.length], style = k % 3;
+  const sh = grp === 'y' ? ['#FFF0C2', '#FFC94D'] : ['#DDF1FF', '#86CCF6'];
+  const hairs = [
+    'M20 47 C18 21 33 12 50 12 C68 12 83 22 80 47 C77 37 71 31 63 29 C55 37 38 39 27 33 C24 37 21 41 20 47 Z',
+    'M17 66 C13 25 30 11 50 11 C70 11 87 25 83 66 L75 66 C77 47 73 35 64 31 C56 38 40 39 28 33 C24 42 24 54 25 66 Z',
+    'M20 47 C18 21 33 12 50 12 C68 12 83 22 80 47 C77 38 70 31 60 30 C50 33 36 33 27 36 C24 39 21 42 20 47 Z'
+  ];
+  const bun = style === 2 ? `<circle cx="50" cy="9" r="8" fill="url(#h${id})"/>` : '';
+  return `<svg viewBox="0 0 100 112"><defs>
+    <radialGradient id="s${id}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFE4CF"/><stop offset="1" stop-color="#F2B28F"/></radialGradient>
+    <linearGradient id="h${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${h1}"/><stop offset="1" stop-color="${h2}"/></linearGradient>
+    <radialGradient id="b${id}" cx="50%" cy="20%" r="90%"><stop offset="0" stop-color="${sh[0]}"/><stop offset="1" stop-color="${sh[1]}"/></radialGradient></defs>
+    <path d="M14 112 Q15 82 50 80 Q85 82 86 112 Z" fill="url(#b${id})"/>
+    <rect x="43" y="64" width="14" height="19" rx="6" fill="#E7A483"/>
+    <ellipse cx="20.5" cy="50" rx="6" ry="7.5" fill="url(#s${id})"/><ellipse cx="79.5" cy="50" rx="6" ry="7.5" fill="url(#s${id})"/>
+    ${bun}<circle cx="50" cy="45" r="30" fill="url(#s${id})"/>
+    <path d="${hairs[style]}" fill="url(#h${id})"/>
+    <ellipse cx="40" cy="50" rx="3.4" ry="4.4" fill="#2A2523"/><ellipse cx="60" cy="50" rx="3.4" ry="4.4" fill="#2A2523"/>
+    <circle cx="41.2" cy="48.4" r="1.2" fill="#fff"/><circle cx="61.2" cy="48.4" r="1.2" fill="#fff"/>
+    <ellipse cx="32" cy="58" rx="4.5" ry="2.8" fill="#FF8C8C" opacity=".28"/><ellipse cx="68" cy="58" rx="4.5" ry="2.8" fill="#FF8C8C" opacity=".28"/>
+    <path d="M45 60 Q50 67 55 60 Q50 62.5 45 60 Z" fill="#7A3B22"/></svg>`;
 };
-const A = (x, y, t, c = '') => `<div class="av ${c}" style="left:${x}px;top:${y}px">${FACE(c.includes('y') ? '#FFB01F' : '#7CC8FF', AVN++)}<span>${t}</span></div>`;
+const A = (x, y, t, c = '') => `<div class="av ${c}" style="left:${x}px;top:${y}px">${FACE(c.includes('y') ? 'y' : 'b', AVN++)}<span>${t}</span></div>`;
 const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" style="animation-name:line2"></i><i class="a12" style="animation-name:line3"></i>`;
 const GUIDE = {
   g1: {
@@ -602,20 +630,20 @@ const GUIDE = {
             ['혼자 적기', '키워드를 보며 예정자는 고민, 완료자는 노하우를 카드 1장에 1개씩 적어요', '6분'],
             ['돌아가며 말하기', '한 분씩 적은 내용을 이야기하며 전지의 키워드 칸에 붙여요', '12분']],
     scenes: [
-      ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:70px;top:190px;width:340px">예정자 테이블</div>
-        ${A(80, 50, '새집러', 'talk')}${A(200, 40, '두근')}${A(320, 50, '이사왕')}${A(80, 330, '봄이사')}${A(200, 340, '셀인')}${A(320, 330, '홈홈')}
-        <div class="bub" style="left:470px;top:70px;white-space:normal;width:250px;line-height:1.5">안녕하세요, 새집러예요!<br>3월에 이사할 예정이에요</div>
-        <div class="bub" style="left:470px;top:250px;background:#0AA5FF;color:#fff;white-space:normal;width:250px;line-height:1.5">닉네임 + 이사·시공 시기<br>한 분씩 짧게!</div>`),
+      ph(1, '01 · 간단 자기소개', `<div class="tbl" style="left:50px;top:240px;width:380px">예정자 테이블</div>
+        <div class="bub" style="left:62px;top:22px">안녕하세요, 새집러예요! 3월에 이사해요</div>
+        ${A(70, 110, '새집러', 'talk')}${A(198, 110, '두근')}${A(326, 110, '이사왕')}${A(70, 365, '봄이사')}${A(198, 365, '셀인')}${A(326, 365, '홈홈')}
+        <span class="chip on" style="left:480px;top:250px;white-space:normal;width:250px;line-height:1.5;border-radius:16px">닉네임 + 이사·시공 시기<br>한 분씩 짧게!</span>`),
       ph(2, '02 · 혼자 적기', `<span class="chip a12" style="left:150px;top:40px;animation-name:chipOn">이사</span><span class="chip a12" style="left:250px;top:40px;animation-name:chipOn;animation-delay:calc(var(--d) + .4s)">시공</span><span class="chip a12" style="left:350px;top:40px;animation-name:chipOn;animation-delay:calc(var(--d) + .8s)">집꾸미기</span>
         <div class="card go" style="left:120px;top:140px;width:240px;height:190px">예정자 · 고민 카드${lines3}</div>
         <div class="card kn" style="left:400px;top:140px;width:240px;height:190px">완료자 · 노하우 카드${lines3}</div>
         <svg class="a12" style="position:absolute;left:150px;top:200px;animation-name:pen" width="46" height="46" viewBox="0 0 24 24"><path d="M3 21l3.5-1 11-11-2.5-2.5-11 11z" fill="#0B3466"/><path d="M15 6.5l2.5 2.5 2-2a1.8 1.8 0 00-2.5-2.5z" fill="#FFB01F"/></svg>
         <div class="bub" style="left:180px;top:380px">카드 1장에 1개씩!</div>`),
-      ph(3, '03 · 돌아가며 말하기', `<div class="paper" style="left:70px;top:30px;width:620px;height:320px"><div class="zone" style="left:2%">이사</div><div class="zone" style="left:35%">시공</div><div class="zone" style="left:68%">집꾸미기</div></div>
-        <div class="card go a12" style="left:100px;top:90px;animation-name:fly1">견적이 다 달라요<i></i><i></i></div>
-        <div class="card go a12" style="left:305px;top:90px;animation-name:fly2">업체 고르기<i></i><i></i></div>
-        <div class="card go a12" style="left:510px;top:90px;animation-name:fly3">수납 고민<i></i><i></i></div>
-        ${A(300, 360, '새집러', 'talk')}<div class="bub" style="left:410px;top:380px">이게 제일 고민이에요</div>`)
+      ph(3, '03 · 돌아가며 말하기', `<div class="paper" style="left:70px;top:10px;width:620px;height:280px"><div class="zone" style="left:2%">이사</div><div class="zone" style="left:35%">시공</div><div class="zone" style="left:68%">집꾸미기</div></div>
+        <div class="card go a12" style="left:100px;top:70px;animation-name:fly1">견적이 다 달라요<i></i><i></i></div>
+        <div class="card go a12" style="left:305px;top:70px;animation-name:fly2">업체 고르기<i></i><i></i></div>
+        <div class="card go a12" style="left:510px;top:70px;animation-name:fly3">수납 고민<i></i><i></i></div>
+        <div class="bub" style="left:292px;top:305px">이게 제일 고민이에요</div>${A(280, 365, '새집러', 'talk')}`)
     ]
   },
   gb: {
@@ -724,6 +752,10 @@ function bindDraw() {
   $('#nSave').onclick = () => { NAMES = $('#namesIn').value; localStorage.setItem('oud6_names', NAMES); render(); toast('명단을 저장했어요 (' + nameList().length + '명)'); };
 }
 
+
+const BL_PAL = [['#7EA6FF','#2450D8','#12318F'],['#FFFFFF','#CDEEFF','#5FA9DA'],['#A8F5EA','#22C7B2','#0E8C7B'],['#9ADBFF','#1B7FE0','#0B4F9E'],['#FFFFFF','#B4F0DD','#2FA585'],['#C7D4FF','#6A86F0','#3048B8']];
+function balloon(lines) { let i = 0; return '<span class="bl">' + lines.map(l => '<span class="ln">' + [...l].map(ch => { if (ch === ' ') return '<span class="sp"></span>'; const p = BL_PAL[i % BL_PAL.length], r = ((i * 37) % 7 - 3) * 0.8, d = (i * 0.23) % 1.6; i++; return `<span class="ch" data-c="${ch}" style="--c1:${p[0]};--c2:${p[1]};--c3:${p[2]};--r:${r}deg;--dl:${d}s">${ch}</span>`; }).join('') + '</span>').join('') + '</span>'; }
+
 /* ===== 그리기 ===== */
 function tabs() {
   $('#tabs').innerHTML = STEPS.map(s => s === '|' ? '<i class="sep"></i>' : `<button data-s="${s[0]}" class="${s[0] === step ? 'on' : ''}">${s[1]}</button>`).join('');
@@ -738,7 +770,7 @@ function render() {
   tabs();
   const st = $('#stage'); let h = '';
   if (step === 'welcome') {
-    h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2">이사·시공<br>선후배 상담소</div><div class="k3">가는 고민, 오는 꿀팁</div><div class="k4">원활한 진행을 위해 휴대폰은 진동 또는 무음으로 바꿔 주세요</div></div></div>`;
+    h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2 bl-wrap">${balloon(['이사·시공', '선후배 상담소'])}</div><div class="k3">가는 고민, 오는 꿀팁</div><div class="k4">원활한 진행을 위해 휴대폰은 진동 또는 무음으로 바꿔 주세요</div></div></div>`;
   } else if (step === 'intro') {
     const items = [['app', '오늘의집을 사용한 지<br>얼마나 되셨나요?', '예) 3년 정도 됐어요'], ['why', '오늘의집을 처음<br>사용하게 된 계기는?', '예) 신혼집 준비하면서 집들이 글을 보려고'], ['move', '이사·시공 시기와<br>지금 진행 단계는?', '예) 내년 2월 이사 예정, 지금 견적 받는 중<br>예) 지난달 욕실 시공을 마쳤어요']];
     h = `<div class="slide intro has-strip"><div class="eyebrow">시작하기 전에</div><div class="ttl">간단히 나를 소개해 주세요</div>
@@ -777,7 +809,7 @@ function render() {
   } else if (step === 'draw') {
     h = drawHtml();
   } else if (step === 'close') {
-    h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2" style="font-size:8vw">함께해 주셔서<br>감사합니다</div><div class="k3">마지막으로 만족도 조사에 참여해 주세요</div></div></div>`;
+    h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2 bl-wrap" style="font-size:8.2vw">${balloon(['함께해 주셔서', '감사합니다'])}</div><div class="k3">마지막으로 만족도 조사에 참여해 주세요</div></div></div>`;
   }
   st.innerHTML = h;
   if (isTimer(step)) {
