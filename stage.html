@@ -442,10 +442,15 @@ body.edit .x{display:block}
 .ahead{position:absolute;left:0;top:0;width:30px;height:30px;offset-rotate:auto;offset-anchor:60% 50%;clip-path:polygon(0 8%,100% 50%,0 92%,18% 50%)}
 @keyframes drawA{0%,3%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
 @keyframes headA{0%,3%{offset-distance:0%;opacity:0}4%{opacity:1}20%,100%{offset-distance:100%;opacity:1}}
+.bgm{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:#fff;color:#5F6970;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;outline:none}
+.bgm .bi{font-size:16px}
+.bgm.on{background:#E6F6FF;border-color:#0AA5FF;color:#0AA5FF}
+.bgm.on .bi{animation:bgmB 1.2s ease-in-out infinite}
+@keyframes bgmB{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 </head>
 <body>
-<div class="top"><div class="brand"><i></i>O!User Day</div><nav class="tabs" id="tabs"></nav></div>
+<div class="top"><div class="brand"><i></i>O!User Day</div><nav class="tabs" id="tabs"></nav><button class="bgm" id="bgmBtn" title="M 키로도 켜고 끌 수 있어요"><span class="bi">♪</span><span id="bgmTx">캐롤 켜기</span></button></div>
 <div id="stage"></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -693,8 +698,8 @@ const GUIDE = {
   gb: {
     eyebrow: '13:25 ~ 13:40 (15분)', title: '스티커 투표 & 쉬는 시간',
     steps: [['상대 그룹 테이블로 이동', '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요', '1분'],
-            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요.<br>내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 붙여요', '7분'],
-            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '12분']],
+            ['별 스티커 붙이기', '예정자는 노하우 카드에 노란 별, 완료자는 고민 카드에 빨간 별을 붙여요.<br>내가 작성한 카드를 제외한 다른 카드에 1인당 3개까지 붙여요', '6분'],
+            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '8분']],
     scenes: [
       ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
         <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '예정자')}${A(100, 0, '예정자')}${A(200, 0, '예정자')}</div>
@@ -882,6 +887,42 @@ setInterval(() => {
   }
 }, 500);
 
+/* ===== BGM: 징글벨 (가사 없음, 브라우저에서 직접 합성 · 외부 음원 없음) ===== */
+const BGM = (() => {
+  const F = { C3: 130.81, D3: 146.83, F3: 174.61, G3: 196, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+  const A1 = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', .5], ['E5', 4]];
+  const MEL = [...A1, ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
+    ...A1, ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]];
+  const BASS = 'C3 C3 C3 C3 F3 C3 D3 G3 C3 C3 C3 C3 F3 C3 G3 C3'.split(' ');
+  const BEAT = 0.62, LOOP = 64;
+  const EV = []; let b = 0; for (const [n, d] of MEL) { EV.push([b, F[n], d, 'm']); b += d; }
+  BASS.forEach((n, i) => { EV.push([i * 4, F[n], 2, 'b']); EV.push([i * 4 + 2, F[n] * 1.5, 2, 'b']); });
+  EV.sort((x, y) => x[0] - y[0]);
+  let ctx, out, timer, on = false, t0 = 0, loopN = 0, ei = 0;
+  const bell = (t, f, d, kind) => {
+    const g = ctx.createGain(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o.type = kind === 'm' ? 'sine' : 'triangle'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * (kind === 'm' ? 3 : 2); g2.gain.value = kind === 'm' ? .18 : .08;
+    const pk = kind === 'm' ? .22 : .12, len = Math.max(.9, d * BEAT * 1.4);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + len);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(out); o.start(t); o2.start(t); o.stop(t + len + .05); o2.stop(t + len + .05);
+  };
+  const tick = () => { const ahead = ctx.currentTime + .6;
+    while (true) { const e = EV[ei], t = t0 + (loopN * (LOOP + 4) + e[0]) * BEAT; if (t > ahead) break; bell(t, e[1], e[2], e[3]); ei++; if (ei >= EV.length) { ei = 0; loopN++; } } };
+  const start = () => {
+    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+      const dl = ctx.createDelay(); dl.delayTime.value = .28; const fb = ctx.createGain(); fb.gain.value = .22; out = ctx.createGain(); out.gain.value = 0;
+      out.connect(lp); lp.connect(ctx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(ctx.destination); }
+    ctx.resume(); t0 = ctx.currentTime + .15; loopN = 0; ei = 0;
+    out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(.35, ctx.currentTime + 1.5);
+    clearInterval(timer); tick(); timer = setInterval(tick, 120);
+  };
+  const stop = () => { if (!ctx) return; out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); clearInterval(timer); timer = setTimeout(() => ctx.suspend(), 1400); };
+  const ui = () => { const bt = document.getElementById('bgmBtn'); bt.classList.toggle('on', on); document.getElementById('bgmTx').textContent = on ? '캐롤 끄기' : '캐롤 켜기'; };
+  const toggle = () => { on = !on; clearTimeout(timer); on ? start() : stop(); ui(); };
+  document.getElementById('bgmBtn').onclick = e => { toggle(); e.currentTarget.blur(); };
+  return { toggle, get on() { return on; }, get state() { return ctx?.state; } };
+})();
+
 /* ===== 키보드 ===== */
 document.addEventListener('keydown', ev => {
   if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
@@ -890,6 +931,7 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === ' ' && isTimer(step)) { ev.preventDefault(); tToggle(step); }
   else if (ev.key === 'Enter' && step === 'draw') { ev.preventDefault(); if ($('#reveal')?.classList.contains('show')) { if (!drawing) render(); } else startDraw(); }
   else if ((ev.key === 't' || ev.key === 'T') && isTimer(step)) { ev.preventDefault(); $('#tIn').focus(); }
+  else if (ev.key === 'm' || ev.key === 'M') { ev.preventDefault(); BGM.toggle(); }
   else if (ev.key === 'w' || ev.key === 'W') { const id = prompt('Wi-Fi 이름(ID) · 비우면 Wi-Fi 표시를 숨겨요', wifi?.id || ''); if (id === null) return; const pw = id ? prompt('Wi-Fi 비밀번호', wifi?.pw || '') : ''; if (pw === null) return; wifi = id ? { id, pw } : null; localStorage.setItem('oud6_wifi', JSON.stringify(wifi)); render(); }
 });
 render();
