@@ -706,8 +706,8 @@ const GUIDE = {
             ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '8분']],
     scenes: [
       ph(1, '01 · 상대 그룹으로 이동', `<div class="tbl" style="left:10px;top:200px;width:350px;height:130px">예정자 테이블</div><div class="tbl" style="left:400px;top:200px;width:350px;height:130px">완료자 테이블</div>
-        <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '예정자')}${A(100, 0, '예정자')}${A(200, 0, '예정자')}</div>
-        <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '완료자', 'y')}${A(100, 0, '완료자', 'y')}${A(200, 0, '완료자', 'y')}</div>
+        <div class="a12" style="position:absolute;left:50px;top:80px;animation-name:walkR">${A(0, 0, '')}${A(100, 0, '')}${A(200, 0, '')}</div>
+        <div class="a12" style="position:absolute;left:400px;top:300px;animation-name:walkL">${A(0, 0, '', 'y')}${A(100, 0, '', 'y')}${A(200, 0, '', 'y')}</div>
         <svg style="position:absolute;left:0;top:0;width:760px;height:480px;overflow:visible" viewBox="0 0 760 480"><path class="a12" pathLength="1" d="M250 62 Q380 30 510 62" fill="none" stroke="#0AA5FF" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/><path class="a12" pathLength="1" d="M510 450 Q380 482 250 450" fill="none" stroke="#FF7777" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 1" style="animation-name:drawA"/></svg>
         <i class="ahead a12" style="offset-path:path('M250 62 Q380 30 510 62');background:#0AA5FF;animation-name:headA"></i><i class="ahead a12" style="offset-path:path('M510 450 Q380 482 250 450');background:#FF7777;animation-name:headA"></i>`, '예정자는 완료자 테이블로, 완료자는 예정자 테이블로 이동해요'),
       ph(2, '02 · 별 스티커 붙이기', STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FF5A4A', '#FFE9E6', '해 보니 중요해요', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS3', 'popS4'),
@@ -923,11 +923,16 @@ const SFX = (() => {
   const cymbal = (t, out) => { const n = ctx.createBuffer(1, ctx.sampleRate * 1.6, ctx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = n; hp.type = 'highpass'; hp.frequency.value = 5000;
     g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.5); s.connect(hp); hp.connect(g); g.connect(out); s.start(t); };
-  const fanfare = () => { prime(); const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); const t = ctx.currentTime + .05, q = .13;
-    // 빠- 바- 바- 밤!  (G4 G4 G4 → C5 화음)
-    [0, 1, 2].forEach(i => { brass(t + i * q, 392, .1, .14, out); brass(t + i * q, 523.25, .1, .1, out); });
-    const T = t + 3 * q + .02; [523.25, 659.25, 783.99, 261.63].forEach((f, i) => brass(T, f, 1.25, i === 3 ? .12 : .13, out)); cymbal(T, out);
-    BGM.duck(2200); };
+  const timp = (t, f, out) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + .08);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.55, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .9); o.connect(g); g.connect(out); o.start(t); o.stop(t + 1); };
+  const fanfare = () => { prime(); const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); const t = ctx.currentTime + .05;
+    // 빰~ 빠라 밤~!  (C5 → E5 G5 → C6 화음)
+    const N = [[0, .26, [523.25, 392]], [.3, .09, [659.25, 523.25]], [.41, .09, [783.99, 659.25]]];
+    N.forEach(([d, len, fs]) => fs.forEach((f, i) => brass(t + d, f, len, i ? .1 : .15, out)));
+    timp(t, 65.41, out);
+    const T = t + .53; [1046.5, 783.99, 659.25, 523.25, 261.63].forEach((f, i) => brass(T, f, 1.5, i === 0 ? .14 : i === 4 ? .1 : .11, out));
+    timp(T, 65.41, out); cymbal(T, out);
+    BGM.duck(2500); };
   return { prime, fanfare };
 })();
 
