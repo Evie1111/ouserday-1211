@@ -442,6 +442,10 @@ body.edit .x{display:block}
 .ahead{position:absolute;left:0;top:0;width:30px;height:30px;offset-rotate:auto;offset-anchor:60% 50%;clip-path:polygon(0 8%,100% 50%,0 92%,18% 50%)}
 @keyframes drawA{0%,3%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
 @keyframes headA{0%,3%{offset-distance:0%;opacity:0}4%{opacity:1}20%,100%{offset-distance:100%;opacity:1}}
+.bgmwrap{flex:none;display:flex;align-items:center;gap:6px}
+.bgmsel{height:36px;border-radius:18px;border:1px solid var(--line);background:#fff;color:#5F6970;font-family:inherit;font-size:14px;font-weight:700;padding:0 10px;outline:none;cursor:pointer}
+.bgmcredit{position:fixed;right:14px;bottom:8px;z-index:6;font-size:11px;color:rgba(255,255,255,.8);opacity:0;transition:opacity .6s;pointer-events:none}
+.bgmcredit.show{opacity:1}
 .bgm{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:#fff;color:#5F6970;font-family:inherit;font-size:15px;font-weight:700;line-height:1;cursor:pointer;white-space:nowrap;outline:none}
 .bgm .bi{font-size:16px}
 .bgm.on{background:#E6F6FF;border-color:#0AA5FF;color:#0AA5FF}
@@ -450,7 +454,7 @@ body.edit .x{display:block}
 </style>
 </head>
 <body>
-<div class="top"><div class="brand"><i></i>O!User Day</div><nav class="tabs" id="tabs"></nav><button class="bgm" id="bgmBtn" title="M 키로도 켜고 끌 수 있어요"><span class="bi">♪</span><span id="bgmTx">캐롤 켜기</span></button></div>
+<div class="top"><div class="brand"><i></i>O!User Day</div><nav class="tabs" id="tabs"></nav><div class="bgmwrap"><button class="bgm" id="bgmBtn" title="M 키로도 켜고 끌 수 있어요 · N 키로 곡 바꾸기"><span class="bi">♪</span><span id="bgmTx">캐롤 켜기</span></button><select id="bgmSel" class="bgmsel" title="곡 분위기"></select></div></div><div class="bgmcredit" id="bgmCredit">♪ Jingle Bells · Kevin MacLeod (incompetech.com) · CC BY 3.0</div>
 <div id="stage"></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -758,7 +762,7 @@ function drawHtml() {
     <div class="namedlg" id="namedlg"><div class="box"><h3>참여자 명단</h3><p>닉네임을 한 줄에 한 명씩 적어 주세요. 이미 당첨된 분은 다시 뽑히지 않아요.</p><textarea id="namesIn" placeholder="새집러&#10;두근두근&#10;이사왕">${esc(NAMES)}</textarea><div class="row2"><span id="nameCnt">${n}명</span><div><button class="cancel" id="nCancel">닫기</button><button class="save" id="nSave">저장</button></div></div></div></div></div>`;
 }
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
-function startDraw() {
+function startDraw() { try { SFX.prime(); } catch (e) {}
   if (drawing) return;
   if (WINNERS.length >= EVENT.prize.count) return toast('추첨이 모두 끝났어요');
   const pool = nameList().filter(n => !WINNERS.includes(n));
@@ -788,7 +792,7 @@ function reveal(winner, color, pool) {
   setTimeout(() => { bc.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 380, iterations: 3 }); }, 750);
   setTimeout(() => { bc.classList.add('open'); rays.classList.add('on'); }, 1950);
   setTimeout(() => {
-    nm.textContent = winner; memo.classList.add('show'); confetti();
+    nm.textContent = winner; memo.classList.add('show'); SFX.fanfare(); confetti();
     WINNERS.push(winner); localStorage.setItem('oud6_winners', JSON.stringify(WINNERS));
     setTimeout(() => { drawing = false; rv.onclick = () => { render(); }; }, 700);
   }, 2300);
@@ -887,49 +891,44 @@ setInterval(() => {
   }
 }, 500);
 
-/* ===== BGM: 징글벨 (가사 없음, 브라우저에서 직접 합성 · 외부 음원 없음) ===== */
+/* ===== BGM: Kevin MacLeod "Jingle Bells" (incompetech.com) · CC BY 3.0 · Wikimedia Commons ===== */
 const BGM = (() => {
-  const F = { G3: 196, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, C3: 130.81, D3: 146.83, F3: 174.61 };
-  const A1 = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', .5], ['E5', 4]];
-  const MEL = [...A1, ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2],
-    ...A1, ['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]];
-  const CH = { C: ['C3', ['C4', 'E4', 'G4']], F: ['F3', ['F4', 'A4', 'C5']], D: ['D3', ['D4', 'Fs4', 'A4']], G: ['G3', ['G3', 'B3', 'D4']] };
-  const BARS = 'C C C C F C D G C C C C F C G C'.split(' ');
-  const BEAT = 0.46, LOOP = 64;
-  const EV = []; let b = 0; for (const [n, d] of MEL) { EV.push([b, F[n], d, 'm']); b += d; }
-  BARS.forEach((c, i) => { const [r, tri] = CH[c]; const x = i * 4;
-    EV.push([x, F[r], 1, 'b']); EV.push([x + 2, F[r] * 1.5, 1, 'b']);
-    for (const k of [1, 3]) tri.forEach(n => EV.push([x + k, F[n], .5, 'c']));
-    for (let j = 0; j < 8; j++) EV.push([x + j / 2, 0, 0, j % 2 ? 'sh' : 'sl']); });
-  EV.sort((x, y) => x[0] - y[0]);
-  let ctx, out, noise, timer, on = false, t0 = 0, loopN = 0, ei = 0;
-  const env = (g, t, pk, len) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + .008); g.gain.exponentialRampToValueAtTime(.0006, t + len); };
-  const play = (t, f, d, k) => {
-    if (k === 'sh' || k === 'sl') { const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = noise; bp.type = 'bandpass'; bp.frequency.value = 7800; bp.Q.value = 1.2;
-      env(g, t, k === 'sh' ? .09 : .045, .09); src.connect(bp); bp.connect(g); g.connect(out); src.start(t); src.stop(t + .12); return; }
-    const g = ctx.createGain(), o = ctx.createOscillator();
-    if (k === 'm') { const o2 = ctx.createOscillator(), g2 = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2; g2.gain.value = .25;
-      const len = Math.min(1.4, Math.max(.35, d * BEAT * 1.05)); env(g, t, .2, len); o.connect(g); o2.connect(g2); g2.connect(g); o2.start(t); o2.stop(t + len + .05); g.connect(out); o.start(t); o.stop(t + len + .05); return; }
-    if (k === 'b') { o.type = 'triangle'; o.frequency.value = f; env(g, t, .26, .38); }
-    else { o.type = 'sine'; o.frequency.value = f; env(g, t, .05, .2); }
-    o.connect(g); g.connect(out); o.start(t); o.stop(t + .45);
-  };
-  const tick = () => { const ahead = ctx.currentTime + .5;
-    while (true) { const e = EV[ei], t = t0 + (loopN * (LOOP + 2) + e[0]) * BEAT; if (t > ahead) break; play(t, e[1], e[2], e[3]); ei++; if (ei >= EV.length) { ei = 0; loopN++; } } };
-  const start = () => {
-    if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 9000;
-      noise = ctx.createBuffer(1, ctx.sampleRate * .2, ctx.sampleRate); const ch = noise.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
-      const dl = ctx.createDelay(); dl.delayTime.value = .23; const fb = ctx.createGain(); fb.gain.value = .15; out = ctx.createGain(); out.gain.value = 0;
-      out.connect(lp); lp.connect(ctx.destination); lp.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(ctx.destination); }
-    ctx.resume(); t0 = ctx.currentTime + .15; loopN = 0; ei = 0;
-    out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(.4, ctx.currentTime + 1.2);
-    clearInterval(timer); tick(); timer = setInterval(tick, 100);
-  };
-  const stop = () => { if (!ctx) return; out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setValueAtTime(out.gain.value, ctx.currentTime); out.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); clearInterval(timer); timer = setTimeout(() => ctx.suspend(), 1400); };
-  const ui = () => { const bt = document.getElementById('bgmBtn'); bt.classList.toggle('on', on); document.getElementById('bgmTx').textContent = on ? '캐롤 끄기' : '캐롤 켜기'; };
-  const toggle = () => { on = !on; clearTimeout(timer); on ? start() : stop(); ui(); };
-  document.getElementById('bgmBtn').onclick = e => { toggle(); e.currentTarget.blur(); };
-  return { toggle, get on() { return on; }, get state() { return ctx?.state; } };
+  const TR = [['happy', '경쾌한', 'assets/bgm_happy.oga'], ['cheer', '신나는', 'assets/bgm_cheer.mp3'], ['calm', '잔잔한', 'assets/bgm_calm.mp3']];
+  const VOL = .45; let on = false, cur = localStorage.getItem('oud6_bgm') || 'happy', fadeT;
+  const au = new Audio(); au.loop = true; au.preload = 'none'; au.volume = 0;
+  const src = id => (TR.find(t => t[0] === id) || TR[0])[2];
+  const fade = (to, ms, done) => { clearInterval(fadeT); const from = au.volume, st = performance.now(); fadeT = setInterval(() => { const p = Math.min(1, (performance.now() - st) / ms); au.volume = from + (to - from) * p; if (p >= 1) { clearInterval(fadeT); done && done(); } }, 40); };
+  const play = () => { if (!au.src.endsWith(src(cur))) au.src = src(cur); au.play().catch(() => {}); fade(VOL, 1500); };
+  const ui = () => { const bt = $('#bgmBtn'); bt.classList.toggle('on', on); $('#bgmTx').textContent = on ? '캐롤 끄기' : '캐롤 켜기'; $('#bgmSel').value = cur; $('#bgmCredit').classList.toggle('show', on); };
+  const toggle = () => { on = !on; on ? play() : fade(0, 1200, () => au.pause()); ui(); };
+  const pick = id => { cur = id; localStorage.setItem('oud6_bgm', id); if (on) fade(0, 500, () => { au.src = src(cur); au.currentTime = 0; play(); }); ui(); };
+  const duck = (ms) => { if (!on) return; fade(VOL * .25, 250); setTimeout(() => on && fade(VOL, 1200), ms); };
+  $('#bgmSel').innerHTML = TR.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('');
+  $('#bgmBtn').onclick = e => { toggle(); e.currentTarget.blur(); };
+  $('#bgmSel').onchange = e => { pick(e.target.value); e.target.blur(); };
+  ui();
+  return { toggle, pick, duck, next: () => pick(TR[(TR.findIndex(t => t[0] === cur) + 1) % TR.length][0]), get on() { return on; }, get audio() { return au; } };
+})();
+
+/* ===== 효과음: 당첨 빵빠레 (브라우저에서 직접 합성) ===== */
+const SFX = (() => {
+  let ctx;
+  const prime = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); return ctx; };
+  const brass = (t, f, len, pk, out) => { const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; o.frequency.value = f; o2.frequency.value = f * 1.003; lp.type = 'lowpass'; lp.Q.value = 2;
+    lp.frequency.setValueAtTime(700, t); lp.frequency.linearRampToValueAtTime(3200, t + .05); lp.frequency.exponentialRampToValueAtTime(1600, t + len);
+    lfo.frequency.value = 5.5; lg.gain.value = f * .006; lfo.connect(lg); lg.connect(o.frequency); lg.connect(o2.frequency);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + .03); g.gain.setValueAtTime(pk * .85, t + len * .7); g.gain.exponentialRampToValueAtTime(.0005, t + len + .25);
+    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(out); [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + len + .3); }); };
+  const cymbal = (t, out) => { const n = ctx.createBuffer(1, ctx.sampleRate * 1.6, ctx.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = n; hp.type = 'highpass'; hp.frequency.value = 5000;
+    g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.5); s.connect(hp); hp.connect(g); g.connect(out); s.start(t); };
+  const fanfare = () => { prime(); const out = ctx.createGain(); out.gain.value = .5; out.connect(ctx.destination); const t = ctx.currentTime + .05, q = .13;
+    // 빠- 바- 바- 밤!  (G4 G4 G4 → C5 화음)
+    [0, 1, 2].forEach(i => { brass(t + i * q, 392, .1, .14, out); brass(t + i * q, 523.25, .1, .1, out); });
+    const T = t + 3 * q + .02; [523.25, 659.25, 783.99, 261.63].forEach((f, i) => brass(T, f, 1.25, i === 3 ? .12 : .13, out)); cymbal(T, out);
+    BGM.duck(2200); };
+  return { prime, fanfare };
 })();
 
 /* ===== 키보드 ===== */
@@ -941,6 +940,7 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === 'Enter' && step === 'draw') { ev.preventDefault(); if ($('#reveal')?.classList.contains('show')) { if (!drawing) render(); } else startDraw(); }
   else if ((ev.key === 't' || ev.key === 'T') && isTimer(step)) { ev.preventDefault(); $('#tIn').focus(); }
   else if (ev.key === 'm' || ev.key === 'M') { ev.preventDefault(); BGM.toggle(); }
+  else if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); BGM.next(); }
   else if (ev.key === 'w' || ev.key === 'W') { const id = prompt('Wi-Fi 이름(ID) · 비우면 Wi-Fi 표시를 숨겨요', wifi?.id || ''); if (id === null) return; const pw = id ? prompt('Wi-Fi 비밀번호', wifi?.pw || '') : ''; if (pw === null) return; wifi = id ? { id, pw } : null; localStorage.setItem('oud6_wifi', JSON.stringify(wifi)); render(); }
 });
 render();
