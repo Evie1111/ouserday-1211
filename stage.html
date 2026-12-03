@@ -262,8 +262,8 @@ body.edit .x{display:block}
 @keyframes numOn{0%,1%{background:var(--fill);color:var(--t2)}4%,30%{background:var(--p);color:#fff}33%,100%{background:var(--fill);color:var(--t2)}}
 .gstage{position:relative;border-radius:24px;background:#F5F7FA;overflow:hidden;min-height:0}
 .gstage .cap{position:absolute;left:28px;top:24px;font-size:20px;font-weight:800;color:#0B3466;background:#fff;border-radius:20px;padding:8px 16px;z-index:3}
-.ph{position:absolute;inset:0;animation:phIn .5s ease-out both}
-@keyframes phIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ph{position:absolute;inset:0;animation:phIn .2s ease-out both}
+@keyframes phIn{from{opacity:0}to{opacity:1}}
 .gstage{cursor:pointer}
 @keyframes pop2{0%,30%{opacity:0;transform:translateY(8px) scale(.9)}34%{opacity:1;transform:translateY(0) scale(1.05)}37%,100%{opacity:1;transform:none}}
 @keyframes hl1{0%,2%{box-shadow:0 0 0 0 rgba(10,165,255,0)}6%,30%{box-shadow:0 0 0 5px #0AA5FF}33%,100%{box-shadow:0 0 0 0 rgba(10,165,255,0)}}
@@ -662,7 +662,7 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
 const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:0;top:${y}px;width:330px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-delay:${.2 + i * .15}s">${A(x, y, '', cls)}</div>`;
-const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-delay:${.15 + i * .3}s">${t}<i></i></div>`;
+const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.6s;animation-delay:${.4 + i * .6}s">${t}<i></i></div>`;
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:25 (20분)', title: '그룹별 고민·노하우 작성',
@@ -839,7 +839,7 @@ function render() {
     const g = GUIDE[step], gi = GI[step] || 0;
     h = `<div class="slide guide has-strip"><div class="eyebrow">${g.eyebrow}</div><div class="ttl">${g.title}</div>
       <div class="gwrap"><div class="gsteps">${g.steps.map((s, i) => `<div class="gstep ${i === gi ? 'on' : i < gi ? 'done' : ''}" data-gi="${i}"><span class="gn">${i + 1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div><span class="gt">${s[2]}</span></div>`).join('')}</div>
-      <div class="gstage" id="gstage">${g.scenes[gi]}<span class="ghint">${gi < g.steps.length - 1 ? '클릭하거나 → 키로 다음 단계' : '마지막 단계예요 · → 키로 다음 화면'}</span></div></div></div><div class="strip">${stripSVG()}</div>`;
+      <div class="gstage" id="gstage">${g.scenes[gi]}</div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (isTimer(step)) {
     const k = step, info = EVENT.timers[k], left = tLeft(k), t = T[k], cls = tCls(left);
     const name = t.label || info.name, baseMin = t.presetMin || info.min;
