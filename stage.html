@@ -770,14 +770,9 @@ function reveal(winner, color, pool) {
   setTimeout(() => { bc.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 380, iterations: 3 }); }, 750);
   setTimeout(() => { bc.classList.add('open'); rays.classList.add('on'); }, 1950);
   setTimeout(() => {
-    memo.classList.add('show'); nm.classList.add('rolling');
-    const names = (pool && pool.length > 1 ? pool : nameList()) || [winner];
-    let i = 0, delay = 55;
-    const tick = () => {
-      if (delay > 260) { nm.textContent = winner; nm.classList.remove('rolling'); nm.classList.add('land'); setTimeout(() => nm.classList.remove('land'), 700); confetti(); WINNERS.push(winner); localStorage.setItem('oud6_winners', JSON.stringify(WINNERS)); setTimeout(() => { drawing = false; rv.onclick = () => { render(); }; }, 600); return; }
-      nm.textContent = names[i++ % names.length]; delay *= 1.13; setTimeout(tick, delay);
-    };
-    tick();
+    nm.textContent = winner; memo.classList.add('show'); confetti();
+    WINNERS.push(winner); localStorage.setItem('oud6_winners', JSON.stringify(WINNERS));
+    setTimeout(() => { drawing = false; rv.onclick = () => { render(); }; }, 700);
   }, 2300);
 }
 function confetti() {
