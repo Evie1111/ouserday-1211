@@ -43,7 +43,7 @@ button{font-family:inherit}
 .cover svg.bg{position:absolute;inset:0;width:100%;height:100%}
 .cover .txt{position:absolute;left:0;right:0;top:0;height:95.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Black Han Sans','Pretendard',sans-serif;color:#1E2A35;pointer-events:none}
 .cover .k1{font-size:2.9vw;letter-spacing:.03em;margin-bottom:1vw;color:#FFFFFF}
-.cover .k2{font-size:8.8vw;line-height:1.14;letter-spacing:-.005em;color:#0B3466;text-shadow:0 .3vw 0 #0786D6,0 .6vw 0 #0670B5,0 1.1vw 1.4vw rgba(4,40,100,.45),0 2vw 3vw rgba(4,40,100,.25)}
+.cover .k2{font-size:8.8vw;line-height:1.14;letter-spacing:-.005em;color:#0B3466;text-shadow:0 .45vw 0 #0786D6}
 .cover .k3{font-size:3.3vw;margin-top:1.6vw;color:#FFE45C}
 .cover .k4{position:absolute;top:1.3vw;left:50%;transform:translateX(-50%);font-family:'Pretendard';font-size:1.05vw;font-weight:700;color:#fff;background:rgba(0,80,140,.28);border-radius:40px;padding:.5vw 1.2vw;white-space:nowrap}
 
@@ -271,9 +271,9 @@ body.edit .x{display:block}
 .ctr{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
 /* 공통 도형 */
 .av{position:absolute;width:84px;height:116px}
-.av img{display:block;width:84px;height:84px;filter:drop-shadow(0 6px 8px rgba(11,52,102,.16))}
+.av svg{display:block;width:84px;height:84px;filter:drop-shadow(0 6px 8px rgba(11,52,102,.16))}
 .av span{position:absolute;left:50%;top:90px;transform:translateX(-50%);font-size:14px;font-weight:700;color:#2F3438;white-space:nowrap;background:#fff;border-radius:10px;padding:2px 10px;box-shadow:0 2px 6px rgba(11,52,102,.08)}
-.av.talk img{animation:talkB 1.1s ease-in-out infinite}
+.av.talk svg{animation:talkB 1.1s ease-in-out infinite}
 .av.talk span{background:#0AA5FF;color:#fff}
 .fi{display:block;object-fit:contain}
 @keyframes talkB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -568,27 +568,65 @@ function stripSVG() {
 
 /* ===== 픽토그램 ===== */
 const PIC = {
-  checkin: `<img class="fi" src="assets/i_person.png" alt="" style="width:52px;height:52px">`,
-  intro: `<img class="fi" src="assets/i_ticket.png" alt="" style="width:52px;height:52px">`,
-  talk: `<img class="fi" src="assets/i_pencil.png" alt="" style="width:52px;height:52px">`,
-  break: `<img class="fi" src="assets/i_cup.png" alt="" style="width:52px;height:52px">`,
-  match: `<img class="fi" src="assets/i_bubbles.png" alt="" style="width:52px;height:52px">`,
-  close: `<img class="fi" src="assets/i_gift.png" alt="" style="width:52px;height:52px">`
+  checkin: `<svg width="56" height="56" viewBox="0 0 56 56"><g class="a-swing"><path d="M28 4v8" stroke="#0AA5FF" stroke-width="3" stroke-linecap="round"/><rect x="12" y="12" width="32" height="38" rx="6" fill="#fff" stroke="#0AA5FF" stroke-width="3"/><circle cx="28" cy="25" r="5.5" fill="#0AA5FF"/><path d="M18.5 41a9.5 8 0 0119 0z" fill="#0AA5FF"/></g></svg>`,
+  intro: `<svg width="56" height="56" viewBox="0 0 56 56"><path d="M10 22h8l16-10v32L18 34h-8z" fill="#0AA5FF"/><path d="M14 34l3 10h6l-3-10" fill="#0AA5FF"/><path class="a-wave" d="M40 20q6 8 0 16" stroke="#0AA5FF" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-wave d2" d="M45 15q10 13 0 26" stroke="#0AA5FF" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  talk: `<svg width="56" height="56" viewBox="0 0 56 56"><g class="a-pop"><path d="M6 10h28a4 4 0 014 4v14a4 4 0 01-4 4H18l-8 7v-7H6a4 4 0 01-4-4V14a4 4 0 014-4z" fill="#0AA5FF"/><circle cx="13" cy="21" r="2.4" fill="#fff"/><circle cx="20" cy="21" r="2.4" fill="#fff"/><circle cx="27" cy="21" r="2.4" fill="#fff"/></g><g class="a-pop d2"><path d="M50 26H30a4 4 0 00-4 4v10a4 4 0 004 4h12l7 6v-6h1a4 4 0 004-4V30a4 4 0 00-4-4z" fill="#FFB400"/></g></svg>`,
+  break: `<svg width="56" height="56" viewBox="0 0 56 56"><path class="a-steam" d="M20 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-steam d2" d="M30 16q-4-5 0-10" stroke="#828C94" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M10 22h32v14a12 12 0 01-12 12h-8a12 12 0 01-12-12z" fill="#0AA5FF"/><path d="M42 26h4a6 6 0 010 12h-4" stroke="#0AA5FF" stroke-width="3.5" fill="none"/></svg>`,
+  match: `<svg width="56" height="56" viewBox="0 0 56 56"><rect x="4" y="6" width="30" height="30" rx="3" fill="#FFD8A8"/><path d="M10 16h18M10 23h12" stroke="#F76707" stroke-width="3" stroke-linecap="round"/><g class="a-stick"><rect x="20" y="20" width="30" height="30" rx="3" fill="#FFE066"/><path d="M26 30h18M26 37h12" stroke="#B08900" stroke-width="3" stroke-linecap="round"/></g></svg>`,
+  close: `<svg width="56" height="56" viewBox="0 0 56 56"><rect x="10" y="8" width="36" height="42" rx="5" fill="#fff" stroke="#0AA5FF" stroke-width="3"/><rect x="20" y="4" width="16" height="9" rx="3" fill="#0AA5FF"/><path class="a-draw" d="M18 30l7 7 13-14" stroke="#0AA5FF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 const IC = (p, c = '#0AA5FF') => `<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const RULE_IC = {
-  chat: `<img class="fi" src="assets/i_bubble.png" alt="" style="width:60px;height:60px">`, ear: `<img class="fi" src="assets/i_headset.png" alt="" style="width:60px;height:60px">`, shield: `<img class="fi" src="assets/i_lock.png" alt="" style="width:60px;height:60px">`, mic: `<img class="fi" src="assets/i_doc.png" alt="" style="width:60px;height:60px">`,
-  eye: `<img class="fi" src="assets/i_clock.png" alt="" style="width:60px;height:60px">`, one: `<img class="fi" src="assets/i_bubbles.png" alt="" style="width:60px;height:60px">`, target: `<img class="fi" src="assets/i_point.png" alt="" style="width:60px;height:60px">`, heart: `<img class="fi" src="assets/i_hearthouse.png" alt="" style="width:60px;height:60px">`
+const SV = (w, inner) => `<svg width="${w}" height="${w}" viewBox="0 0 48 48" fill="none">${inner}</svg>`;
+const ICO = {
+  bubble: c => `<path d="M8 10h32a4 4 0 014 4v16a4 4 0 01-4 4H22l-8 7v-7H8a4 4 0 01-4-4V14a4 4 0 014-4z" fill="${c}"/><circle cx="16" cy="22" r="2.6" fill="#fff"/><circle cx="24" cy="22" r="2.6" fill="#fff"/><circle cx="32" cy="22" r="2.6" fill="#fff"/>`,
+  headphone: c => `<path d="M8 30v-6a16 16 0 0132 0v6" stroke="${c}" stroke-width="5" stroke-linecap="round"/><rect x="5" y="26" width="11" height="16" rx="5" fill="${c}"/><rect x="32" y="26" width="11" height="16" rx="5" fill="${c}"/><rect x="8.5" y="30" width="3" height="7" rx="1.5" fill="#fff" opacity=".7"/>`,
+  shield: c => `<path d="M24 4l16 6v12c0 10-7 17-16 21C15 39 8 32 8 22V10z" fill="${c}"/><path d="M17 23l5 5 9-10" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  mic: c => `<rect x="16" y="4" width="16" height="26" rx="8" fill="${c}"/><path d="M10 22a14 14 0 0028 0" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M24 36v6M17 43h14" stroke="${c}" stroke-width="4" stroke-linecap="round"/><rect x="20" y="9" width="3.5" height="10" rx="1.75" fill="#fff" opacity=".7"/>`,
+  eye: c => `<path d="M3 24C8 14 15 9 24 9s16 5 21 15c-5 10-12 15-21 15S8 34 3 24z" fill="${c}"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="4" fill="${c}"/>`,
+  bubbles: c => `<path d="M6 6h22a4 4 0 014 4v11a4 4 0 01-4 4H16l-6 5v-5H6a4 4 0 01-4-4V10a4 4 0 014-4z" fill="${c}" opacity=".45"/><path d="M20 16h22a4 4 0 014 4v12a4 4 0 01-4 4h-4v6l-7-6H20a4 4 0 01-4-4V20a4 4 0 014-4z" fill="${c}"/><path d="M24 26h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`,
+  target: c => `<circle cx="24" cy="24" r="20" fill="${c}"/><circle cx="24" cy="24" r="13" fill="#fff"/><circle cx="24" cy="24" r="7" fill="${c}"/>`,
+  heart: c => `<path d="M24 42S5 31 5 17a10 10 0 0119-4.5A10 10 0 0143 17c0 14-19 25-19 25z" fill="${c}"/><ellipse cx="13.5" cy="16" rx="3" ry="4.5" fill="#fff" opacity=".55" transform="rotate(-30 13.5 16)"/>`,
+  calendar: c => `<rect x="5" y="9" width="38" height="34" rx="7" fill="${c}"/><rect x="5" y="9" width="38" height="10" rx="5" fill="#000" opacity=".12"/><rect x="13" y="4" width="5" height="10" rx="2.5" fill="${c}"/><rect x="30" y="4" width="5" height="10" rx="2.5" fill="${c}"/><path d="M16 30l5 5 11-11" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  house: c => `<path d="M24 4L4 21h5v19a3 3 0 003 3h24a3 3 0 003-3V21h5z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><path d="M24 37s-8-4.6-8-10a4.2 4.2 0 018-1.8 4.2 4.2 0 018 1.8c0 5.4-8 10-8 10z" fill="#fff"/>`,
+  truck: c => `<rect x="3" y="11" width="27" height="22" rx="4" fill="${c}"/><path d="M30 18h8l7 8v7H30z" fill="${c}" opacity=".7"/><circle cx="12" cy="36" r="5.5" fill="#2F3438"/><circle cx="12" cy="36" r="2.2" fill="#fff"/><circle cx="37" cy="36" r="5.5" fill="#2F3438"/><circle cx="37" cy="36" r="2.2" fill="#fff"/><rect x="9" y="16" width="10" height="8" rx="2" fill="#fff" opacity=".8"/>`,
+  toilet: c => `<rect x="9" y="5" width="14" height="20" rx="4" fill="${c}" opacity=".55"/><path d="M8 25h32a0 0 0 010 0c0 9-6 14-13 15v3h-8v-3C12 39 8 34 8 25z" fill="${c}"/><rect x="6" y="22" width="36" height="6" rx="3" fill="${c}"/><rect x="12" y="9" width="6" height="3" rx="1.5" fill="#fff"/>`,
+  water: c => `<path d="M11 8h26l-3.5 33a3 3 0 01-3 2.7h-13a3 3 0 01-3-2.7z" fill="${c}" opacity=".35"/><path d="M12.6 22h22.8l-2 19a3 3 0 01-3 2.7h-12.8a3 3 0 01-3-2.7z" fill="${c}"/><path d="M24 26c-2.5 3.5-4 5.2-4 7.2a4 4 0 008 0c0-2-1.5-3.7-4-7.2z" fill="#fff"/>`,
+  drink: c => `<path d="M8 14h26v16a12 12 0 01-12 12h-2A12 12 0 018 30z" fill="${c}"/><path d="M34 18h3a6 6 0 010 12h-3" stroke="${c}" stroke-width="4"/><path d="M15 4c-2 3 2 4 0 7M23 4c-2 3 2 4 0 7" stroke="${c}" stroke-width="2.6" stroke-linecap="round" opacity=".6"/><rect x="13" y="19" width="4" height="12" rx="2" fill="#fff" opacity=".6"/>`
 };
-const INTRO_IC = { app: `<img class="fi" src="assets/i_award_o.png" alt="" style="width:84px;height:84px">`, why: `<img class="fi" src="assets/i_apartment.png" alt="" style="width:84px;height:84px">`, move: `<img class="fi" src="assets/i_drill.png" alt="" style="width:84px;height:84px">` };
+const CL = { blue: '#0AA5FF', navy: '#3B5BDB', orange: '#FF8A3D', green: '#20C38F', coral: '#FF6B6B', yellow: '#F5B83D', sky: '#4DC3FF', tan: '#D9954A' };
+const RULE_IC = {
+  chat: SV(52, ICO.bubble(CL.blue)), ear: SV(52, ICO.headphone(CL.orange)), shield: SV(52, ICO.shield(CL.green)), mic: SV(52, ICO.mic(CL.coral)),
+  eye: SV(52, ICO.eye(CL.navy)), one: SV(52, ICO.bubbles(CL.blue)), target: SV(52, ICO.target(CL.coral)), heart: SV(52, ICO.heart(CL.green))
+};
+const INTRO_IC = { app: SV(76, ICO.calendar(CL.orange)), why: SV(76, ICO.house(CL.blue)), move: SV(76, ICO.truck(CL.green)) };
 
 /* ===== 단계 안내 장면 (12초마다 반복, 단계 3개 × 4초) ===== */
 const ph = (n, cap, inner) => `<div class="ph" style="--d:0s"><span class="cap">${cap}</span><div class="scene">${inner}</div></div>`;
 let AVN = 0;
-const F = n => 'assets/' + n + '.png';
-const FI = (n, w, st = '') => `<img class="fi" src="${F(n)}" alt="" style="width:${w}px;height:${w}px;${st}">`;
-const FACES = { b: ['face_cap1', 'face_cap3', 'face_cap2'], y: ['face_hm1', 'face_hm3', 'face_hm2'], h: ['face_hs1'] };
-const A = (x, y, t, c = '') => { const tk = c.split(/\s+/), g = tk.includes('y') ? 'y' : tk.includes('h') ? 'h' : 'b', arr = FACES[g]; return `<div class="av ${c}" style="left:${x}px;top:${y}px"><img src="${F(arr[AVN++ % arr.length])}" alt=""><span>${t}</span></div>`; };
+const HAT = { b: ['#7CCBFF', '#1E9BEF', '#0B7FCF'], y: ['#FFE08A', '#FFB829', '#E89A0C'], h: ['#B9C2CC', '#7E8A96', '#5F6B77'] };
+const HAIRC = ['#5A3B2B', '#3E2A20', '#7A4E33'];
+const FACE = (g, k, w = 84) => {
+  const id = 'fc' + (FACE.n = (FACE.n || 0) + 1), [h1, h2, h3] = HAT[g], hc = HAIRC[k % 3], st = k % 3;
+  const hair = st === 1 ? `<path d="M20 50 C16 66 18 80 26 88 L32 86 C27 76 27 62 30 52 Z M80 50 C84 66 82 80 74 88 L68 86 C73 76 73 62 70 52 Z" fill="${hc}"/>`
+    : st === 2 ? `<path d="M28 50 Q36 60 46 52 Q54 60 64 52 Q70 58 74 52 L74 48 L26 48 Z" fill="${hc}"/>` : `<path d="M26 50 Q24 58 26 62 L30 52 Z M74 50 Q76 58 74 62 L70 52 Z" fill="${hc}"/>`;
+  return `<svg viewBox="0 0 100 100" width="${w}" height="${w}"><defs>
+    <radialGradient id="s${id}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#FFE7D8"/><stop offset=".65" stop-color="#FCC9AE"/><stop offset="1" stop-color="#F2A98A"/></radialGradient>
+    <radialGradient id="h${id}" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="${h1}"/><stop offset=".6" stop-color="${h2}"/><stop offset="1" stop-color="${h3}"/></radialGradient>
+    <radialGradient id="p${id}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE3EA"/></radialGradient></defs>
+    <circle cx="20" cy="64" r="8" fill="#F4B396"/><circle cx="80" cy="64" r="8" fill="#F4B396"/>
+    <circle cx="50" cy="62" r="31" fill="url(#s${id})"/>
+    ${hair}
+    <path d="M17 50 C17 24 31 12 50 12 C69 12 83 24 83 50 Z" fill="url(#h${id})"/>
+    <rect x="14" y="42" width="72" height="14" rx="7" fill="${h3}"/>
+    <path d="M24 44v10M32 44v10M40 44v10M48 44v10M56 44v10M64 44v10M72 44v10" stroke="#fff" stroke-opacity=".22" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="50" cy="11" r="9" fill="url(#p${id})"/>
+    <ellipse cx="33" cy="26" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-30 33 26)"/>
+    <ellipse cx="40" cy="66" rx="3.6" ry="4.6" fill="#2A2523"/><ellipse cx="60" cy="66" rx="3.6" ry="4.6" fill="#2A2523"/>
+    <circle cx="41.3" cy="64.3" r="1.3" fill="#fff"/><circle cx="61.3" cy="64.3" r="1.3" fill="#fff"/>
+    <ellipse cx="31" cy="74" rx="5" ry="3" fill="#FF8E8E" opacity=".45"/><ellipse cx="69" cy="74" rx="5" ry="3" fill="#FF8E8E" opacity=".45"/>
+    <path d="M44.5 74 Q50 81.5 55.5 74 Z" fill="#E0565B"/></svg>`;
+};
+const A = (x, y, t, c = '') => { const tk = c.split(/\s+/), g = tk.includes('y') ? 'y' : tk.includes('h') ? 'h' : 'b'; return `<div class="av ${c}" style="left:${x}px;top:${y}px">${FACE(g, AVN++)}<span>${t}</span></div>`; };
 const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" style="animation-name:line2"></i><i class="a12" style="animation-name:line3"></i>`;
 const GUIDE = {
   g1: {
@@ -624,20 +662,20 @@ const GUIDE = {
         <div class="a12" style="position:absolute;left:460px;top:390px;animation-name:walkL">${A(0, 0, '완료', 'y')}${A(90, 0, '완료', 'y')}${A(180, 0, '완료', 'y')}</div>`),
       ph(2, '02 · 별 스티커 붙이기', `
         <div class="paper" style="left:20px;top:50px;width:350px;height:380px"></div>
-        <div style="position:absolute;left:40px;top:66px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#2F3438">${FI('face_cap1', 46)}예정자 <span style="color:#828C94;font-weight:700">→ 완료자 노하우 카드</span></div>
+        <div style="position:absolute;left:40px;top:66px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#2F3438">${FACE('b', 0, 46)}예정자 <span style="color:#828C94;font-weight:700">→ 완료자 노하우 카드</span></div>
         <div style="position:absolute;left:40px;top:124px;display:flex;align-items:center;gap:8px;background:#FFF6D6;border-radius:14px;padding:8px 14px;font-size:21px;font-weight:800;color:#2F3438">${STAR('#FFD43B', 28)}도움이 돼요</div>
         <div style="position:absolute;left:42px;top:182px;width:310px;font-size:16px;font-weight:600;color:#5F6970;line-height:1.5;word-break:keep-all">내 이사·시공에 써먹고 싶은 노하우에 붙여요</div>
         <div class="card kn" style="left:44px;top:250px;width:140px;height:96px">미리 사진 찍기<i></i></div><div class="card kn" style="left:200px;top:300px;width:140px;height:96px">견적 3곳 비교<i></i></div>
         <div class="starI a12" style="left:160px;top:232px;animation-name:popS1">${STAR('#FFD43B')}</div><div class="starI a12" style="left:316px;top:282px;animation-name:popS2">${STAR('#FFD43B')}</div>
         
         <div class="paper" style="left:390px;top:50px;width:350px;height:380px"></div>
-        <div style="position:absolute;left:410px;top:66px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#2F3438">${FI('face_hm1', 46)}완료자 <span style="color:#828C94;font-weight:700">→ 예정자 고민 카드</span></div>
+        <div style="position:absolute;left:410px;top:66px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#2F3438">${FACE('y', 1, 46)}완료자 <span style="color:#828C94;font-weight:700">→ 예정자 고민 카드</span></div>
         <div style="position:absolute;left:410px;top:124px;display:flex;align-items:center;gap:8px;background:#FFE9E6;border-radius:14px;padding:8px 14px;font-size:21px;font-weight:800;color:#2F3438">${STAR('#FF5A4A', 28)}해 보니 중요해요</div>
         <div style="position:absolute;left:412px;top:182px;width:310px;font-size:16px;font-weight:600;color:#5F6970;line-height:1.5;word-break:keep-all">직접 해 보니 꼭 챙겨야 했던 고민에 붙여요</div>
         <div class="card go" style="left:414px;top:250px;width:140px;height:96px">공사 소음 걱정<i></i></div><div class="card go" style="left:570px;top:300px;width:140px;height:96px">입주 청소 시기<i></i></div>
         <div class="starI a12" style="left:530px;top:232px;animation-name:popS3">${STAR('#FF5A4A')}</div><div class="starI a12" style="left:686px;top:282px;animation-name:popS4">${STAR('#FF5A4A')}</div>
         <span class="chip on" style="left:50%;transform:translateX(-50%);top:448px;white-space:nowrap">1인 3개 · 내 카드에는 붙이지 않아요</span>`),
-      ph(3, '03 · 쉬는 시간', `<div style="position:absolute;left:115px;top:30px;width:150px;text-align:center">${FI('tp', 96, 'margin:0 auto')}<span class="chip" style="position:static;display:inline-block;margin-top:8px">화장실</span></div><div style="position:absolute;left:305px;top:30px;width:150px;text-align:center">${FI('water', 96, 'margin:0 auto')}<span class="chip" style="position:static;display:inline-block;margin-top:8px">물</span></div><div style="position:absolute;left:495px;top:30px;width:150px;text-align:center">${FI('mug', 96, 'margin:0 auto')}<span class="chip" style="position:static;display:inline-block;margin-top:8px">음료</span></div>
+      ph(3, '03 · 쉬는 시간', `<div style="position:absolute;left:115px;top:30px;width:150px;text-align:center"><div style="display:flex;justify-content:center">${SV(96, ICO.toilet(CL.sky))}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px">화장실</span></div><div style="position:absolute;left:305px;top:30px;width:150px;text-align:center"><div style="display:flex;justify-content:center">${SV(96, ICO.water(CL.blue))}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px">물</span></div><div style="position:absolute;left:495px;top:30px;width:150px;text-align:center"><div style="display:flex;justify-content:center">${SV(96, ICO.drink(CL.tan))}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px">음료</span></div>
         <div class="tbl a12" style="left:90px;top:220px;width:240px;animation-name:mergeL">예정자</div><div class="tbl a12" style="left:430px;top:220px;width:240px;animation-name:mergeR">완료자</div>
         <span class="chip" style="left:120px;top:420px">소지품 챙기기</span><span class="chip on" style="left:330px;top:420px">돌아오면 명찰 자리에 앉기</span>`)
     ]
@@ -655,9 +693,9 @@ const GUIDE = {
         <div class="paper" style="left:390px;top:62px;width:350px;height:362px"></div>
         <div style="position:absolute;left:414px;top:80px;font-size:18px;font-weight:800;color:#5F6970">고민 하나씩 이렇게 나눠요</div>
         <div style="position:absolute;left:441px;top:150px;width:3px;height:220px;background:#EAEDEF;border-radius:2px"></div>
-        <div class="flow a12" style="top:116px;animation-name:seq1">${FI('face_cap1', 56)}<div><small>예정자</small><b>고민 소개</b></div></div>
-        <div class="flow a12" style="top:216px;animation-name:seq2">${FI('face_hm1', 56)}<div><small>완료자</small><b>경험 담아 조언</b></div></div>
-        <div class="flow a12" style="top:316px;animation-name:seq3">${FI('face_hs1', 56)}<div><small>참관자</small><b>궁금한 점 질문</b></div></div>`),
+        <div class="flow a12" style="top:116px;animation-name:seq1">${FACE('b', 0, 56)}<div><small>예정자</small><b>고민 소개</b></div></div>
+        <div class="flow a12" style="top:216px;animation-name:seq2">${FACE('y', 1, 56)}<div><small>완료자</small><b>경험 담아 조언</b></div></div>
+        <div class="flow a12" style="top:316px;animation-name:seq3">${FACE('h', 2, 56)}<div><small>참관자</small><b>궁금한 점 질문</b></div></div>`),
       ph(2, '완료자 노하우 공유', `<div class="card kn a12" style="left:60px;top:70px;width:300px;height:110px;animation-name:fadeUsed">견적 3곳 비교<i></i><span class="a12" style="position:absolute;right:12px;top:10px;font-size:14px;color:#fff;background:#2F3438;border-radius:10px;padding:3px 8px;animation-name:checkIn">앞에서 나옴</span></div>
         <div class="card kn a12" style="left:400px;top:70px;width:300px;height:110px;animation-name:spot">미리 사진 찍기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FFD43B', 24).repeat(3)}</div></div>
         <div class="card kn" style="left:400px;top:220px;width:300px;height:110px">자재 샘플 받아 보기<div style="display:flex;gap:2px;margin-top:8px">${STAR('#FFD43B', 24).repeat(2)}</div></div>
