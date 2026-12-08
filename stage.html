@@ -315,6 +315,9 @@ body.edit .x{display:block}
 /* 쉬는 시간 */
 @keyframes walkR{0%,3%{transform:translateX(0)}20%,100%{transform:translateX(330px)}}
 @keyframes walkL{0%,3%{transform:translateX(0)}20%,100%{transform:translateX(-330px)}}
+@keyframes swA{0%,46%{opacity:1}50%,96%{opacity:0}100%{opacity:1}}@keyframes swB{0%,46%{opacity:0}50%,96%{opacity:1}100%{opacity:0}}
+.swA,.swB{position:absolute;inset:0;animation:swA 12s linear infinite}.swB{animation-name:swB}
+.vchip{position:absolute;left:0;right:0;top:428px;text-align:center}.vchip span{display:inline-block;background:#fff;border:2px solid #0AA5FF;color:#0B3466;border-radius:24px;padding:8px 22px;font-size:22px;font-weight:800}
 @keyframes popS1{0%,4%{transform:scale(0)}7%{transform:scale(1.3)}9%,100%{transform:scale(1)}}
 @keyframes popS2{0%,9%{transform:scale(0)}12%{transform:scale(1.3)}14%,100%{transform:scale(1)}}
 @keyframes popS3{0%,14%{transform:scale(0)}17%{transform:scale(1.3)}19%,100%{transform:scale(1)}}
@@ -681,7 +684,7 @@ const VPAN = (x, g, k, who, starC, tint, r1, r2) => `<div class="paper" style="l
         <div style="position:absolute;left:${x + 24}px;top:20px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;color:#2F3438">${FACE(g, k, 56)}${who}<span style="display:flex;align-items:center;gap:4px;color:#828C94;font-weight:700">${STAR(starC, 22)} 1인당 6개</span></div>
         ${VROW(x, 104, r1[0], '3개', starC, tint, r1[1], r1[2], r1[3], r1[4])}${VROW(x, 258, r2[0], '3개', starC, tint, r2[1], r2[2], r2[3], r2[4])}`;
 const BRK = (x, icon, label) => `<div style="position:absolute;left:${x}px;top:0;width:150px;text-align:center"><div style="display:flex;justify-content:center">${icon}</div><span class="chip" style="position:static;display:inline-block;margin-top:8px;font-size:20px;padding:8px 20px">${label}</span></div>`;
-const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:-20px;top:${y}px;width:310px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FF5A4A', 28).repeat(n)}</div></div>`;
+const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:-20px;top:${y}px;width:310px;height:116px;font-size:23px;padding:18px 22px;animation-name:${hl}">${t}<div style="display:flex;gap:4px;margin-top:12px">${STAR('#FFD43B', 28).repeat(n)}</div></div>`;
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-duration:.9s;animation-delay:${.5 + i * .5}s">${A(x, y, '', cls)}</div>`;
 const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 const GUIDE = {
@@ -710,10 +713,11 @@ const GUIDE = {
   },
   gb: {
     eyebrow: '13:25 ~ 13:40 (15분)', title: '스티커 투표 & 쉬는 시간',
-    steps: [['별 스티커 투표', '예정자는 노란 별, 완료자는 빨간 별을 우리 그룹 카드에 3개, 상대 그룹 카드에 3개 붙여요<br>내가 작성한 카드는 빼고 붙여요', '7분'],
+    steps: [['별 스티커 투표', '우리 그룹 카드에 3개, 상대 그룹 카드에 3개 별 스티커를 붙여요<br>내가 작성한 카드는 빼고 붙여요', '7분'],
             ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '8분']],
     scenes: [
-      ph(1, '01 · 별 스티커 투표', VPAN(10, 'b', 0, '예정자', '#FFD43B', '#FFF6D6', ['우리 그룹 고민 카드', '저도 궁금해요!', 'go', '견적 고민', 'popS1'], ['상대 그룹 노하우 카드', '도움이 돼요', 'kn', '사진 찍기', 'popS2']) + VPAN(390, 'y', 1, '완료자', '#FF5A4A', '#FFE9E6', ['우리 그룹 노하우 카드', '저도 공감해요!', 'kn', '견적 비교', 'popS3'], ['상대 그룹 고민 카드', '해 보니 중요해요', 'go', '소음 걱정', 'popS4']),
+      ph(1, '01 · 별 스티커 투표', `<div class="swA">${STK(10, 'b', 0, '예정자', '예정자 고민 카드', '#FFD43B', '#FFF6D6', '저도 궁금해요!', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '완료자 노하우 카드', '#FFD43B', '#FFE9E6', '저도 공감해요!', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS3', 'popS4')}<div class="vchip"><span>① 우리 그룹 카드에 3개</span></div></div>
+        <div class="swB" style="--d:6s">${STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '자재 샘플 받기', '포장 전 사진', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FFD43B', '#FFE9E6', '해 보니 중요해요', 'go', '견적이 다 달라요', '이사 날짜 고민', 'popS3', 'popS4')}<div class="vchip"><span>② 상대 그룹 카드에 3개</span></div></div>`,
         '우리 그룹 3개 + 상대 그룹 3개, 내가 작성한 카드는 빼고 붙여요'),
       ph(2, '02 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
         <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
