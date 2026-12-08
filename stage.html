@@ -675,7 +675,7 @@ const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) 
 const VROW = (x, y, title, cnt, starC, tint, label, cardCls, card, pop) => `
         <div style="position:absolute;left:${x + 24}px;top:${y}px;font-size:17px;font-weight:700;color:#828C94">${title} · ${cnt}</div>
         <div style="position:absolute;left:${x + 24}px;top:${y + 34}px;display:flex;align-items:center;gap:8px;background:${tint};border-radius:14px;padding:8px 14px;font-size:21px;font-weight:800;color:#2F3438;white-space:nowrap">${STAR(starC, 28)}${label}</div>
-        <div class="card ${cardCls}" style="left:${x + 222}px;top:${y + 10}px;width:118px;height:96px;font-size:16px;padding:14px">${card}<i></i></div>
+        <div class="card ${cardCls}" style="left:${x + 232}px;top:${y + 14}px;width:108px;height:88px;font-size:17px;padding:14px;white-space:nowrap">${card}<i></i></div>
         <div class="starI a12" style="left:${x + 314}px;top:${y - 8}px;width:40px;height:40px;animation-name:${pop}">${STAR(starC, 40)}</div>`;
 const VPAN = (x, g, k, who, starC, tint, r1, r2) => `<div class="paper" style="left:${x}px;top:0;width:360px;height:410px"></div>
         <div style="position:absolute;left:${x + 24}px;top:20px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;color:#2F3438">${FACE(g, k, 56)}${who}<span style="display:flex;align-items:center;gap:4px;color:#828C94;font-weight:700">${STAR(starC, 22)} 1인당 6개</span></div>
@@ -713,7 +713,7 @@ const GUIDE = {
     steps: [['별 스티커 투표', '예정자는 노란 별, 완료자는 빨간 별을 우리 그룹 카드에 3개, 상대 그룹 카드에 3개 붙여요<br>내가 작성한 카드는 빼고 붙여요', '7분'],
             ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '8분']],
     scenes: [
-      ph(1, '01 · 별 스티커 투표', VPAN(10, 'b', 0, '예정자', '#FFD43B', '#FFF6D6', ['우리 그룹 고민 카드', '저도 궁금해요!', 'go', '견적이 다 달라요', 'popS1'], ['상대 그룹 노하우 카드', '도움이 돼요', 'kn', '미리 사진 찍기', 'popS2']) + VPAN(390, 'y', 1, '완료자', '#FF5A4A', '#FFE9E6', ['우리 그룹 노하우 카드', '저도 공감해요!', 'kn', '견적 3곳 비교', 'popS3'], ['상대 그룹 고민 카드', '해 보니 중요해요', 'go', '공사 소음 걱정', 'popS4']),
+      ph(1, '01 · 별 스티커 투표', VPAN(10, 'b', 0, '예정자', '#FFD43B', '#FFF6D6', ['우리 그룹 고민 카드', '저도 궁금해요!', 'go', '견적 고민', 'popS1'], ['상대 그룹 노하우 카드', '도움이 돼요', 'kn', '사진 찍기', 'popS2']) + VPAN(390, 'y', 1, '완료자', '#FF5A4A', '#FFE9E6', ['우리 그룹 노하우 카드', '저도 공감해요!', 'kn', '견적 비교', 'popS3'], ['상대 그룹 고민 카드', '해 보니 중요해요', 'go', '소음 걱정', 'popS4']),
         '우리 그룹 3개 + 상대 그룹 3개, 내가 작성한 카드는 빼고 붙여요'),
       ph(2, '02 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
         <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
