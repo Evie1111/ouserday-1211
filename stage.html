@@ -408,7 +408,7 @@ body.edit .x{display:block}
 .memo.show{transform:translate(-50%,-50%) rotate(-2deg) scale(1);opacity:1}
 .memo:before{content:'';position:absolute;left:50%;top:-14px;width:120px;height:28px;transform:translateX(-50%) rotate(2deg);background:rgba(10,165,255,.35)}
 .memo .mk{font-size:24px;font-weight:800;color:#A86E00}
-.memo .mn{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:min(7vw,110px);color:#0B3466;line-height:1.2;margin:12px 0 8px;word-break:keep-all}
+.memo .mn{font-family:'Black Han Sans','Pretendard',sans-serif;font-size:min(7vw,110px);color:#0B3466;line-height:1.2;margin:12px 0 8px;word-break:keep-all;white-space:nowrap}
 .memo .ms{font-size:20px;font-weight:700;color:#5F6970}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:11}
 .confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
@@ -801,7 +801,7 @@ function reveal(winner, color, pool) {
   setTimeout(() => { bc.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 380, iterations: 3 }); }, 750);
   setTimeout(() => { bc.classList.add('open'); rays.classList.add('on'); }, 1950);
   setTimeout(() => {
-    nm.textContent = winner; memo.classList.add('show'); SFX.fanfare(); confetti();
+    nm.textContent = winner; nm.style.fontSize = ''; { let fs = parseFloat(getComputedStyle(nm).fontSize); while (nm.scrollWidth > nm.clientWidth && fs > 24) { fs *= .92; nm.style.fontSize = fs + 'px'; } } memo.classList.add('show'); SFX.fanfare(); confetti();
     WINNERS.push(winner); localStorage.setItem('oud6_winners', JSON.stringify(WINNERS));
     setTimeout(() => { drawing = false; rv.onclick = () => { render(); }; }, 700);
   }, 2300);
