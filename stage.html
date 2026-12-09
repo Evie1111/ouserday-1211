@@ -463,6 +463,8 @@ body.edit .x{display:block}
 .sched .row{grid-template-columns:96px 1fr;gap:24px;padding:10px 14px;border-bottom:none;border-top:2px solid var(--line)}
 .sched .row .pic{width:96px;height:96px;border-radius:24px}
 .sched .row .pic svg{width:66px;height:66px}
+.sched .row .pic{position:relative}.sched .row .no{position:absolute;left:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:#0B3466;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}
+.sched .row.key .no{background:#0AA5FF}
 .sched .row .tm{font-size:27px;display:flex;align-items:center;gap:12px;color:#5F6970}
 .sched .row .tm i{font-style:normal;font-size:20px;font-weight:800;color:var(--t2);border:1.5px solid var(--line2);border-radius:20px;padding:2px 12px}
 .sched .row.key .tm i{color:var(--p);border-color:var(--p)}
@@ -960,7 +962,7 @@ function render() {
     const isNow = r => { const m = r.match(/(\d+):(\d+) ~ (\d+):(\d+)/); if (!m) return false; const a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4]; return hm >= a && hm < b; };
     const wf = wifi ? `<div class="wifi-inline">Wi-Fi <span>ID</span><b>${esc(wifi.id)}</b><span>PW</span><b>${esc(wifi.pw)}</b></div>` : '';
     h = `<div class="slide sched has-strip"><div class="l"><div class="head" style="margin-bottom:24px"><div><div class="eyebrow">12월 11일 (금)</div><div class="ttl">오늘은 이렇게 진행돼요</div></div>${wf}</div>
-      <div class="rows">${EVENT.schedule.map(r => `<div class="row ${r.key ? 'key' : ''} ${isNow(r.t) ? 'now' : ''}"><div class="pic">${PIC[r.pic]}</div><div class="what"><div class="tm">${r.t}<i>${r.dur}</i></div><b>${r.name}</b></div></div>`).join('')}</div></div></div><div class="strip">${stripSVG()}</div>`;
+      <div class="rows">${EVENT.schedule.map((r, i) => `<div class="row ${r.key ? 'key' : ''} ${isNow(r.t) ? 'now' : ''}"><div class="pic"><span class="no">${i + 1}</span>${PIC[r.pic]}</div><div class="what"><div class="tm">${r.t}<i>${r.dur}</i></div><b>${r.name}</b></div></div>`).join('')}</div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'rules') {
     const A1 = [['chat', '정답은 없어요', '내 경험과 생각을 편하게 나눠 주세요'], ['ear', '끝까지 들어 주세요', '다른 분이 말할 때는 끊지 않고 들어요'], ['shield', '솔직하게 말해 주세요', '좋았던 점도 아쉬웠던 점도 그대로 들려주세요'], ['mic', '오늘 대화는 녹음돼요', '외부에 공개되지 않고, 내부 분석 목적으로만 사용돼요']];
     const B1 = [['eye', '1부는 경청해 주세요', '1부는 조용히 고객분들의 대화를 경청하신 후, 질문은 2부에서 해 주세요'], ['one', '질문은 1개 + 꼬리질문 1개', '한 번에 한 가지씩 물어봐 주세요'], ['target', '누구에게 묻는지 먼저', '예정자 · 완료자 · 모두 중 대상을 먼저 말해요'], ['heart', '설명보다 듣기 먼저', '오늘의집 서비스에 대한 설명보다는 고객 이야기를 먼저 들어요']];
