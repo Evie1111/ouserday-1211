@@ -463,7 +463,7 @@ body.edit .x{display:block}
 .sched .row{grid-template-columns:96px 1fr;gap:24px;padding:10px 14px;border-bottom:none;border-top:2px solid var(--line)}
 .sched .row .pic{width:96px;height:96px;border-radius:24px}
 .sched .row .pic svg{width:66px;height:66px}
-.sched .row .pic{position:relative}.sched .row .no{position:absolute;left:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:#0B3466;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}
+.sched .row .pic{position:relative}.sched .row .no{position:absolute;left:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:var(--p);color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff}
 .sched .row.key .no{background:#0AA5FF}
 .sched .row .tm{font-size:27px;display:flex;align-items:center;gap:12px;color:#5F6970}
 .sched .row .tm i{font-style:normal;font-size:20px;font-weight:800;color:var(--t2);border:1.5px solid var(--line2);border-radius:20px;padding:2px 12px}
@@ -491,7 +491,7 @@ body.edit .x{display:block}
 /* ===== 투표 안내 ===== */
 .vote .vt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px;min-height:0;margin-top:10px}
 .vrow{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:32px;border:2px solid var(--line);border-radius:28px;padding:30px 40px;background:#fff}
-.vrow .vn{width:92px;height:92px;border-radius:50%;background:#0B3466;color:#fff;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.vrow .vn{width:92px;height:92px;border-radius:50%;background:var(--p);color:#fff;font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .vrow b{display:block;font-size:52px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
 .vrow span{display:block;font-size:34px;font-weight:600;color:#4E5968;margin-top:8px;line-height:1.35;word-break:keep-all}
 .vrow .vs{display:flex;flex-direction:column;align-items:center;gap:8px;background:#FFF8DD;border-radius:22px;padding:16px 22px}
@@ -737,23 +737,23 @@ const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:-20px;top:${y}
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-duration:.9s;animation-delay:${.5 + i * .5}s">${A(x, y, '', cls)}</div>`;
 const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 /* ===== 쉬는 시간: 화장실 가는 길 (화살표가 반복해서 움직여요) ===== */
-const WC_ROUTE = 'M118 186 V246 H540 V298';
-const WC_CHIP = (x, y, n, t, w) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="40" rx="20" fill="#fff" stroke="#0B3466" stroke-width="2"/><circle cx="20" cy="20" r="14" fill="#0B3466"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${n}</text><text x="42" y="27" font-size="19" font-weight="800" fill="#0B3466">${t}</text></g>`;
+const WC_ROUTE = 'M590 250 V182 H150 V106';
+const WC_CHIP = (x, y, n, t, w) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="40" rx="20" fill="#fff" stroke="#0AA5FF" stroke-width="2"/><circle cx="20" cy="20" r="14" fill="#0AA5FF"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">${n}</text><text x="42" y="27" font-size="19" font-weight="800" fill="#2F3438">${t}</text></g>`;
 const WC_MAP = `<svg class="wcmap" viewBox="0 0 760 390" preserveAspectRatio="xMidYMid meet" font-family="Pretendard, sans-serif">
-  <rect x="6" y="8" width="292" height="376" rx="22" fill="#F2F4F6"/><text x="26" y="40" font-size="19" font-weight="800" fill="#828C94">오늘의집</text>
-  <rect x="454" y="8" width="300" height="376" rx="22" fill="#F2F4F6"/><text x="474" y="40" font-size="19" font-weight="800" fill="#828C94">삼성글로벌리서치</text>
-  <rect x="30" y="62" width="176" height="124" rx="16" fill="#E7F6FF" stroke="#0AA5FF" stroke-width="3"/>
-  <text x="118" y="118" text-anchor="middle" font-size="25" font-weight="800" fill="#0B3466">대회의실</text><text x="118" y="150" text-anchor="middle" font-size="19" font-weight="700" fill="#0A8AD6">2601·2602</text>
-  <g transform="translate(150 46)"><rect width="100" height="34" rx="17" fill="#0AA5FF"/><text x="50" y="23" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">지금 여기</text></g>
-  <rect x="30" y="214" width="268" height="64" rx="12" fill="#fff"/><text x="194" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="#B0B8C1">복도</text>
-  <rect x="290" y="216" width="16" height="60" rx="4" fill="#2F3438"/><rect x="446" y="216" width="16" height="60" rx="4" fill="#2F3438"/>
-  <text x="376" y="300" text-anchor="middle" font-size="16" font-weight="700" fill="#B0B8C1">건너편</text>
-  <rect x="500" y="298" width="234" height="74" rx="16" fill="#FFEDED" stroke="#FF7777" stroke-width="3"/>
-  <g transform="translate(530 312)" fill="#FF5A5A"><circle cx="14" cy="8" r="8"/><path d="M14 18 L28 44 H0 Z"/></g><text x="572" y="344" font-size="25" font-weight="800" fill="#2F3438">여자 화장실</text>
+  <rect x="6" y="8" width="292" height="376" rx="22" fill="#F2F4F6"/><text x="26" y="368" font-size="19" font-weight="800" fill="#828C94">삼성글로벌리서치</text>
+  <rect x="454" y="8" width="300" height="376" rx="22" fill="#F2F4F6"/><text x="734" y="40" text-anchor="end" font-size="19" font-weight="800" fill="#828C94">오늘의집</text>
+  <rect x="454" y="150" width="280" height="64" rx="12" fill="#fff"/><text x="690" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#B0B8C1">복도</text>
+  <rect x="540" y="250" width="194" height="118" rx="16" fill="#E7F6FF" stroke="#0AA5FF" stroke-width="3"/>
+  <text x="652" y="304" text-anchor="middle" font-size="25" font-weight="800" fill="#2F3438">대회의실</text><text x="652" y="336" text-anchor="middle" font-size="19" font-weight="700" fill="#0A8AD6">2601·2602</text>
+  <g transform="translate(640 232)"><rect width="100" height="34" rx="17" fill="#0AA5FF"/><text x="50" y="23" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">지금 여기</text></g>
+  <rect x="290" y="152" width="16" height="60" rx="4" fill="#2F3438"/><rect x="446" y="152" width="16" height="60" rx="4" fill="#2F3438"/>
+  <text x="376" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#B0B8C1">건너편</text>
+  <rect x="24" y="30" width="250" height="76" rx="16" fill="#FFEDED" stroke="#FF7777" stroke-width="3"/>
+  <g transform="translate(46 46)" fill="#FF7777"><circle cx="14" cy="8" r="8"/><path d="M14 18 L28 44 H0 Z"/></g><text x="88" y="78" font-size="25" font-weight="800" fill="#2F3438">여자 화장실</text>
   <path d="${WC_ROUTE}" fill="none" stroke="#CFE9FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="${WC_ROUTE}" fill="none" stroke="#0AA5FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="4.5s" repeatCount="indefinite"/></path>
-  <path d="M-13 -12 L13 0 L-13 12 L-7 0 Z" fill="#0B3466"><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" path="${WC_ROUTE}"/></path>
-  ${WC_CHIP(30, 290, 1, '복도로 나가요', 166)}${WC_CHIP(220, 166, 2, '문을 열고 나가요', 176)}${WC_CHIP(406, 166, 3, '건너편 문으로', 160)}${WC_CHIP(566, 226, 4, '오른쪽으로', 142)}
+  <path d="M-13 -12 L13 0 L-13 12 L-7 0 Z" fill="#0A8AD6"><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear" path="${WC_ROUTE}"/></path>
+  ${WC_CHIP(560, 96, 1, '복도로 나가요', 166)}${WC_CHIP(300, 222, 2, '문을 열고 나가요', 176)}${WC_CHIP(100, 222, 3, '건너편 문으로', 160)}${WC_CHIP(168, 118, 4, '오른쪽으로', 142)}
 </svg>`;
 
 /* ===== 함께하는 팀원 일러스트 (Evie 스케치 기준으로 그린 원본) ===== */
@@ -805,7 +805,7 @@ function PERSON(name) {
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:30 (25분)', title: '그룹별 고민·노하우 작성',
-    steps: [['간단 자기소개', '닉네임과 이사·시공 시기를 한 분씩 짧게 소개해요', ''],
+    steps: [['간단 자기소개', '닉네임과 이사·시공 시기를 한 분씩 짧게 소개해요', '2분'],
             ['고민&노하우 작성하기', '예시 키워드 카드를 보며 예정자는 고민, 완료자는 노하우를 카드 1장에 하나씩 적어요', '10분'],
             ['돌아가며 경험 공유', '한 분씩 작성한 카드를 보여 주며 경험을 이야기해요', '18분']],
     scenes: [
@@ -830,13 +830,17 @@ const GUIDE = {
     eyebrow: '13:30 ~ 13:40', title: '스티커 투표 & 쉬는 시간',
     steps: [['우리 그룹 카드에 투표', '공감되는 카드에 스티커를 붙여요', ''],
             ['상대 그룹 카드에 투표', '도움이 되거나 중요하다고 생각하는 카드에 스티커를 붙여요', ''],
-            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', '']],
+            ['쉬는 시간', '화장실·물·음료는 자유롭게, 소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요', ''],
+            ['화장실 가는 길', '회의실을 나와 건너편 문으로 들어가서 오른쪽이에요', '']],
     scenes: [
       ph(1, '01 · 우리 그룹 카드에 투표', STK(10, 'b', 0, '예정자', '예정자 고민 카드', '#FFD43B', '#FFF6D6', '공감돼요', 'go', '공사 소음 걱정', '입주 청소 시기', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '완료자 노하우 카드', '#FFD43B', '#FFE9E6', '중요해요', 'kn', '미리 사진 찍기', '견적 3곳 비교', 'popS3', 'popS4'),
         '내가 작성한 카드를 제외하고 1인당 3개까지 스티커를 붙여요'),
       ph(2, '02 · 상대 그룹 카드에 투표', STK(10, 'b', 0, '예정자', '완료자 노하우 카드', '#FFD43B', '#FFF6D6', '도움이 돼요', 'kn', '자재 샘플 받기', '포장 전 사진', 'popS1', 'popS2') + STK(390, 'y', 1, '완료자', '예정자 고민 카드', '#FFD43B', '#FFE9E6', '중요해요', 'go', '견적이 다 달라요', '이사 날짜 고민', 'popS3', 'popS4'),
         '상대 그룹 카드에 1인당 3개까지 스티커를 붙여요'),
-      `<div class="ph"><span class="cap">03 · 쉬는 시간 · 화장실 가는 길</span>${WC_MAP}</div>`
+      ph(3, '03 · 쉬는 시간', `${BRK(95, `<svg width="110" height="110" viewBox="0 0 100 100">${ICO.restroom()}</svg>`, '화장실')}${BRK(305, SV(110, ICO.water(CL.blue)), '물')}${BRK(515, SV(110, ICO.drink(CL.tan)), '음료')}
+        <div class="tbl" style="left:130px;top:296px;width:500px;height:96px;border-radius:48px">2부 자리 · 명찰 놓인 곳</div>
+        ${SEAT(190, 214, '', 0)}${SEAT(300, 214, 'y', 1)}${SEAT(410, 214, '', 2)}${SEAT(520, 214, 'y', 3)}`, '소지품은 챙겨 주세요. 돌아오면 명찰이 놓인 자리에 앉아요'),
+      `<div class="ph"><span class="cap">04 · 화장실 가는 길</span>${WC_MAP}</div>`
     ]
   },
   g2: {
