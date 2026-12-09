@@ -478,10 +478,10 @@ body.edit .x{display:block}
 .tt .ppl{margin-bottom:-30px}
 .person{width:184px;animation:upIn .7s both;animation-delay:var(--d,0s)}
 .person svg{width:184px;height:213px;display:block}
-.desk{position:relative;z-index:2;width:100%;height:150px;border-radius:28px;box-shadow:0 10px 0 rgba(11,52,102,.07);display:flex;align-items:center;justify-content:center}
+.desk{position:relative;z-index:2;width:100%;height:150px;border-radius:80px;box-shadow:0 8px 0 rgba(11,52,102,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .tt.b .desk{background:#E7F6FF}.tt.y .desk{background:#FFEDED}.tt.o .desk{background:#F2F4F6}
-.desk .dl{position:absolute;left:24px;top:-19px;font-size:19px;font-weight:800;color:#fff;border-radius:18px;padding:6px 16px}
-.tt.b .dl{background:#0AA5FF}.tt.y .dl{background:#FF7777}
+.desk .dl{font-size:20px;font-weight:800}
+.tt.b .dl{color:#0A8AD6}.tt.y .dl{color:#F25F5F}.tt.o .dl{color:#828C94}
 .plates{display:flex;gap:34px}
 .plates b,.ops .plates b{width:184px;text-align:center;background:#fff;border-radius:16px;padding:12px 0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#2F3438;box-shadow:0 4px 0 rgba(11,52,102,.08)}
 .ops{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:0}
@@ -767,14 +767,13 @@ function PERSON(name) {
   const swirl = (x, y, c, w = 2.2) => `<path d="M${x - 4} ${y} a5 5 0 1 1 5 5" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
   /* 삼지창 앞머리: 이마가 보이게 끝이 뾰족한 가닥 3개 */
   const CAP = 'M52 86 C50 50 74 36 100 36 C126 36 150 50 148 86 Q142 66 126 60 Q100 54 74 60 Q58 66 52 86 Z';
-  const TRIDENT = [[78, 76], [100, 80], [122, 76]].map(([x, y]) => P(`M${x - 9} 56 Q${x - 4} ${y - 10} ${x} ${y} Q${x + 4} ${y - 10} ${x + 9} 56 Z`)).join('');
+  const TRIDENT = [78, 100, 122].map(x => P(`M${x - 8} 52 V71 Q${x - 8} 76 ${x - 3} 76 H${x + 3} Q${x + 8} 76 ${x + 8} 71 V52 Z`)).join('');
   let back = '', front = '';
   if (o.hair === 'curlyBob') {
-    back = P('M42 152 Q38 118 44 88 C48 50 72 36 100 36 C128 36 152 50 156 88 Q162 118 158 152 Q100 162 42 152 Z')
-      + [[46, 96], [43, 114], [43, 132], [49, 150], [66, 44], [82, 38], [100, 36]].map(([x, y], i) => C(x, y, i < 4 ? 10 : 7) + C(200 - x, y, i < 4 ? 10 : 7)).join('');
-    front = P('M54 90 C52 56 72 42 100 42 C128 42 148 56 146 90 Q138 66 120 60 Q100 56 80 60 Q62 66 54 90 Z')
-      + [[54, 90], [52, 106], [52, 122], [55, 138]].map(([x, y]) => C(x, y, 9) + C(200 - x, y, 9)).join('')
-      + [[70, 50], [90, 44], [48, 120]].map(([x, y]) => swirl(x, y, '#6B5A50') + swirl(200 - x, y, '#6B5A50')).join('');
+    back = P('M42 150 Q36 138 42 126 Q36 112 42 98 Q38 84 46 72 C54 50 74 40 100 40 C126 40 146 50 154 72 Q162 84 158 98 Q164 112 158 126 Q164 138 158 150 Q100 160 42 150 Z');
+    const s = 'M54 80 Q46 92 52 104 Q44 116 50 128 Q44 140 52 150 L64 148 Q60 138 64 128 Q58 116 64 104 Q60 92 62 84 Z';
+    front = P('M54 90 C52 56 72 41 100 41 C128 41 148 56 146 90 Q138 68 120 62 Q100 58 80 62 Q62 68 54 90 Z') + P(s) + P(mir(s))
+      + [[70, 60], [88, 56], [48, 114], [50, 138]].map(([x, y]) => swirl(x, y, '#6B5A50') + swirl(200 - x, y, '#6B5A50')).join('');
   } else if (o.hair === 'shortBob') {
     back = P('M44 130 L44 92 C44 46 72 32 100 32 C128 32 156 46 156 92 L156 130 Q156 136 150 136 H50 Q44 136 44 130 Z');
     const s = 'M52 76 L48 136 L64 136 L61 100 Q59 86 56 78 Z';
@@ -788,15 +787,14 @@ function PERSON(name) {
     const s = 'M54 80 L50 150 Q42 164 50 178 Q42 190 50 200 L66 198 Q60 188 66 178 Q58 164 64 150 L61 92 Z';
     front = P(CAP) + TRIDENT + P(s) + P(mir(s));
   } else if (o.hair === 'wavyLong') {
-    back = P('M38 188 Q30 174 40 162 Q30 148 42 134 L44 92 C44 46 72 32 100 32 C128 32 156 46 156 92 L158 134 Q170 148 160 162 Q170 174 162 188 Q100 200 38 188 Z');
-    front = P('M110 38 C80 34 56 50 52 92 Q44 108 52 124 Q42 142 52 158 Q44 172 52 188 L66 186 Q60 172 66 158 Q58 142 66 128 Q60 110 64 96 C68 70 88 52 110 46 Z')
-      + P('M110 38 C132 40 148 56 148 92 Q156 108 148 124 Q158 142 148 158 Q156 172 148 188 L134 186 Q140 172 134 158 Q142 142 134 128 Q140 110 136 96 C134 72 126 54 110 46 Z');
+    back = P('M40 196 Q32 184 40 172 Q32 160 40 148 Q32 136 40 124 Q32 112 42 100 L44 92 C44 46 72 32 100 32 C128 32 156 46 156 92 L158 100 Q168 112 160 124 Q168 136 160 148 Q168 160 160 172 Q168 184 160 196 Q100 206 40 196 Z');
+    const s = 'M100 38 C76 38 56 52 52 80 Q44 92 52 104 Q44 118 52 132 Q44 146 52 160 Q44 174 52 190 L66 188 Q60 174 66 160 Q58 146 66 132 Q58 118 66 104 Q60 92 64 84 C70 62 84 50 100 46 Z';
+    front = P(s) + P(mir(s));
   } else if (o.hair === 'partPerm') {
     /* 5:5 가르마, 앞머리만 바깥으로 말린 펌 */
     back = P('M50 96 C44 50 72 30 100 30 C128 30 156 50 150 96 Q148 70 140 60 H60 Q52 70 50 96 Z');
     const lobe = 'M99 38 C82 34 60 40 52 62 Q46 80 54 92 Q50 80 58 74 Q68 70 72 80 Q84 76 89 66 Q94 58 95 56 Z';
-    const wave = d => `<path d="${d}" fill="none" stroke="#6A5E5C" stroke-width="2.4" stroke-linecap="round"/>`;
-    front = P(lobe) + P(mir(lobe)) + [wave('M93 44 Q76 44 66 56'), wave('M90 56 Q80 60 74 70'), wave('M60 66 Q54 74 56 84')].map(w => w + w.replace(/d="([^"]+)"/, (m, d) => `d="${mir(d)}"`)).join('');
+    front = P(lobe) + P(mir(lobe));
   }
   const st = (d, w = 3.2) => `<path d="${d}" fill="none" stroke="${LN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const face = `<ellipse cx="100" cy="94" rx="46" ry="49" fill="${SK}"/>` + C(70, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>') + C(130, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>')
@@ -980,7 +978,7 @@ function render() {
     h = `<div class="slide has-strip"><div class="eyebrow">1부를 시작하기 전에</div><div class="ttl">오늘 함께하는 팀원을 소개해요</div>
       <div class="team"><div class="tt b"><div class="ppl">${P('성배', 0)}${P('헬레나', 1)}</div><div class="desk"><span class="dl">예정자 테이블</span><div class="plates"><b>성배</b><b>헬레나</b></div></div></div>
         <div class="tt y"><div class="ppl">${P('아이비', 2)}${P('헤일리', 3)}</div><div class="desk"><span class="dl">완료자 테이블</span><div class="plates"><b>아이비</b><b>헤일리</b></div></div></div>
-        <div class="tt o"><div class="ppl">${P('이비', 4)}${P('익표', 5)}</div><div class="desk"><div class="plates"><b>이비</b><b>익표</b></div></div></div></div></div><div class="strip">${stripSVG()}</div>`;
+        <div class="tt o"><div class="ppl">${P('이비', 4)}${P('익표', 5)}</div><div class="desk"><span class="dl">운영</span><div class="plates"><b>이비</b><b>익표</b></div></div></div></div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'vote') {
     const st3 = `<div>${STAR('#FFD43B', 46).repeat(3)}</div>`;
     h = `<div class="slide vote has-strip"><div class="eyebrow">쉬는 시간 전</div><div class="ttl" style="display:flex;align-items:center;gap:14px">${STAR('#FFD43B', 56)}스티커 투표</div>
