@@ -731,7 +731,7 @@ const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" s
 const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) => `
         <div class="paper" style="left:${x}px;top:0;width:360px;height:410px"></div>
         <div style="position:absolute;left:${x + 24}px;top:22px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;color:#2F3438">${FACE(g, k, 60)}${who}<span style="color:#828C94;font-weight:700">→ ${target}</span></div>
-        <div style="position:absolute;left:${x + 24}px;top:104px;display:flex;align-items:center;gap:10px;background:${cardCls === 'go' ? '#DDF1FF' : '#FFE9E9'};border-radius:16px;padding:10px 18px;font-size:26px;font-weight:800;color:#2F3438">${STAR(starC, 34)}${label}</div>
+        <div style="position:absolute;left:${x + 24}px;top:104px;display:flex;align-items:center;gap:10px;background:${g === 'b' ? '#DDF1FF' : '#FFE9E9'};border-radius:16px;padding:10px 18px;font-size:26px;font-weight:800;color:#2F3438">${STAR(starC, 34)}${label}</div>
         <div class="card ${cardCls}" style="left:${x + 24}px;top:200px;width:160px;height:120px;font-size:18px">${c1}<i></i></div><div class="card ${cardCls}" style="left:${x + 176}px;top:270px;width:160px;height:120px;font-size:18px">${c2}<i></i></div>
         <div class="starI a12" style="left:${x + 156}px;top:178px;width:48px;height:48px;animation-name:${p1}">${STAR(starC, 48)}</div><div class="starI a12" style="left:${x + 308}px;top:248px;width:48px;height:48px;animation-name:${p2}">${STAR(starC, 48)}</div>`;
 const VROW = (x, y, title, cnt, starC, tint, label, cardCls, card, pop) => `
@@ -829,6 +829,9 @@ function PERSON(name) {
   return `<svg viewBox="0 0 200 232" aria-label="${name}">${back}<path d="M56 232V196C56 166 76 148 100 148S144 166 144 196V232Z" fill="${o.shirt}"/><path d="M91 147.5 H109 L101.8 158.2 Q100 160.6 98.2 158.2 Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><rect x="89.5" y="130" width="21" height="19.5" rx="6" fill="${SK}"/>${C(54, 100, 9, SK)}${C(146, 100, 9, SK)}${face}${front}${gl}</svg>`;
 }
 
+/* 직접 줄바꿈(<br>)한 단계 설명은 정한 위치에서만 줄이 바뀌게: 좁은 화면이면 글씨를 조금 줄여요 */
+function fitBr() { document.querySelectorAll('.gstep > div > span').forEach(s => { if (!s.innerHTML.includes('<br>')) return; s.style.fontSize = ''; s.style.whiteSpace = 'nowrap'; let f = parseFloat(getComputedStyle(s).fontSize); while (s.scrollWidth > s.clientWidth + 1 && f > 16) { f -= .5; s.style.fontSize = f + 'px'; } }); }
+addEventListener('resize', () => { if (GUIDE[step]) fitBr(); });
 const GUIDE = {
   g1: {
     eyebrow: '1부 · 13:05 ~ 13:30 (25분)', title: '그룹별 고민·노하우 작성',
@@ -873,7 +876,7 @@ const GUIDE = {
   g2: {
     eyebrow: '2부 · 13:40 ~ 14:20 (40분)', title: '고민 × 노하우 Q&A',
     steps: [['예정자 고민 Q&A', '스티커를 많이 받은 고민부터 3~4개: 예정자 소개 → 완료자 조언 → 참관자 질문', '20분'],
-            ['완료자 노하우 공유', '앞에서 나오지 않은 노하우를 스티커 많은 순으로 소개하고 질문을 받아요', '10분'],
+            ['완료자 노하우 공유', '앞에서 나오지 않은 노하우를 스티커 많은 순으로<br>소개하고 질문을 받아요', '10분'],
             ['참관자 추가 질문', '사전 질문 중 앞서 다루지 않은 질문을 이어서 질문해요', '10분']],
     scenes: [
       ph(1, '예정자 고민 Q&A', `<div style="position:absolute;left:-16px;top:30px;font-size:20px;font-weight:800;color:#5F6970">스티커를 많이 받은 고민부터</div>
@@ -1046,6 +1049,7 @@ function render() {
   }
   if (step === 'vote') $('#vtimer').onclick = () => tToggle('tb');
   if (step === 'draw') bindDraw();
+  if (GUIDE[step]) fitBr();
   if (GUIDE[step]) { document.querySelectorAll('.gstep').forEach(b => b.onclick = () => setGI(+b.dataset.gi)); $('#gstage').onclick = () => setGI(Math.min((GI[step] || 0) + 1, GUIDE[step].steps.length - 1)); }
 }
 setInterval(() => {
