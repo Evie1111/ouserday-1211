@@ -731,7 +731,7 @@ const lines3 = `<i class="a12" style="animation-name:line1"></i><i class="a12" s
 const STK = (x, g, k, who, target, starC, tint, label, cardCls, c1, c2, p1, p2) => `
         <div class="paper" style="left:${x}px;top:0;width:360px;height:410px"></div>
         <div style="position:absolute;left:${x + 24}px;top:22px;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;color:#2F3438">${FACE(g, k, 60)}${who}<span style="color:#828C94;font-weight:700">→ ${target}</span></div>
-        <div style="position:absolute;left:${x + 24}px;top:104px;display:flex;align-items:center;gap:10px;background:${tint};border-radius:16px;padding:10px 18px;font-size:26px;font-weight:800;color:#2F3438">${STAR(starC, 34)}${label}</div>
+        <div style="position:absolute;left:${x + 24}px;top:104px;display:flex;align-items:center;gap:10px;background:${cardCls === 'go' ? '#DDF1FF' : '#FFE9E9'};border-radius:16px;padding:10px 18px;font-size:26px;font-weight:800;color:#2F3438">${STAR(starC, 34)}${label}</div>
         <div class="card ${cardCls}" style="left:${x + 24}px;top:200px;width:160px;height:120px;font-size:18px">${c1}<i></i></div><div class="card ${cardCls}" style="left:${x + 176}px;top:270px;width:160px;height:120px;font-size:18px">${c2}<i></i></div>
         <div class="starI a12" style="left:${x + 156}px;top:178px;width:48px;height:48px;animation-name:${p1}">${STAR(starC, 48)}</div><div class="starI a12" style="left:${x + 308}px;top:248px;width:48px;height:48px;animation-name:${p2}">${STAR(starC, 48)}</div>`;
 const VROW = (x, y, title, cnt, starC, tint, label, cardCls, card, pop) => `
@@ -810,7 +810,7 @@ function PERSON(name) {
     front = P(s) + P(mir(s));
   } else if (o.hair === 'tridentWavy') {
     back = P('M44 150 L44 92 C44 46 72 32 100 32 C128 32 156 46 156 92 L156 150 Q166 164 158 178 Q166 190 158 202 Q100 212 42 202 Q34 190 42 178 Q34 164 44 150 Z');
-    const s = 'M54 80 L50 146 Q42 158 52 168 L66 166 Q60 158 64 146 L61 92 Z';
+    const s = 'M50 82 L51.5 100 L49 146 Q41 158 51 168 L65 166 Q59 158 63 146 L61 92 Z';
     front = P(CAP) + TRIDENT + P(s) + P(mir(s));
   } else if (o.hair === 'wavyLong') {
     back = P('M40 196 Q32 184 40 172 Q32 160 40 148 Q32 136 40 124 Q32 112 42 100 L44 92 C44 46 72 32 100 32 C128 32 156 46 156 92 L158 100 Q168 112 160 124 Q168 136 160 148 Q168 160 160 172 Q168 184 160 196 Q100 206 40 196 Z');
