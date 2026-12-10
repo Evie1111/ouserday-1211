@@ -532,7 +532,7 @@ const EVENT = {
     { t: '14:20 ~ 14:25', name: '클로징', desc: '경품 추첨 · 만족도 조사 · 마무리 인사', dur: '5분', pic: 'close' }
   ],
   timers: {
-    t1: { part: '1부', name: '그룹별 고민·노하우 작성', min: 25, presets: [['고민&노하우 작성', 10], ['돌아가며 경험 공유', 18]] },
+    t1: { part: '1부', name: '그룹별 고민·노하우 작성', min: 25, presets: [['1부 전체', 25], ['고민&노하우 작성', 10], ['돌아가며 경험 공유', 18]] },
     tb: { part: '쉬는 시간', name: '스티커 투표 & 쉬는 시간', min: 10 },
     t2: { part: '2부', name: '고민 × 노하우 Q&A', min: 40, presets: [['① 예정자 고민 Q&A', 20], ['② 완료자 노하우 공유', 10], ['③ 참관자 추가 질문', 10]] }
   },
@@ -555,9 +555,9 @@ const STAR = (c, s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="14" y="4.5" width="4.5" height="15" rx="1"/></svg>';
 /* 투표 안내 화면 오른쪽 위: 쉬는 시간 타이머 (클릭 또는 Space로 시작/일시정지) */
 function vTimer() { const l = tLeft('tb'); return `<div class="vtimer ${tCls(l)}" id="vtimer" title="클릭하거나 Space를 누르면 쉬는 시간 타이머가 시작/일시정지돼요"><small>쉬는 시간</small><span class="vd" id="vdig">${mmss(l)}</span><span class="vb" id="vbtn">${T.tb.endAt ? PAUSE : PLAY}</span></div>`; }
-const T = JSON.parse(localStorage.getItem('oud7_T') || 'null') || {};
+const T = JSON.parse(localStorage.getItem('oud8_T') || 'null') || {};
 for (const k of TK) if (!T[k]) T[k] = { total: EVENT.timers[k].min * 60, left: EVENT.timers[k].min * 60, endAt: 0 };
-const tSave = () => localStorage.setItem('oud7_T', JSON.stringify(T));
+const tSave = () => localStorage.setItem('oud8_T', JSON.stringify(T));
 const tLeft = k => T[k].endAt ? Math.max(0, Math.round((T[k].endAt - Date.now()) / 1000)) : T[k].left;
 const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
 const tCls = s => s === 0 ? 'danger' : s <= 60 ? 'danger' : s <= 300 ? 'warn' : '';
@@ -565,7 +565,7 @@ function tToggle(k) { const t = T[k]; if (t.endAt) { t.left = tLeft(k); t.endAt 
 function tReset(k) { const lab = T[k].label; const min = T[k].presetMin || EVENT.timers[k].min; T[k] = { total: min * 60, left: min * 60, endAt: 0, label: lab, presetMin: T[k].presetMin }; tSave(); render(); }
 function tAdd(k, d) { const t = T[k]; const l = Math.max(0, tLeft(k) + d); t.left = l; if (t.endAt) t.endAt = Date.now() + l * 1000; t.total = Math.max(t.total, l); tSave(); render(); }
 function tSet(k, sec) { const t = T[k]; t.total = sec; t.left = sec; if (t.endAt) t.endAt = Date.now() + sec * 1000; tSave(); render(); }
-function tPreset(k, i) { const [label, min] = EVENT.timers[k].presets[i]; T[k] = { total: min * 60, left: min * 60, endAt: 0, label, presetMin: min }; tSave(); render(); }
+function tPreset(k, i) { let [label, min] = EVENT.timers[k].presets[i]; if (min === EVENT.timers[k].min) { label = undefined; min = undefined; } const m = min || EVENT.timers[k].min; T[k] = { total: m * 60, left: m * 60, endAt: 0, label, presetMin: min }; tSave(); render(); }
 function parseTime(v) { v = String(v).trim().replace(/\s/g, ''); if (!v) return null;
   let m = v.match(/^(\d{1,3}):(\d{1,2})$/); if (m) return +m[1] * 60 + +m[2];
   m = v.match(/^(\d{1,3})(?:분)?(?:(\d{1,2})초)?$/); if (m) return +m[1] * 60 + (+m[2] || 0);
@@ -1022,7 +1022,7 @@ function render() {
   } else if (isTimer(step)) {
     const k = step, info = EVENT.timers[k], left = tLeft(k), t = T[k], cls = tCls(left);
     const name = t.label || info.name, baseMin = t.presetMin || info.min;
-    const presets = info.presets ? `<div class="presets">${info.presets.map((p, i) => `<button data-p="${i}" class="${t.label === p[0] ? 'on' : ''}">${p[0]} · ${p[1]}분</button>`).join('')}</div>` : '';
+    const presets = info.presets ? `<div class="presets">${info.presets.map((p, i) => `<button data-p="${i}" class="${(t.label === p[0] || (!t.label && p[1] === info.min)) ? 'on' : ''}">${p[0]} · ${p[1]}분</button>`).join('')}</div>` : '';
     h = `<div class="slide timer ${cls}" id="tslide"><div class="bgw">${coverSVG('timer')}</div><div class="part">${info.part}</div><div class="name">${esc(name)}</div>
       <div class="tcard"><div class="digits" id="digits" title="클릭하면 시간을 직접 입력해요">${mmss(left)}</div>
       <div class="pbar"><i id="pfill" style="width:${t.total ? left / t.total * 100 : 0}%"></i></div>
