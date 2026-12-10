@@ -299,7 +299,7 @@ body.edit .x{display:block}
 .flow{position:absolute;left:414px;display:flex;align-items:center;gap:14px;background:#fff}
 .flow small{display:block;font-size:16px;font-weight:700;color:#828C94}
 .flow b{display:block;font-size:26px;font-weight:800;color:#2F3438;letter-spacing:-.01em}
-.card.go{background:#DDF1FF;box-shadow:0 6px 12px rgba(11,52,102,.12),inset 0 0 0 1px #BFE3FA} .card.kn{background:#FFF3C4}
+.card.go{background:#DDF1FF;box-shadow:0 6px 12px rgba(11,52,102,.12),inset 0 0 0 1px #BFE3FA} .card.kn{background:#FFE9E9;box-shadow:0 6px 12px rgba(11,52,102,.12),inset 0 0 0 1px #FFCACA}
 .card i{display:block;height:7px;border-radius:4px;background:rgba(11,52,102,.18);margin-top:9px}
 .paper{position:absolute;background:#fff;border-radius:10px;box-shadow:0 8px 0 rgba(11,52,102,.08)}
 .zone{position:absolute;top:14px;bottom:14px;width:30%;border-radius:8px;background:#F7F9FA;font-size:16px;font-weight:800;color:#828C94;text-align:center;padding-top:8px}
@@ -985,7 +985,7 @@ function render() {
   if (step === 'welcome') {
     h = `<div class="cover">${coverSVG()}<div class="txt"><div class="k1">12월 O!User Day</div><div class="k2">이사·시공<br>선후배 상담소</div><div class="k3">가는 고민, 오는 꿀팁</div><div class="k4">원활한 진행을 위해 휴대폰은 진동 또는 무음으로 바꿔 주세요</div></div></div>`;
   } else if (step === 'intro') {
-    const items = [['app', '오늘의집을 사용한 지<br>얼마나 되셨나요?', '예) 3년 정도 됐어요'], ['why', '오늘의집을 처음<br>사용하게 된 계기는?', '예) 신혼집 준비하면서<br>집들이 글을 보려고'], ['move', '이사·시공 시기와<br>지금 진행 단계는?', '예) 내년 2월 이사 예정, 견적 받는 중']];
+    const items = [['app', '오늘의집을 사용한 지<br>얼마나 되셨나요?', '예) 3년 정도 됐어요'], ['why', '오늘의집을 처음<br>사용하게 된 계기는?', '예) 신혼집 준비하면서 집들이 글을 보려고'], ['move', '이사·시공 시기와<br>지금 진행 단계는?', '예) 내년 2월 이사 예정, 견적 받는 중']];
     h = `<div class="slide intro has-strip"><div class="eyebrow">시작하기 전에</div><div class="ttl">간단히 나를 소개해 주세요</div>
       <div class="cards">${items.map((t, i) => `<div class="icard"><div class="ic">${INTRO_IC[t[0]].replace(/width="34" height="34"/, 'width="64" height="64"')}</div><div class="n">0${i + 1}</div><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'sched') {
