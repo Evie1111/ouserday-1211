@@ -480,7 +480,7 @@ body.edit .x{display:block}
 .person svg{width:100%;height:auto;display:block}
 .desk{position:relative;z-index:2;width:100%;height:150px;border-radius:80px;background:#fff;box-shadow:0 8px 0 rgba(11,52,102,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 
-.desk .dl{font-size:18px;font-weight:800;color:#0B3466}.tt.b .dl{color:#0AA5FF}.tt.y .dl{color:#FF7777}
+.desk .dl{font-size:18px;font-weight:800;color:#0B3466;background:#F2F4F6;border-radius:10px;padding:5px 14px;line-height:1.3;transform:translateY(-8px)}.tt.b .dl{color:#0AA5FF;background:#E7F6FF}.tt.y .dl{color:#FF7777;background:#FFEDED}
 
 .plates{display:flex;gap:34px}
 .plates b,.ops .plates b{width:var(--pw);text-align:center;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#2F3438}
@@ -735,13 +735,13 @@ const QA = (y, t, n, hl) => `<div class="card qa foc" style="left:-20px;top:${y}
 const SEAT = (x, y, cls, i) => `<div class="q" style="position:absolute;left:0;top:0;animation-name:upIn;animation-duration:.9s;animation-delay:${.5 + i * .5}s">${A(x, y, '', cls)}</div>`;
 const WCARD = (x, y, cls, t, i) => `<div class="card ${cls} q" style="left:${x}px;top:${y}px;width:230px;height:104px;font-size:21px;padding:18px 20px;animation-name:upIn;animation-duration:.8s;animation-delay:${.6 + i * .9}s">${t}<i></i></div>`;
 /* ===== 쉬는 시간: 화장실 가는 길 (화살표가 반복해서 움직여요) ===== */
-const WC_ROUTE = 'M446 318 H200 V85 H446';
+const WC_ROUTE = 'M446 318 H200 V52 H550 V76';
 const WC_MAP = `<svg class="wcmap" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid meet" font-family="Pretendard, sans-serif">
-  <rect x="20" y="10" width="660" height="150" rx="20" fill="#E9ECEF"/><text x="44" y="46" font-size="20" font-weight="800" fill="#828C94">삼성글로벌리서치</text>
+  <rect x="20" y="10" width="660" height="150" rx="20" fill="#E9ECEF"/><text x="236" y="142" font-size="20" font-weight="800" fill="#828C94">삼성글로벌리서치</text>
   <rect x="20" y="240" width="660" height="150" rx="20" fill="#E9ECEF"/><text x="44" y="374" font-size="20" font-weight="800" fill="#828C94">오늘의집</text>
   <rect x="170" y="152" width="60" height="12" rx="4" fill="#828C94"/><rect x="170" y="236" width="60" height="12" rx="4" fill="#828C94"/>
-  <rect x="450" y="38" width="200" height="94" rx="16" fill="#FFEDED" stroke="#FF7777" stroke-width="3"/>
-  <g transform="translate(476 62)" fill="#FF7777"><circle cx="13" cy="8" r="8"/><path d="M13 18 L27 44 H-1 Z"/></g><text x="516" y="95" font-size="25" font-weight="800" fill="#2F3438">여자 화장실</text>
+  <rect x="450" y="80" width="200" height="72" rx="16" fill="#FFEDED" stroke="#FF7777" stroke-width="3"/>
+  <g transform="translate(474 95)" fill="#FF7777"><circle cx="13" cy="8" r="8"/><path d="M13 18 L27 44 H-1 Z"/></g><text x="512" y="126" font-size="25" font-weight="800" fill="#2F3438">여자 화장실</text>
   <rect x="450" y="270" width="200" height="96" rx="16" fill="#E7F6FF" stroke="#0AA5FF" stroke-width="3"/><text x="550" y="327" text-anchor="middle" font-size="26" font-weight="800" fill="#2F3438">대회의실</text>
   <g transform="translate(560 252)"><rect width="100" height="34" rx="17" fill="#0AA5FF"/><text x="50" y="23" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">지금 여기</text></g>
   <path d="${WC_ROUTE}" fill="none" stroke="#CFE9FB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -778,11 +778,13 @@ function PERSON(name) {
     const s = WLOCK(156, 52, 66, 'M100 38 C76 38 56 52 52 80', 'C66 70 84 50 100 46');
     front = P(s) + P(mir(s));
   } else if (o.hair === 'wavy73') {
-    /* 6:4 가르마, 귀를 덮는 물결 머리 */
+    /* 6:4 가르마, 귀를 덮는 물결 머리, 익표 같은 앞머리 */
     back = P(WBACK(172));
-    const sm = WLOCK(166, 46, 66, 'M88 38 C68 40 52 54 46 80', 'C66 70 76 54 88 46');
-    const lg = WLOCK(166, 46, 66, 'M112 38 C84 34 56 50 46 80', 'C66 70 86 52 112 46');
-    front = P(sm) + P(mir(lg));
+    const sd = WLOCK(166, 46, 66, 'M80 44 C62 46 52 58 46 80', 'C66 72 72 58 80 50');
+    /* 앞머리: 익표처럼 바깥으로 말린 앞머리, 가르마는 6:4 */
+    const lobeS = 'M91 38 C78 35 60 40 52 62 Q46 80 54 92 Q62 84 70 80 Q80 76 84 66 Q87 58 88 56 Z';
+    const lobeL = 'M107 38 C86 32 60 40 52 62 Q46 80 54 92 Q62 84 72 80 Q86 76 95 66 Q101 58 103 56 Z';
+    front = P(sd) + P(mir(sd)) + P(lobeS) + P(mir(lobeL));
   } else if (o.hair === 'curlyBob') {
     back = P('M42 150 Q36 138 42 126 Q36 112 42 98 Q38 84 46 72 C54 50 74 40 100 40 C126 40 146 50 154 72 Q162 84 158 98 Q164 112 158 126 Q164 138 158 150 Q100 160 42 150 Z');
     const s = 'M100 40 C76 40 56 54 52 84 Q46 96 52 108 Q44 120 50 132 Q44 142 52 152 L64 150 Q60 140 64 130 Q58 118 64 106 Q60 96 64 88 C68 66 84 52 100 47 Z';
@@ -813,7 +815,7 @@ function PERSON(name) {
   const face = `<ellipse cx="100" cy="94" rx="46" ry="49" fill="${SK}"/>` + C(70, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>') + C(130, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>')
     + st('M74 84q8-5 16-2M110 82q8-3 16 2') + C(82, 98, 4.2, LN) + C(118, 98, 4.2, LN) + st('M100 104q-5 8 1 10', 2.8) + st('M87 122q13 10 26 0');
   const gl = o.glasses ? `<g fill="none" stroke="${LN}" stroke-width="3"><rect x="66" y="87" width="31" height="23" rx="9"/><rect x="103" y="87" width="31" height="23" rx="9"/><path d="M97 97h6M66 95l-12-3M134 95l12-3"/></g>` : '';
-  return `<svg viewBox="0 0 200 232" aria-label="${name}">${back}<path d="M56 232V196C56 166 76 148 100 148S144 166 144 196V232Z" fill="${o.shirt}"/><rect x="89.5" y="130" width="21" height="19.5" rx="6" fill="${SK}"/>${C(54, 100, 9, SK)}${C(146, 100, 9, SK)}${face}${front}${gl}</svg>`;
+  return `<svg viewBox="0 0 200 232" aria-label="${name}">${back}<path d="M56 232V196C56 166 76 148 100 148S144 166 144 196V232Z" fill="${o.shirt}"/><path d="M88 147l12 13.5 12-13.5z" fill="#fff"/><rect x="89.5" y="130" width="21" height="19.5" rx="6" fill="${SK}"/>${C(54, 100, 9, SK)}${C(146, 100, 9, SK)}${face}${front}${gl}</svg>`;
 }
 
 const GUIDE = {
