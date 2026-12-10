@@ -1004,7 +1004,7 @@ function render() {
     h = `<div class="slide rules has-strip"><div class="eyebrow">함께 지켜 주세요</div><div class="ttl" style="margin-bottom:24px">그라운드룰</div><div class="cols">${col('a', 'ALL', '참여해 주신 모든 분께', A1)}${col('b', 'STAFF', '오늘의집 구성원께', B1)}</div></div><div class="strip">${stripSVG()}</div>`;
   } else if (step === 'team') {
     const P = (n, i) => `<div class="person" style="--d:${.3 + i * .4}s">${PERSON(n)}</div>`;
-    h = `<div class="slide has-strip"><div class="eyebrow">1부를 시작하기 전에</div><div class="ttl">오늘 함께하는 팀원을 소개해요</div>
+    h = `<div class="slide has-strip"><div class="eyebrow">1부를 시작하기 전에</div><div class="ttl">오늘 함께하는 운영진을 소개해요</div>
       <div class="team"><div class="tt b"><div class="ppl">${P('성배', 0)}${P('헬레나', 1)}</div><div class="desk"><span class="dl">예정자 테이블</span><div class="plates"><b>성배</b><b>헬레나</b></div></div></div>
         <div class="tt y"><div class="ppl">${P('아이비', 2)}${P('헤일리', 3)}</div><div class="desk"><span class="dl">완료자 테이블</span><div class="plates"><b>아이비</b><b>헤일리</b></div></div></div>
         <div class="tt o"><div class="ppl">${P('이비', 4)}${P('익표', 5)}</div><div class="desk"><span class="dl">진행</span><div class="plates"><b>이비</b><b>익표</b></div></div></div></div></div><div class="strip">${stripSVG()}</div>`;
