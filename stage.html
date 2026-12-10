@@ -818,9 +818,11 @@ function PERSON(name) {
     front = P(s) + P(mir(s));
   } else if (o.hair === 'partPerm') {
     /* 5:5 가르마, 앞머리만 바깥으로 말린 펌 */
-    back = P('M50 96 C44 50 72 30 100 30 C128 30 156 50 150 96 Q148 70 140 60 H60 Q52 70 50 96 Z');
+    back = P('M46.5 99 C42 50 72 30 100 30 C128 30 158 50 153.5 99 Q150 103.5 146.5 98 Q146 72 140 60 H60 Q54 72 53.5 98 Q50 103.5 46.5 99 Z');
     const lobe = 'M99 38 C82 34 60 40 52 62 Q46 80 54 92 Q62 84 72 80 Q84 76 89 66 Q94 58 95 56 Z';
-    front = P(lobe) + P(mir(lobe));
+    /* 귀 위 옆머리: 앞머리 끝과 이어지는 짧은 구레나룻 */
+    const sb = 'M47.6 73 Q46 79 46.1 85 L46.5 97 Q46.5 102.5 51 102.5 Q55.5 102.5 55.5 97 L56 84 L54 73 Z';
+    front = P(sb) + P(mir(sb)) + P(lobe) + P(mir(lobe));
   }
   const st = (d, w = 3.2) => `<path d="${d}" fill="none" stroke="${LN}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const face = `<ellipse cx="100" cy="94" rx="46" ry="49" fill="${SK}"/>` + C(70, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>') + C(130, 114, 7, '#FFB4A2').replace('/>', ' opacity=".45"/>')
